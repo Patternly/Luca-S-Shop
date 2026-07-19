@@ -4419,7 +4419,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
           </div>
           <div class="pj-opt" onclick="pjOptImport()">
             <div class="pj-opt-icon">📥</div>
-            <div><b>Upload a pattern</b><span>Open an OXS pattern file in the editor</span></div>
+            <div><b>Upload a pattern</b><span>Open an OXS or PCStitch (.pat) file in the editor</span></div>
           </div>
           <div class="pj-opt" onclick="pjOptQr()">
             <div class="pj-opt-icon">🔳</div>
@@ -4432,7 +4432,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         </div>
       </div>
     </div>
-    <input type="file" id="pj-oxs-input" accept=".oxs,.xml" style="display:none">
+    <input type="file" id="pj-oxs-input" accept=".oxs,.xml,.pat" style="display:none">
     <div class="pj-head">
       <div class="pj-head-text">
         <h1 class="pj-title">My Patterns</h1>
@@ -17247,15 +17247,143 @@ function pjMakeQrPattern(url){
     if(f.type.startsWith('image/')){
       const base=f.name.replace(/\.[^.]+$/,'').slice(0,40)||'My Pattern';
       pjGuardedLeave(()=>{ pjNewPattern(base); loadImage(f); });
+    } else if(/\.pat$/i.test(f.name)){
+      pjImportPatFile(f);
     } else if(/\.(oxs|xml)$/i.test(f.name)){
       pjImportOxsFile(f);
-    } else toast('Drop an image or an OXS pattern file');
+    } else toast('Drop an image, OXS, or PCStitch .pat file');
   });
   document.getElementById('pj-oxs-input').addEventListener('change',function(){
     const f=this.files[0]; this.value='';
-    if(f) pjImportOxsFile(f);
+    if(!f) return;
+    if(/\.pat$/i.test(f.name)) pjImportPatFile(f); else pjImportOxsFile(f);
   });
 })();
+// ── PCStitch .pat import (PCStitch 5 format) ──
+// Format layout reverse-engineered by the KXStitch project (documented in its
+// PCStitch reader); this is an independent implementation of that layout.
+// Little-endian throughout. Verified against a real Luca-S-palette export.
+function pjImportPatFile(f){
+  const rd=new FileReader();
+  rd.onload=()=>{ try{ pjParsePat(rd.result, f.name); }catch(err){ console.error(err); toast('⚠ '+err.message); } };
+  rd.onerror=()=>toast('⚠ Could not read the file');
+  rd.readAsArrayBuffer(f);
+}
+function pjParsePat(buf, fname){
+  const dv=new DataView(buf); const u8=new Uint8Array(buf);
+  const ascii=(off,len)=>{ let s=''; for(let i=0;i<len;i++) s+=String.fromCharCode(u8[off+i]); return s; };
+  const header=ascii(0,32);
+  if(!/^PCStitch (\d+) Pattern File/.test(header)){
+    const shown=header.replace(/[^\x20-\x7E]/g,'·').trim().slice(0,28);
+    throw new Error(`Not a PCStitch pattern file — the header reads "${shown||'(binary data)'}". If this was exported from Pattern Maker, that's a different .pat format; let us know and we can add it.`);
+  }
+  const ver=header.match(/^PCStitch (\d+)/)[1];
+  if(ver!=='5') throw new Error(`PCStitch ${ver} files aren't supported yet — please export as PCStitch 5.`);
+  let p=256+8; // header + 2×u32 unknown
+  const W=dv.getUint16(p,true), H=dv.getUint16(p+2,true); p+=4;
+  const clothW=dv.getUint16(p,true); p+=4; // cloth count w+h
+  if(!W||!H||W>2000||H>2000) throw new Error(`Bad dimensions ${W}×${H}.`);
+  const readStr=()=>{ const n=dv.getUint16(p,true); p+=2; const s=ascii(p,n); p+=n; return s; };
+  readStr(); readStr(); // author, copyright
+  const title=readStr().trim();
+  readStr(); readStr(); // fabric, instructions
+  if(ascii(p,25)!=='PCStitch 5 Floss Palette!') throw new Error('Palette block not found — file may be corrupt.');
+  p+=25;
+  const nColors=dv.getUint16(p,true); p+=2;
+  p+=30;      // 3×10-char brand names
+  readStr();  // symbol font name
+  p+=4;       // unknown u32
+  // palette entries: RGBA[4] + 3×10-char codes + 50-char description + symbol
+  // byte + 2×u16 strand counts = 89 bytes
+  const apal=activePalette();
+  const byLabel={};
+  apal.forEach((c,i)=>{ const code=String(c.label||'').replace(/^.*\s/,''); if(!(code in byLabel)) byLabel[code]=i; });
+  const patPal=[];
+  for(let i=0;i<nColors;i++){
+    const r=u8[p],g=u8[p+1],b=u8[p+2];
+    const code=ascii(p+4,10).trim();
+    let idx=byLabel[code];
+    if(idx===undefined && /^white$/i.test(code)) idx=byLabel['White'];
+    if(idx===undefined && /^black$/i.test(code)) idx=byLabel['Black'];
+    if(idx===undefined) idx=closestPaletteIdxP(r,g,b);
+    patPal.push(idx);
+    p+=89;
+  }
+  // stitch RLE — COLUMN-major from top-left downward
+  const cells=W*H;
+  const cellColor=new Array(cells).fill(-1), cellType=new Array(cells).fill(0);
+  let filledRuns=0;
+  for(let i=0;i<cells;){
+    const count=dv.getUint16(p,true), color=u8[p+2], type=u8[p+3]; p+=4;
+    if(type!==0xff && color!==0xff && color>=1 && color<=nColors){
+      for(let c=0;c<count;c++){ cellColor[i+c]=patPal[color-1]; cellType[i+c]=type; }
+      filledRuns++;
+    }
+    i+=count;
+  }
+  // PCStitch stitch-type codes -> Patternly stitch identifiers
+  const TYPE={1:'full',2:'three_quarter_tl',3:'three_quarter_tr',4:'three_quarter_bl',5:'three_quarter_br',
+              6:'half_tl',7:'half_tr',9:'quarter_tl',10:'quarter_tr',11:'quarter_bl',12:'quarter_br'};
+  // extras: per-cell quadrant stitches
+  const extras=[]; let nExtras=dv.getUint32(p,true); p+=4;
+  while(nExtras--){
+    const x=dv.getUint16(p,true)-1, y=dv.getUint16(p+2,true)-1; p+=4;
+    const quads=[];
+    for(let q=0;q<4;q++){ const color=u8[p], type=u8[p+1]; p+=2;
+      if(type!==0xff && color>=1 && color<=nColors) quads.push({q,ci:patPal[color-1],type}); }
+    if(quads.length && x>=0&&x<W&&y>=0&&y<H) extras.push({x,y,quads});
+  }
+  // french knots (snap-point coords are a half-cell grid)
+  const pKnots=[]; let nKnots=dv.getUint32(p,true); p+=4;
+  while(nKnots--){
+    const x=dv.getUint16(p,true), y=dv.getUint16(p+2,true), color=u8[p+4]; p+=5;
+    if(color>=1&&color<=nColors) pKnots.push({x:(x-1)/2, y:(y-1)/2, ci:patPal[color-1]});
+  }
+  // backstitches: cell + 1..9 snap position (3×3 points per cell)
+  const pLines=[]; let nBacks=dv.getUint32(p,true); p+=4;
+  while(nBacks--){
+    const sx=dv.getUint16(p,true), sy=dv.getUint16(p+2,true), sp=dv.getUint16(p+4,true),
+          ex=dv.getUint16(p+6,true), ey=dv.getUint16(p+8,true), ep=dv.getUint16(p+10,true),
+          color=u8[p+12]; p+=13;
+    if(color>=1&&color<=nColors){
+      pLines.push({x1:(sx-1)+((sp-1)%3)/2, y1:(sy-1)+Math.floor((sp-1)/3)/2,
+                   x2:(ex-1)+((ep-1)%3)/2, y2:(ey-1)+Math.floor((ep-1)/3)/2, ci:patPal[color-1]});
+    }
+  }
+  // load into the editor
+  const base=(title||fname.replace(/\.[^.]+$/,'')).slice(0,40)||'Imported Pattern';
+  pjGuardedLeave(()=>{
+    pjNewPattern(base);
+    initGrid(W,H);
+    const used=new Set(); let n=0;
+    for(let i=0;i<cells;i++){
+      if(cellColor[i]===-1) continue;
+      const x=Math.floor(i/H), y=i%H; // column-major
+      grid[y][x]=cellColor[i]; used.add(cellColor[i]); n++;
+      const t=TYPE[cellType[i]]||'full';
+      stitchGrid[y][x]=[t];
+    }
+    extras.forEach(e=>{
+      const ts=e.quads.map(q=>TYPE[q.type]||('quarter_'+['tl','tr','bl','br'][q.q]));
+      grid[e.y][e.x]=e.quads[0].ci; used.add(e.quads[0].ci);
+      stitchGrid[e.y][e.x]=ts;
+    });
+    pKnots.forEach(k=>{ knots.push(k); used.add(k.ci); });
+    pLines.forEach(l=>{ lines.push(l); used.add(l.ci); });
+    const cr=document.getElementById('cols-range'), rr=document.getElementById('rows-range');
+    if(cr){ cr.value=Math.min(+cr.max,W); document.getElementById('cols-val').textContent=W; }
+    if(rr){ rr.value=Math.min(+rr.max,H); document.getElementById('rows-val').textContent=H; }
+    workingPalette=new Set(used);
+    buildWorkingPalette(); buildPalette();
+    const first=[...used][0]; if(first!==undefined) setActiveColor(first);
+    render();
+    if(typeof updateColourCount==='function') updateColourCount();
+    toast(`Imported ${fname} — ${W}×${H} · ${n.toLocaleString()} stitches`+
+      (pLines.length?` · ${pLines.length} backstitch`:'')+(pKnots.length?` · ${pKnots.length} knots`:'')+
+      ` · ${used.size} ${PALETTES[currentBrand].name} colours`);
+  });
+}
+
 async function pjImportOxsFile(f){
   try{
     const text=await f.text();
