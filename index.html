@@ -3204,6 +3204,8 @@ body.dark #lpc-handle{background:#2a2138;color:#eee}
 .fm-val{font-weight:700;color:#4caf50}
 .flow-metric-bar{height:5px;background:#f0e4e6;border-radius:3px;overflow:hidden;margin-bottom:.1rem}
 .flow-bar{height:100%;background:linear-gradient(90deg,#4caf50,#8bc34a);border-radius:3px;transition:width .6s ease}
+.flow-tip{display:none;font-size:.64rem;line-height:1.35;color:var(--muted);background:#fff;border:1px solid #f0dfe2;border-radius:7px;padding:.3rem .45rem;margin:.15rem 0 .1rem}
+.flow-tip.show{display:block}
 
 /* ── WORKING PALETTE VIEW / SORT CONTROLS ── */
 .wp-view-btn{
@@ -3212,6 +3214,13 @@ body.dark #lpc-handle{background:#2a2138;color:#eee}
   padding:0;transition:background .15s,border-color .15s;
 }
 .wp-view-btn svg{stroke:var(--muted);transition:stroke .15s}
+.wp-hl-btn{
+  width:32px;height:32px;border-radius:7px;border:1.5px solid #efe0e2;
+  background:#fafafa;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  padding:0;font-size:.95rem;transition:background .15s,border-color .15s;
+}
+.wp-hl-btn:hover{background:#f8ecee;border-color:#e8b9c0}
+.wp-hl-btn.active{background:#2a2438;border-color:#ffd54f;box-shadow:0 0 0 2px rgba(255,213,79,.35)}
 .wp-view-btn:hover{background:#f8ecee;border-color:#e8b9c0}
 .wp-view-btn:hover svg{stroke:var(--accent)}
 .wp-view-btn.active{background:#fbe3e7;border-color:var(--accent)}
@@ -3297,6 +3306,13 @@ body.dark #lpc-handle{background:#2a2138;color:#eee}
   border:none;font-family:inherit;line-height:1;
 }
 .wp-swatch:hover .wp-swatch-del{display:flex}
+.wp-swatch-rep{
+  position:absolute;top:-5px;left:-5px;width:16px;height:16px;
+  border-radius:50%;background:#8B1A2B;color:#fff;font-size:.62rem;
+  display:none;align-items:center;justify-content:center;cursor:pointer;
+  border:none;font-family:inherit;line-height:1;
+}
+.wp-swatch:hover .wp-swatch-rep{display:flex}
 .wp-empty{
   padding:2rem 1rem;text-align:center;font-size:.78rem;color:var(--muted);line-height:1.6;
 }
@@ -3802,7 +3818,16 @@ body.cv-open #quick-bar, body.cv-open #qb-left-btn, body.cv-open #qb-right-btn{d
 #cv-foot{display:flex;justify-content:flex-end;gap:.5rem;padding:.8rem 1rem;border-top:1px solid #f0e4e8}
 #cv-cancel{background:none;border:1.5px solid #eadde1;border-radius:9px;padding:.5rem .9rem;font-size:.78rem;font-weight:700;color:#7d6b72;cursor:pointer}
 #cv-apply{background:#8B1A2B;color:#fff;border:none;border-radius:9px;padding:.5rem 1rem;font-size:.78rem;font-weight:700;cursor:pointer}
-@media(max-width:760px){.cv-stage{width:100%;height:64vw;max-height:340px}}
+@media(max-width:760px){
+  .cv-stage{width:100%;height:36vh;max-height:300px}
+  /* Preview stays pinned; only the controls column scrolls (evidence: on
+     phones the whole body scrolled, pushing the live preview off-screen
+     while tweaking sliders) */
+  #cv-body{flex-direction:column;flex-wrap:nowrap;overflow:hidden;padding:0;gap:0;min-height:0}
+  #cv-body > div:first-child{flex:0 0 auto;min-width:0;padding:.7rem .8rem .45rem;border-bottom:1px solid #f0e4e8;background:#fff}
+  #cv-info{margin-top:.25rem}
+  #cv-controls{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:.7rem .8rem 1rem}
+}
 body.dark.app-mode #cv-modal{background:rgba(232,237,227,.5)}
 body.dark.app-mode #cv-card{filter:invert(1) hue-rotate(180deg)}
 /* ── Download preview modal: centered, grey backdrop, leaves the panel clickable ── */
@@ -3863,9 +3888,10 @@ body.dark.app-mode #export-panel input[type="color"]{filter:invert(1) hue-rotate
   max-width:calc(100vw - 32px);flex-wrap:wrap;justify-content:center;
 }
 body:not(.app-mode) #quick-bar{display:none!important}
-/* Quick bar is a touch affordance — hide it on PCs (fine pointer + hover),
-   keep it on phones and touch tablets */
-@media (hover: hover) and (pointer: fine){
+/* Quick bar is a touch affordance — hide it on PCs (fine pointer + hover).
+   The width guard keeps it alive on phones that wrongly report a fine
+   pointer (Chrome "Desktop site" mode, some WebViews / embedded iframes). */
+@media (hover: hover) and (pointer: fine) and (min-width: 821px){
   #quick-bar, #qb-picker{display:none!important}
 }
 
@@ -3879,6 +3905,7 @@ body:not(.app-mode) #qb-picker,
 body:not(.app-mode) #tool-tooltip,
 body:not(.app-mode) #eyedrop-tooltip,
 body:not(.app-mode) #confirm-overlay,
+body:not(.app-mode) #cv-modal,
 body:not(.app-mode) #modal-overlay{display:none!important}
 #quick-bar:active{ cursor:grabbing; }
 #quick-bar.dragging{ opacity:.85;transition:none; }
@@ -4087,6 +4114,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
           <a href="#" onclick="startWithPhoto();return false"><b>Upload Image</b><span>Turn a photo into a pattern</span></a>
           <a href="#" onclick="pjNewPattern();return false"><b>Start from Scratch</b><span>Blank canvas in the editor</span></a>
           <a href="#" onclick="trackerNav();return false"><b>Stitch Tracker</b><span>Track progress on a Luca·S kit</span></a>
+          <a href="#" onclick="ptlyOpenConverter();return false"><b>Convert to .Ptly</b><span>Turn .pat / .oxs into Patternly&rsquo;s format</span></a>
         </div>
       </div>
       <a href="#how-it-works">How it works</a>
@@ -4115,6 +4143,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
     <a href="#" onclick="lpCloseMenu();lpMmAction('photo');return false" class="lp-mm-sub">🖼 Upload Image</a>
     <a href="#" onclick="lpCloseMenu();lpMmAction('scratch');return false" class="lp-mm-sub">✏️ Start from Scratch</a>
     <a href="#" onclick="lpCloseMenu();lpMmAction('tracker');return false" class="lp-mm-sub">🧭 Stitch Tracker</a>
+    <a href="#" onclick="lpCloseMenu();lpMmAction('ptlyconv');return false" class="lp-mm-sub">🔒 Convert to .Ptly</a>
   </div>
   <a href="#how-it-works" onclick="lpMmNav('#how-it-works');return false">How it works</a>
   <button class="lp-mm-acc" type="button">Calculators <span class="lp-mm-chev">▾</span></button>
@@ -4558,6 +4587,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
           <label for="trk-chart-fmt">Format:</label>
           <select id="trk-chart-fmt">
             <option value="pdf">PDF</option>
+            <option value="patternly">Patternly (.Ptly)</option>
             <option value="oxs">OXS</option>
             <option value="pat">PCStitch (.pat)</option>
           </select>
@@ -4579,7 +4609,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
     </div>
     <div id="trk-manual" style="display:none"></div>
     <input type="file" id="trk-legend-input" accept="application/pdf" style="display:none">
-    <input type="file" id="trk-chart-input" accept="application/pdf,.oxs,.xml,.pat" style="display:none">
+    <input type="file" id="trk-chart-input" accept="application/pdf,.oxs,.xml,.pat,.Ptly,.ptly,.patternly" style="display:none">
     </div><!-- /trk-upload -->
     <div id="trk-workspace" style="display:none">
       <div id="trk-verify" style="font-size:.8rem;line-height:1.55;background:#fff;border:1.5px solid #e6d9dd;border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem"></div>
@@ -4930,6 +4960,8 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         <div class="cv-label">Pattern size (stitches wide) — <span id="cv-w-val">100</span></div>
         <div class="cv-slider"><button id="cv-w-minus">−</button><input type="range" id="cv-w-range" min="20" max="400" step="5"><button id="cv-w-plus">+</button></div>
         <div id="cv-rec-hint"></div>
+        <div class="cv-label" style="margin-top:1rem">Plain border (each side) — <span id="cv-bord-val">0</span> st</div>
+        <div class="cv-slider"><button id="cv-bord-minus">−</button><input type="range" id="cv-bord-range" min="0" max="50" step="1" value="0"><button id="cv-bord-plus">+</button></div>
         <div class="cv-label" style="margin-top:1rem">Number of colours — <span id="cv-col-val">30</span></div>
         <div class="cv-slider"><button id="cv-col-minus">−</button><input type="range" id="cv-col-range" min="5" max="60" step="1"><button id="cv-col-plus">+</button></div>
         <div class="cv-label" style="margin-top:1rem">Thread brand</div>
@@ -5123,6 +5155,47 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
   </div>
 </div>
 
+<!-- ── Working-palette colour replace picker ── -->
+<div id="wprep-overlay" style="display:none;position:fixed;inset:0;background:rgba(43,34,38,.45);z-index:99999;align-items:center;justify-content:center;padding:1rem">
+  <div class="pjm-box" style="max-width:480px;width:100%">
+    <h3 style="margin-top:0;display:flex;align-items:center;gap:.5rem">Replace colour
+      <span id="wprep-old" style="display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600"></span>
+    </h3>
+    <p style="margin:.1rem 0 .6rem;font-size:.85rem;opacity:.85">Every stitch, backstitch and knot in this colour will switch to the one you pick.</p>
+    <div style="display:flex;gap:.45rem;margin-bottom:.55rem">
+      <input type="text" id="wprep-search" placeholder="Search code or name…" spellcheck="false"
+        style="flex:1;min-width:0;padding:.5rem .65rem;border:1.5px solid #eadde1;border-radius:9px;font-family:inherit;font-size:.88rem;box-sizing:border-box">
+      <select id="wprep-sort" title="Sort colours"
+        style="flex-shrink:0;padding:.4rem .5rem;border:1.5px solid #eadde1;border-radius:9px;font-family:inherit;font-size:.8rem;background:#fafafa;cursor:pointer">
+        <option value="code">Sort: Code</option>
+        <option value="name">Sort: Name</option>
+        <option value="hue">Sort: Hue</option>
+        <option value="light">Sort: Light→Dark</option>
+      </select>
+    </div>
+    <div id="wprep-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px;max-height:300px;overflow-y:auto;padding:2px"></div>
+    <div class="pjm-actions" style="margin-top:.85rem">
+      <button id="wprep-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── .Ptly converter: one-way, other formats → .Ptly only ── -->
+<div id="ptlyc-overlay" style="display:none;position:fixed;inset:0;background:rgba(43,34,38,.45);z-index:99999;align-items:center;justify-content:center;padding:1rem">
+  <div class="pjm-box" style="max-width:440px;width:100%">
+    <h3 style="margin-top:0">Convert to .Ptly</h3>
+    <p style="margin:.2rem 0 .8rem;font-size:.9rem;opacity:.85">Turn a PCStitch <b>.pat</b> or <b>.oxs</b> export into Patternly&rsquo;s own <b>.Ptly</b> format &mdash; exact data, opens only in Patternly. Conversion is one-way: .Ptly files can&rsquo;t be converted back.</p>
+    <div id="ptlyc-drop" style="border:2px dashed #cdb3ba;border-radius:12px;padding:1.4rem .8rem;text-align:center;cursor:pointer;font-size:.92rem;user-select:none">
+      📥 Drop <b>.pat</b> / <b>.oxs</b> files here<br><span style="opacity:.7">or tap to choose (multiple allowed)</span>
+    </div>
+    <input type="file" id="ptlyc-input" accept=".pat,.oxs,.xml" multiple style="display:none">
+    <div id="ptlyc-results" style="margin:.7rem 0 0;font-size:.86rem;line-height:1.5;max-height:180px;overflow:auto"></div>
+    <div class="pjm-actions" style="margin-top:.9rem">
+      <button id="ptlyc-close">Close</button>
+    </div>
+  </div>
+</div>
+
 <!-- ══════════════════════════════════════════════════════════
      APP (hidden until user clicks "Open Editor")
 ══════════════════════════════════════════════════════════ -->
@@ -5151,6 +5224,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         <a href="#" onclick="startWithPhoto();return false"><b>Upload Image</b><span>Turn a photo into a pattern</span></a>
         <a href="#" onclick="pjGuardedLeave(()=>pjNewPattern());return false"><b>Start from Scratch</b><span>Blank canvas in the editor</span></a>
         <a href="#" onclick="trackerNav(true);return false"><b>Stitch Tracker</b><span>Track progress on a Luca·S kit</span></a>
+        <a href="#" onclick="ptlyOpenConverter();return false"><b>Convert to .Ptly</b><span>Turn .pat / .oxs into Patternly&rsquo;s format</span></a>
       </div>
     </div>
     <a href="#" onclick="edNav('#about');return false">About</a>
@@ -5200,13 +5274,13 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
           <button class="ct-btn" data-tool="pan" title="Pan (H)"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8.5V3.5a1 1 0 012 0v5m0-4V2a1 1 0 012 0v5m0-3V3a1 1 0 012 0v4.5m-8 1.5V5a1 1 0 012 0v3.5c-1.5 0-2 .7-2 1.5v2C5 15 7 17 10 17s5-2 5-4.5V8.5a1 1 0 00-2 0"/></svg></button>
           <button class="ct-btn active" data-tool="draw" title="Draw (D)"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l2-.5 9-9a1.4 1.4 0 00-2-2l-9 9L3 15z"/><path d="M10.5 4.5l2 2"/></svg></button>
           <button class="ct-btn" data-tool="erase" title="Erase (E)"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l4-4 6 6H3v-2z"/><path d="M7 9l5-5 5 5-5 5"/><line x1="1" y1="16" x2="17" y2="16"/></svg></button>
-          <button class="ct-btn" data-tool="fill" title="Fill (F)"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h8v7a1 1 0 01-1 1H6a1 1 0 01-1-1V7z"/><path d="M5 7l1.5-3h5L13 7"/><path d="M4 7h10"/><circle cx="12.5" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg></button>
+          <button class="ct-btn" data-tool="brush" title="Brush"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2.5"/><path d="M11 6.5L4 13.5c-.8.8-.8 2 0 2.8s2 .8 2.8 0L13.5 9"/><path d="M3.5 14.5l1 1"/></svg></button>
           <button class="ct-btn" data-tool="eyedrop" title="Pick colour (P)"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.5a2 2 0 012.8 2.8L5.5 13.5l-3 .5.5-3L11 2.5z"/><path d="M9 4.5l3 3"/><circle cx="11.5" cy="3.8" r="1.5"/><circle cx="2" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg></button>
+          <button class="ct-btn" data-tool="fill" title="Fill (F)"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h8v7a1 1 0 01-1 1H6a1 1 0 01-1-1V7z"/><path d="M5 7l1.5-3h5L13 7"/><path d="M4 7h10"/><circle cx="12.5" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg></button>
           <button class="ct-btn" data-tool="halfback" title="Backstitch (G)"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="3 2"><line x1="2" y1="9" x2="16" y2="9"/></svg></button>
           <button class="ct-btn" data-tool="knot" title="French Knot (K)"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="9" r="3.5"/><circle cx="9" cy="9" r="1"/></svg></button>
           <button class="ct-btn" data-tool="shape" title="Shape Stamp (S)" id="shape-tool-btn"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="12" height="12" rx="1.5"/></svg></button>
           <button class="ct-btn" data-tool="text" title="Text to Stitch (T)" id="text-tool-btn"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5h10M9 5v8M6 13h6"/></svg></button>
-          <button class="ct-btn" data-tool="brush" title="Brush"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2.5"/><path d="M11 6.5L4 13.5c-.8.8-.8 2 0 2.8s2 .8 2.8 0L13.5 9"/><path d="M3.5 14.5l1 1"/></svg></button>
           <button class="ct-btn" data-tool="confetti" title="Confetti Cleanup"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l3-3m0 0l2-6 4 4-6 2zm3-3l4-8 4 4-8 4z"/><circle cx="14" cy="4" r="1" fill="currentColor" stroke="none"/></svg></button>
         </div>
         <button id="tools-drawer-btn" title="All tools" style="display:none">
@@ -6361,6 +6435,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
             <button class="wp-view-btn" data-wp-view="compact" title="List view (compact)">
               <svg viewBox="0 0 14 14" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="3" height="3" rx=".5"/><line x1="6" y1="2.5" x2="13" y2="2.5"/><rect x="1" y="5.5" width="3" height="3" rx=".5"/><line x1="6" y1="7" x2="13" y2="7"/><rect x="1" y="10" width="3" height="3" rx=".5"/><line x1="6" y1="11.5" x2="13" y2="11.5"/></svg>
             </button>
+            <button class="wp-hl-btn" id="wp-highlight-btn" title="Highlight colours on the canvas" onclick="wpToggleHighlightMode()">🔦</button>
           </div>
           <div style="display:flex;align-items:center;gap:.3rem">
             <span style="font-size:.68rem;color:var(--muted);font-weight:600">Sort:</span>
@@ -6519,6 +6594,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
             <div class="flow-metric"><span>Workability</span><span id="fm-work" class="fm-val">—</span></div>
             <div class="flow-metric-bar"><div id="fb-work" class="flow-bar" style="width:0%"></div></div>
           </div>
+          <div id="flow-general-tip" class="flow-tip" style="margin-top:.55rem"></div>
         </div>
 
       </div>
@@ -6978,6 +7054,8 @@ function render() {
   if(typeof drawAcMaskOverlay === 'function') drawAcMaskOverlay();
   // Live confetti overlay
   if(typeof confettiOn !== 'undefined' && confettiOn && typeof drawConfettiScope === 'function') drawConfettiScope();
+  // Colour highlight ("night vision") overlay
+  if(typeof wpHighlight !== 'undefined' && wpHighlight.size && typeof drawHighlightOverlay === 'function') drawHighlightOverlay();
   // Live FLOW score (only when Check tab is open)
   if(typeof computeFlowScore === 'function' && document.getElementById('rp-pane-check')?.classList.contains('active')) computeFlowScore();
   // Center lines overlay
@@ -9096,8 +9174,12 @@ updateSizeLabels();
 updateHeightLock();
 
 function rowsForCols(cols){
+  // Border-aware: the plain-fabric edge is constant width, so only the inner
+  // design area follows the photo's aspect ratio.
+  const b = uploadedImg ? Math.max(0, (window.cvBorderStitches|0)) : 0;
   if(uploadedImg && uploadedImg.naturalWidth && uploadedImg.naturalHeight){
-    return Math.max(1, Math.round(cols * uploadedImg.naturalHeight / uploadedImg.naturalWidth));
+    const inner = Math.max(1, cols - 2*b);
+    return Math.max(1, Math.round(inner * uploadedImg.naturalHeight / uploadedImg.naturalWidth) + 2*b);
   }
   return Math.max(1, Math.round(cols * ROWS / Math.max(1,COLS)));
 }
@@ -9318,7 +9400,7 @@ function editorFitZoom(){
 }
 
 // ── Photo conversion preview ──
-let cvW=100, cvColors=30, cvBrand='lucas', cvFileName='', cvT=null;
+let cvW=100, cvColors=30, cvBorder=0, cvBrand='lucas', cvFileName='', cvT=null;
 let cvAdj={br:0,ct:0,sa:0,wa:0,hue:0,bw:0,style:'balanced'};
 let cvCcOn=false, cvCcStr=50;
 // In-place brightness/contrast/saturation/warmth on RGBA pixel data
@@ -9426,8 +9508,11 @@ function cvOpen(fname){
   // recommendation grounded in the image itself, snapped to a tidy step
   const rec=Math.round(Math.max(60,Math.min(220,uploadedImg.width/6))/5)*5;
   cvW=rec;
+  cvBorder=0;
   const wr=document.getElementById('cv-w-range'), cr=document.getElementById('cv-col-range');
   wr.value=cvW; cr.value=cvColors;
+  document.getElementById('cv-bord-range').value=0;
+  document.getElementById('cv-bord-val').textContent='0';
   document.getElementById('cv-w-val').textContent=cvW;
   document.getElementById('cv-col-val').textContent=cvColors;
   document.getElementById('cv-rec-hint').textContent='★ Recommended for this photo: '+rec+' stitches — tap to use';
@@ -9447,6 +9532,9 @@ function cvSel(){
 }
 document.getElementById('cv-w-range').addEventListener('input',function(){ cvW=+this.value; document.getElementById('cv-w-val').textContent=cvW; cvQueue(); });
 document.getElementById('cv-col-range').addEventListener('input',function(){ cvColors=+this.value; document.getElementById('cv-col-val').textContent=cvColors; cvQueue(); });
+document.getElementById('cv-bord-range').addEventListener('input',function(){ cvBorder=+this.value; document.getElementById('cv-bord-val').textContent=cvBorder; cvQueue(); });
+document.getElementById('cv-bord-minus').addEventListener('click',()=>{ const r=document.getElementById('cv-bord-range'); r.value=+r.value-1; r.dispatchEvent(new Event('input')); });
+document.getElementById('cv-bord-plus').addEventListener('click',()=>{ const r=document.getElementById('cv-bord-range'); r.value=+r.value+1; r.dispatchEvent(new Event('input')); });
 document.getElementById('cv-w-minus').addEventListener('click',()=>{ const r=document.getElementById('cv-w-range'); r.value=+r.value-5; r.dispatchEvent(new Event('input')); });
 document.getElementById('cv-w-plus').addEventListener('click',()=>{ const r=document.getElementById('cv-w-range'); r.value=+r.value+5; r.dispatchEvent(new Event('input')); });
 document.getElementById('cv-col-minus').addEventListener('click',()=>{ const r=document.getElementById('cv-col-range'); r.value=+r.value-1; r.dispatchEvent(new Event('input')); });
@@ -9526,15 +9614,25 @@ function cvRender(){
       out.data[i*4]=255; out.data[i*4+1]=30; out.data[i*4+2]=30;
     }
   }
-  cv.getContext('2d').putImageData(out,0,0);
+  const bord=cvBorder|0, TW=W+2*bord, TH=H+2*bord;
+  if(bord>0){
+    cv.width=TW; cv.height=TH;
+    const ctx=cv.getContext('2d');
+    ctx.fillStyle='#f2ebe2'; ctx.fillRect(0,0,TW,TH); // plain fabric
+    const t2=document.createElement('canvas'); t2.width=W; t2.height=H;
+    t2.getContext('2d').putImageData(out,0,0);
+    ctx.drawImage(t2,bord,bord);
+  } else {
+    cv.getContext('2d').putImageData(out,0,0);
+  }
   // constant visual size: fit the stage regardless of stitch count — more
   // stitches = finer detail in the same frame, never a smaller image
   const stage=cv.parentElement;
-  const sc=Math.min((stage.clientWidth-16)/W, (stage.clientHeight-16)/H);
-  cv.style.width=Math.round(W*sc)+'px';
-  cv.style.height=Math.round(H*sc)+'px';
+  const sc=Math.min((stage.clientWidth-16)/TW, (stage.clientHeight-16)/TH);
+  cv.style.width=Math.round(TW*sc)+'px';
+  cv.style.height=Math.round(TH*sc)+'px';
   const uniq=new Set(mapCol.map(c=>c.label)).size;
-  document.getElementById('cv-info').textContent=`${W} × ${H} stitches · ~${(W/5.5).toFixed(0)} × ${(H/5.5).toFixed(0)} cm on 14ct · ${uniq} ${PALETTES[cvBrand].name} colours`;
+  document.getElementById('cv-info').textContent=`${TW} × ${TH} stitches`+(bord>0?` (${W}×${H} design + ${bord} border)`:'')+` · ~${(TW/5.5).toFixed(0)} × ${(TH/5.5).toFixed(0)} cm on 14ct · ${uniq} ${PALETTES[cvBrand].name} colours`;
 }
 function cvClose(){ document.getElementById('cv-modal').classList.remove('open'); document.body.classList.remove('cv-open'); }
 document.getElementById('cv-close').addEventListener('click', cvClose);
@@ -9577,12 +9675,13 @@ document.getElementById('cv-apply').addEventListener('click', async ()=>{
   if(bbtn && cvBrand!==currentBrand) bbtn.click();
   colorLimitEl.value=cvColors;
   if(colorLimitEl.value!=String(cvColors)) colorLimitEl.dataset.customValue=cvColors; else delete colorLimitEl.dataset.customValue;
-  const cols=Math.max(+colsRange.min||10, Math.min(1000, cvW));
+  window.cvBorderStitches = cvBorder|0; // plain-fabric edge kept on every reconversion
+  const cols=Math.max(+colsRange.min||10, Math.min(1000, cvW + 2*(cvBorder|0)));
   if(cols > +colsRange.max) colsRange.max=cols;
   colsRange.value=cols;
   document.getElementById('cols-val') && (document.getElementById('cols-val').textContent=cols);
   document.getElementById('upload-label').textContent='✅ '+cvFileName;
-  const rows=Math.min(1000, rowsForCols(cols));
+  const rows=Math.min(1000, rowsForCols(cols)); // border-aware
   if(rows > +rowsRange.max) rowsRange.max=rows;
   rowsRange.value=rows;
   document.getElementById('rows-val').textContent=rows;
@@ -9707,7 +9806,11 @@ function convertImage(){
     const existingFilter = tc.filter === 'none' ? '' : tc.filter;
     tc.filter = `${existingFilter} brightness(${bri}) saturate(${sat}) contrast(${con}) hue-rotate(${acHue}deg) ${warmSepia} ${bwFilter}`.trim();
   }
-  tc.drawImage(uploadedImg,0,0,COLS,ROWS);
+  // Plain border: draw the photo inset by N stitches per side. The untouched
+  // ring stays transparent, and transparent pixels already map to empty cells
+  // below (a<128) — so the border needs no special-casing anywhere else.
+  const _bord=Math.max(0, Math.min(Math.floor((Math.min(COLS,ROWS)-1)/2), window.cvBorderStitches||0));
+  tc.drawImage(uploadedImg,_bord,_bord,COLS-2*_bord,ROWS-2*_bord);
   const d=tc.getImageData(0,0,COLS,ROWS).data;
   tc.filter='none';
 
@@ -11313,6 +11416,56 @@ document.addEventListener('keydown', e=>{
 // Draw confetti overlay after render
 // ConfettiScope and FLOW score are now called directly from render()
 
+// ── COLOUR HIGHLIGHT ("night vision") ────────────────────────
+// Mirrors the tracker's colour-highlight mode: pick one or more working-
+// palette colours and everything else dims under a dark veil while the
+// chosen colours repaint at full brightness — stitches, backstitch lines
+// and French knots alike.
+let wpHighlightMode=false;
+const wpHighlight=new Set();
+function wpToggleHighlightMode(){
+  wpHighlightMode=!wpHighlightMode;
+  if(!wpHighlightMode) wpHighlight.clear();
+  const b=document.getElementById('wp-highlight-btn');
+  if(b) b.classList.toggle('active', wpHighlightMode);
+  buildWorkingPalette();
+  render();
+  if(wpHighlightMode) toast('\uD83D\uDD26 Highlight mode \u2014 tap palette colours to light them up on the canvas');
+}
+function wpToggleHighlight(ci){
+  if(wpHighlight.has(ci)) wpHighlight.delete(ci); else wpHighlight.add(ci);
+  buildWorkingPalette();
+  render();
+}
+function drawHighlightOverlay(){
+  if(!wpHighlight.size) return;
+  const pal=activePalette();
+  ctx.save();
+  ctx.fillStyle='rgba(12,20,32,0.72)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    const ci=grid[r][c];
+    if(ci===null||!wpHighlight.has(ci)) continue;
+    const col=pal[ci]; if(!col) continue;
+    const types=(stitchGrid[r]&&stitchGrid[r][c])||['full'];
+    types.forEach(t=>drawStitch(ctx, c*CELL, r*CELL, CELL, t||'full', col));
+  }
+  lines.forEach(L=>{
+    if(!wpHighlight.has(L.ci)) return;
+    const col=pal[L.ci]; if(!col) return;
+    ctx.strokeStyle=`rgb(${col.r},${col.g},${col.b})`;
+    ctx.lineWidth=Math.max(1.5, CELL*0.22); ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(L.x1*CELL,L.y1*CELL); ctx.lineTo(L.x2*CELL,L.y2*CELL); ctx.stroke();
+  });
+  knots.forEach(k=>{
+    if(!wpHighlight.has(k.ci)) return;
+    const col=pal[k.ci]; if(!col) return;
+    ctx.fillStyle=`rgb(${col.r},${col.g},${col.b})`;
+    ctx.beginPath(); ctx.arc(k.x*CELL,k.y*CELL,Math.max(2,CELL*0.3),0,Math.PI*2); ctx.fill();
+  });
+  ctx.restore();
+}
+
 function drawConfettiScope(){
   // Night-vision overlay: dim the whole pattern, then mark isolated single
   // stitches (confetti) in neon so they're visible at ANY zoom level.
@@ -11339,7 +11492,12 @@ function drawConfettiScope(){
   }
   ctx.restore();
   const pct = total>0 ? ((confettiCount/total)*100).toFixed(1) : 0;
-  document.getElementById('confetti-stats').textContent = `Confetti ${pct}% • ${confettiCount} stitch${confettiCount!==1?'es':''}`;
+  const _sq=c=>`<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${c};vertical-align:-1px;margin:0 3px 0 1px"></span>`;
+  document.getElementById('confetti-stats').innerHTML =
+    `Confetti ${pct}% • ${confettiCount} stitch${confettiCount!==1?'es':''}`+
+    `<span style="display:block;font-size:.86em;opacity:.85;margin-top:2px;line-height:1.45">`+
+    `${_sq('#ff3df0')}<b>fully isolated</b> — no matching neighbour at all (worst)`+
+    `<br>${_sq('#00e5ff')}<b>near-isolated</b> — touches its colour only diagonally</span>`;
 }
 
 // ── FLOW SCORE ──
@@ -11362,6 +11520,7 @@ function computeFlowScore(){
     document.getElementById('flow-score-badge').textContent='—';
     document.getElementById('flow-score-label').textContent='Draw some stitches first';
     ['frag','loc','pal','work'].forEach(k=>{ document.getElementById('fm-'+k).textContent='—'; document.getElementById('fb-'+k).style.width='0%'; });
+    document.getElementById('flow-general-tip').classList.remove('show');
     return;
   }
   // Fragmentation: exponential penalty on confetti share — 0% → 100, 3% → 74,
@@ -11397,6 +11556,27 @@ function computeFlowScore(){
   setMetric('loc', loc);
   setMetric('pal', pal);
   setMetric('work', work);
+
+  // ── One general tip under the score, targeting the biggest bottleneck ──
+  // Fragmentation and Workability share a root cause (confetti / thread
+  // changes), so they collapse into a single message instead of repeating.
+  const tipEl=document.getElementById('flow-general-tip');
+  const metrics=[['frag',frag],['loc',loc],['pal',pal],['work',work]].sort((a,b)=>a[1]-b[1]);
+  const worst=metrics[0];
+  if(worst[1]>=80){
+    tipEl.innerHTML='\u2705 Nicely stitchable \u2014 no obvious bottlenecks. Big colour blocks, few thread changes.';
+    tipEl.classList.add('show');
+  } else {
+    const key = (worst[0]==='work' && frag<80) ? 'frag' : worst[0]; // merge confetti causes
+    const GENERAL_TIPS={
+      frag:`Your biggest win: <b>confetti</b>. ${isolated} scattered single stitch${isolated!==1?'es':''} each cost a full thread change for one cross. Run the \u2728 <b>Confetti tool</b> to merge them into neighbouring colours \u2014 it usually lifts Fragmentation and Workability together.`,
+      loc:`Your biggest win: <b>bigger colour blocks</b>. Colours are thinly spread, so runs per threaded needle are short. Group same-colour areas into larger connected patches where the design allows.`,
+      pal:`Your biggest win: <b>fewer colours</b>. ${numCol} colours is a lot for this canvas size \u2014 merge near-identical shades with the \u21c4 replace button in the working palette; the look barely changes but stitching gets much faster.`,
+      work:`Your biggest win: <b>longer runs</b>. Rows change colour very often, forcing constant re-threading \u2014 simplify busy multi-colour areas so each colour stitches in longer uninterrupted stretches.`
+    };
+    tipEl.innerHTML=(worst[1]<60?'\u26A0\uFE0F ':'\uD83D\uDCA1 ')+GENERAL_TIPS[key];
+    tipEl.classList.add('show');
+  }
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -11467,13 +11647,20 @@ function buildWorkingPalette(){
       num.className='wp-swatch-num';
       num.textContent=colourShortCode(ci);
       s.appendChild(num);
+      const rp=document.createElement('button');
+      rp.className='wp-swatch-rep';
+      rp.textContent='\u21c4';
+      rp.title='Replace this colour everywhere';
+      rp.addEventListener('click',e=>{ e.stopPropagation(); wpOpenReplace(ci); });
+      s.appendChild(rp);
       const del=document.createElement('button');
       del.className='wp-swatch-del';
       del.textContent='\xd7';
       del.title='Remove from palette';
       del.addEventListener('click',e=>{ e.stopPropagation(); removeFromWorkingPalette(ci); });
       s.appendChild(del);
-      s.addEventListener('click',()=>{ setActiveColor(ci); buildWorkingPalette(); });
+      if(wpHighlight.has(ci)) s.style.boxShadow='0 0 0 2.5px #ffd54f, 0 0 9px 2px rgba(255,213,79,.75)';
+      s.addEventListener('click',()=>{ if(wpHighlightMode){ wpToggleHighlight(ci); } else { setActiveColor(ci); buildWorkingPalette(); } });
       if(wpSort==='manual'){
         s.style.cursor='grab';
         addDragBehaviour(s, ci);
@@ -11499,14 +11686,20 @@ function buildWorkingPalette(){
       code.className = 'wp-list-code';
       code.textContent = colourShortCode(ci);
       info.appendChild(name); info.appendChild(code);
+      const rp = document.createElement('button');
+      rp.className = 'wp-list-del';
+      rp.textContent = '\u21c4';
+      rp.title = 'Replace this colour everywhere';
+      rp.addEventListener('click',e=>{ e.stopPropagation(); wpOpenReplace(ci); });
       const del = document.createElement('button');
       del.className = 'wp-list-del';
       del.textContent = 'x';
       del.title = 'Remove';
       del.addEventListener('click',e=>{ e.stopPropagation(); removeFromWorkingPalette(ci); });
       if(wpSort==='manual'){ row.prepend(makeDragHandle()); addDragBehaviour(row, ci); }
-      row.appendChild(sw); row.appendChild(info); row.appendChild(del);
-      row.addEventListener('click',()=>{ setActiveColor(ci); buildWorkingPalette(); });
+      row.appendChild(sw); row.appendChild(info); row.appendChild(rp); row.appendChild(del);
+      if(wpHighlight.has(ci)) row.style.boxShadow='inset 0 0 0 2px #ffd54f';
+      row.addEventListener('click',()=>{ if(wpHighlightMode){ wpToggleHighlight(ci); } else { setActiveColor(ci); buildWorkingPalette(); } });
       list.appendChild(row);
     });
     container.parentNode.insertBefore(list, container);
@@ -11526,14 +11719,20 @@ function buildWorkingPalette(){
       const code = document.createElement('div');
       code.className = 'wp-compact-code';
       code.textContent = colourShortCode(ci);
+      const rp = document.createElement('button');
+      rp.className = 'wp-compact-del';
+      rp.textContent = '\u21c4';
+      rp.title = 'Replace this colour everywhere';
+      rp.addEventListener('click',e=>{ e.stopPropagation(); wpOpenReplace(ci); });
       const del = document.createElement('button');
       del.className = 'wp-compact-del';
       del.textContent = 'x';
       del.title = 'Remove';
       del.addEventListener('click',e=>{ e.stopPropagation(); removeFromWorkingPalette(ci); });
       if(wpSort==='manual'){ row.prepend(makeDragHandle()); addDragBehaviour(row, ci); }
-      row.appendChild(sw); row.appendChild(name); row.appendChild(code); row.appendChild(del);
-      row.addEventListener('click',()=>{ setActiveColor(ci); buildWorkingPalette(); });
+      row.appendChild(sw); row.appendChild(name); row.appendChild(code); row.appendChild(rp); row.appendChild(del);
+      if(wpHighlight.has(ci)) row.style.boxShadow='inset 0 0 0 2px #ffd54f';
+      row.addEventListener('click',()=>{ if(wpHighlightMode){ wpToggleHighlight(ci); } else { setActiveColor(ci); buildWorkingPalette(); } });
       list.appendChild(row);
     });
     container.parentNode.insertBefore(list, container);
@@ -11603,6 +11802,7 @@ function addDragBehaviour(row, ci){
 
 function removeFromWorkingPalette(ci){
   workingPalette.delete(ci);
+  if(wpHighlight.delete(ci)) render();
   if(activeColorIdx===ci){
     const rem=[...workingPalette];
     if(rem.length) setActiveColor(rem[0]); else{ activeColorIdx=null; activeColor=null; }
@@ -11610,6 +11810,97 @@ function removeFromWorkingPalette(ci){
   buildWorkingPalette();
   buildPalette();
 }
+
+// ── REPLACE A WORKING-PALETTE COLOUR ─────────────────────────
+// Tap ⇄ on a swatch → pick any colour from the full brand palette. Every
+// stitch (grid), backstitch/long-stitch (lines) and French knot in the old
+// colour switches over; the working palette swaps the entry in place.
+let wpRepOldCi=null;
+function wpOpenReplace(oldCi){
+  wpRepOldCi=oldCi;
+  const badge=document.getElementById('wprep-old');
+  badge.innerHTML=`<span style="width:16px;height:16px;border-radius:4px;border:1px solid rgba(0,0,0,.15);background:${colourHex(oldCi)}"></span>${colourShortCode(oldCi)}`;
+  const search=document.getElementById('wprep-search');
+  search.value='';
+  wpRepBuildGrid('');
+  document.getElementById('wprep-overlay').style.display='flex';
+  setTimeout(()=>search.focus(),60);
+}
+let wpRepSort='code';
+function wpRepBuildGrid(filter){
+  const gridEl=document.getElementById('wprep-grid');
+  gridEl.innerHTML='';
+  const pal=activePalette();
+  const f=(filter||'').trim().toLowerCase();
+  const inWp=workingPalette;
+  const hueOf=c=>{ const r=c.r/255,g=c.g/255,b=c.b/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    if(mx===mn) return -1; // greys first
+    let h=mx===r?(g-b)/(mx-mn):mx===g?2+(b-r)/(mx-mn):4+(r-g)/(mx-mn);
+    return ((h*60)+360)%360; };
+  const lightOf=c=>0.299*c.r+0.587*c.g+0.114*c.b;
+  let idxs=pal.map((c,ci)=>ci).filter(ci=>{
+    const c=pal[ci];
+    return !f || (c.label||'').toLowerCase().includes(f) || colourShortCode(ci).toLowerCase().includes(f);
+  });
+  if(wpRepSort==='code')  idxs.sort((a,b)=>colourShortCode(a).localeCompare(colourShortCode(b),undefined,{numeric:true}));
+  if(wpRepSort==='name')  idxs.sort((a,b)=>(pal[a].label||'').localeCompare(pal[b].label||''));
+  if(wpRepSort==='hue')   idxs.sort((a,b)=>hueOf(pal[a])-hueOf(pal[b]) || lightOf(pal[b])-lightOf(pal[a]));
+  if(wpRepSort==='light') idxs.sort((a,b)=>lightOf(pal[b])-lightOf(pal[a]));
+  idxs.forEach(ci=>{
+    const card=document.createElement('div');
+    card.title=colourLabel(ci)+' — '+colourShortCode(ci);
+    card.style.cssText=`border-radius:8px;cursor:pointer;overflow:hidden;border:2px solid ${ci===wpRepOldCi?'#8B1A2B':(inWp.has(ci)?'#c9a2ab':'#eee2e5')};background:#fff`;
+    const sw=document.createElement('div');
+    sw.style.cssText=`height:38px;background:${colourHex(ci)};position:relative`;
+    if(inWp.has(ci)){ // small dot = already in working palette
+      const dot=document.createElement('span');
+      dot.style.cssText='position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%;background:#8B1A2B;border:1px solid #fff';
+      sw.appendChild(dot);
+    }
+    const code=document.createElement('div');
+    code.textContent=colourShortCode(ci);
+    code.style.cssText='font-size:.68rem;font-weight:700;color:#2b2226;padding:.15rem .3rem 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+    const name=document.createElement('div');
+    name.textContent=colourLabel(ci);
+    name.style.cssText='font-size:.6rem;color:#7d6b72;padding:0 .3rem .25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+    card.appendChild(sw); card.appendChild(code); card.appendChild(name);
+    card.addEventListener('click',()=>wpDoReplace(wpRepOldCi, ci));
+    gridEl.appendChild(card);
+  });
+  if(!gridEl.children.length) gridEl.innerHTML='<div style="grid-column:1/-1;font-size:.82rem;opacity:.7;padding:.4rem 0">No colours match.</div>';
+}
+function wpCloseReplace(){ document.getElementById('wprep-overlay').style.display='none'; wpRepOldCi=null; }
+function wpDoReplace(oldCi, newCi){
+  if(oldCi===null||newCi===undefined) return;
+  if(newCi===oldCi){ wpCloseReplace(); return; }
+  saveState('Replace colour');
+  let n=0;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    if(grid[r][c]===oldCi){ grid[r][c]=newCi; n++; }
+  }
+  let extra=0;
+  lines.forEach(L=>{ if(L.ci===oldCi){ L.ci=newCi; extra++; } });
+  knots.forEach(k=>{ if(k.ci===oldCi){ k.ci=newCi; extra++; } });
+  const mergedInto = workingPalette.has(newCi); // replacing into an existing entry = merge
+  workingPalette.delete(oldCi);
+  workingPalette.add(newCi);
+  if(wpHighlight.delete(oldCi)) wpHighlight.add(newCi); // highlight follows the colour
+  if(activeColorIdx===oldCi) setActiveColor(newCi);
+  buildWorkingPalette();
+  buildPalette();
+  render();
+  wpCloseReplace();
+  toast(`⇄ ${colourShortCode(oldCi)} → ${colourShortCode(newCi)}: ${n} stitch${n!==1?'es':''}${extra?` + ${extra} lines/knots`:''}${mergedInto?' (merged)':''}`);
+}
+(function(){
+  const ov=document.getElementById('wprep-overlay');
+  if(!ov) return;
+  document.getElementById('wprep-cancel').addEventListener('click',wpCloseReplace);
+  ov.addEventListener('click',e=>{ if(e.target===ov) wpCloseReplace(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') wpCloseReplace(); });
+  document.getElementById('wprep-search').addEventListener('input',function(){ wpRepBuildGrid(this.value); });
+  document.getElementById('wprep-sort').addEventListener('change',function(){ wpRepSort=this.value; wpRepBuildGrid(document.getElementById('wprep-search').value); });
+})();
 
 document.getElementById('lib-add-btn').addEventListener('click',()=>{
   libSelection.forEach(ci=>{ workingPalette.add(ci); });
@@ -13925,7 +14216,7 @@ document.querySelectorAll('.ct-btn[data-tool]').forEach(btn=>{
     const dpr = window.devicePixelRatio || 1;
     const RH = 28; // horizontal ruler height
     const RW = 32; // vertical ruler width
-    const FONT_B = 'bold 8px system-ui,sans-serif';
+    const FONT_B = 'bold 10.5px system-ui,sans-serif';
 
     // ── Horizontal ruler ──
     rulerH.width  = Math.round(canvasW * dpr);
@@ -13941,7 +14232,7 @@ document.querySelectorAll('.ct-btn[data-tool]').forEach(btn=>{
     const pxPerUnitH = (canvasW / COLS) * stPerUnit;
     const totalUnitsH = COLS / stPerUnit;
     hCtx.strokeStyle = color; hCtx.fillStyle = color;
-    hCtx.font = 'bold 7px system-ui,sans-serif';
+    hCtx.font = 'bold 9px system-ui,sans-serif';
     hCtx.textAlign='left'; hCtx.textBaseline='top';
     hCtx.fillText(unit, 2, 2);
     hCtx.font = FONT_B;
@@ -13971,10 +14262,10 @@ document.querySelectorAll('.ct-btn[data-tool]').forEach(btn=>{
     const pxPerUnitV = (canvasH / ROWS) * stPerUnit;
     const totalUnitsV = ROWS / stPerUnit;
     vCtx.strokeStyle = color; vCtx.fillStyle = color;
-    vCtx.font = 'bold 7px system-ui,sans-serif';
+    vCtx.font = 'bold 9px system-ui,sans-serif';
     vCtx.textAlign='center'; vCtx.textBaseline='top';
     vCtx.fillText(unit, RW/2, 2);
-    vCtx.font = 'bold 8px system-ui,sans-serif';
+    vCtx.font = FONT_B;
     for(let u=1; u<=Math.ceil(totalUnitsV)+1; u++){
       const pos = Math.round(u * pxPerUnitV);
       if(pos > canvasH + 2) break;
@@ -13988,7 +14279,7 @@ document.querySelectorAll('.ct-btn[data-tool]').forEach(btn=>{
     }
 
     // Corner label
-    corner.innerHTML = `<span style="color:${color};font-size:.58rem;font-weight:700">${unit}</span>`;
+    corner.innerHTML = `<span style="color:${color};font-size:.72rem;font-weight:700">${unit}</span>`;
   }
 
   // Expose so unit toggle buttons can call it
@@ -13997,6 +14288,14 @@ document.querySelectorAll('.ct-btn[data-tool]').forEach(btn=>{
   const rulerObs = new ResizeObserver(()=>{ if(window._vdRulers) drawRulers(); });
   rulerObs.observe(document.getElementById('grid-canvas'));
   window._rulerPostRender = ()=>{ if(window._vdRulers) drawRulers(); };
+
+  // Rulers ON by default — tick the toggle and fire both change listeners so
+  // state, overlay visibility and the unit row all initialise consistently.
+  // (Any 0-size draw before the editor opens is corrected by the
+  // ResizeObserver / _rulerPostRender hooks above.)
+  const _rcb = document.getElementById('vd-rulers');
+  _rcb.checked = true;
+  _rcb.dispatchEvent(new Event('change'));
 })();
 
 // ─────────────────────────────────────────────────────────────
@@ -14124,7 +14423,7 @@ document.querySelectorAll('.ct-btn[data-tool]').forEach(btn=>{
 
 // "Open Editor" now leads to the My Patterns page first (like StitchMate)
 function openApp(){
-  document.body.classList.remove('app-mode','calc-mode','tracker-mode');
+  document.body.classList.remove('app-mode','calc-mode','tracker-mode','cv-open');
   document.body.classList.add('projects-mode');
   pjSelectMode=false; pjSelected.clear();
   renderProjectsPage();
@@ -14132,7 +14431,7 @@ function openApp(){
   window.scrollTo(0,0);
 }
 function goHome(){
-  document.body.classList.remove('app-mode','projects-mode','calc-mode','tracker-mode');
+  document.body.classList.remove('app-mode','projects-mode','calc-mode','tracker-mode','cv-open');
   window.scrollTo(0,0);
 }
 
@@ -17515,7 +17814,18 @@ async function trkHandleLegend(file){
   document.getElementById('trk-chart-card').classList.remove('done');
   document.getElementById('trk-chart-status').textContent='';
   try{
-    const sniff = await trkSniffPdfKind(await file.arrayBuffer());
+    const _buf = await file.arrayBuffer();
+    if(await trkIsRasterPdf(_buf)){
+      st.style.color='#b25f10'; st.textContent='⚠ Scanned / non-vector PDF detected…';
+      const go = await trkConfirmRasterPdf(file.name);
+      if(!go){
+        card.classList.remove('done');
+        st.textContent='⚠ Upload cancelled — scanned/non-vector PDF. Please use the original digital PDF.';
+        return;
+      }
+      st.style.color=''; st.textContent='Reading legend…';
+    }
+    const sniff = await trkSniffPdfKind(_buf);
     if(sniff==='chart'){
       card.classList.remove('done');
       st.style.color='#b23b3b';
@@ -17546,11 +17856,11 @@ async function trkHandleLegend(file){
 }
 
 const TRK_OXS_SYMBOLS='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz0123456789+*#%&@=?!<>';
-async function trkHandleChartOxs(file){
+async function trkHandleChartOxs(file, preText){
   const st=document.getElementById('trk-chart-status'), card=document.getElementById('trk-chart-card');
-  st.textContent='Reading OXS…'; st.style.color='';
+  st.textContent=preText?'Reading Patternly file…':'Reading OXS…'; st.style.color='';
   try{
-    const text=await file.text();
+    const text=preText || await file.text();
     const doc=new DOMParser().parseFromString(text,'application/xml');
     if(doc.querySelector('parsererror')) throw new Error('Not a valid OXS/XML file.');
     const props=doc.querySelector('properties');
@@ -17613,11 +17923,11 @@ async function trkHandleChartOxs(file){
     trackerActiveProjectKey=file.name.replace(/[^a-zA-Z0-9]/g,'_');
     trackerProjectName=trkPendingName || (props.getAttribute('charttitle')||'').trim() || file.name.replace(/\.[^.]+$/,'');
     card.classList.add('done');
-    window.trackerExactFormat='OXS'; window.trkExactGrid=true;
-    st.textContent=`✅ ${file.name} — ${W}×${H}, ${trackerLegend.rowCount} colours (OXS · exact data)`;
+    window.trackerExactFormat=preText?'Patternly':'OXS'; window.trkExactGrid=true;
+    st.textContent=`✅ ${file.name} — ${W}×${H}, ${trackerLegend.rowCount} colours (${preText?'Patternly':'OXS'} · exact data)`;
     document.getElementById('trk-manual-btn').disabled=true;
     document.getElementById('trk-skip-btn').disabled=true;
-    await trkExactAfterLoad('OXS');
+    await trkExactAfterLoad(preText?'Patternly':'OXS');
   }catch(err){
     console.error(err);
     card.classList.remove('done');
@@ -17720,11 +18030,133 @@ async function trkExactContinue(){
   await tryBuildTracker();
 }
 
-async function trkHandleChartPat(file){
+// ── .patternly container format ──────────────────────────────────────────────
+// Layout: 6-byte magic "PTNLY1" · 1 byte container version · 1 byte inner
+// format (1 = PCStitch .pat) · scrambled payload. The scramble is a
+// position-salted XOR — symmetric, so the same function wraps and unwraps.
+// This is deliberate light obfuscation, not encryption: the goal is that a
+// .patternly file is NOT a valid .pat, so renaming it does nothing in
+// PCStitch or other apps. Import is one-way by design — Patternly never
+// exports back out to .pat.
+const PTNLY_MAGIC=[0x50,0x54,0x4E,0x4C,0x59,0x31]; // "PTNLY1"
+const PTNLY_FMT_PAT=1, PTNLY_FMT_OXS=2;
+const PTNLY_KEY=(()=>{ const s='Patternly\u00B7Luca-S\u00B7stitch\u00B7wrap\u00B72026'; const a=[]; for(let i=0;i<s.length;i++) a.push(s.charCodeAt(i)&0xFF); return a; })();
+function ptnlyScramble(bytes){
+  const out=new Uint8Array(bytes.length);
+  for(let i=0;i<bytes.length;i++) out[i]=bytes[i]^PTNLY_KEY[i%PTNLY_KEY.length]^(i&0xFF);
+  return out;
+}
+function ptnlyWrap(buf, innerFormat){ // ArrayBuffer → Uint8Array (.patternly bytes)
+  const payload=ptnlyScramble(new Uint8Array(buf));
+  const out=new Uint8Array(8+payload.length);
+  out.set(PTNLY_MAGIC,0); out[6]=1; out[7]=innerFormat||PTNLY_FMT_PAT;
+  out.set(payload,8);
+  return out;
+}
+function ptnlyUnwrap(buf){ // ArrayBuffer → {version, format, data:ArrayBuffer} | null
+  const b=new Uint8Array(buf);
+  if(b.length<9) return null;
+  for(let i=0;i<6;i++) if(b[i]!==PTNLY_MAGIC[i]) return null;
+  const plain=ptnlyScramble(b.subarray(8));
+  return {version:b[6], format:b[7], data:plain.buffer.slice(plain.byteOffset, plain.byteOffset+plain.byteLength)};
+}
+function ptnlyLooksLikeRawPat(buf){ // transition courtesy: a renamed plain .pat
+  const b=new Uint8Array(buf,0,Math.min(16,buf.byteLength));
+  const sig='PCStitch';
+  if(b.length<sig.length) return false;
+  for(let i=0;i<sig.length;i++) if(b[i]!==sig.charCodeAt(i)) return false;
+  return true;
+}
+// ── .Ptly converter (Features → Convert to .Ptly). One-way by design:
+//    accepts .pat and .oxs/.xml only, outputs same-name .Ptly downloads.
+//    .Ptly / .patternly inputs are refused — no reverse conversion ever. ──
+function ptlyOpenConverter(){
+  document.getElementById('ptlyc-results').innerHTML='';
+  document.getElementById('ptlyc-overlay').style.display='flex';
+}
+function ptlyCloseConverter(){ document.getElementById('ptlyc-overlay').style.display='none'; }
+async function ptlyConvertFiles(fileList){
+  const out=document.getElementById('ptlyc-results');
+  for(const f of Array.from(fileList)){
+    const line=document.createElement('div');
+    line.style.cssText='display:flex;align-items:center;gap:.5rem;justify-content:space-between;margin:.2rem 0';
+    out.appendChild(line);
+    const txt=document.createElement('span');
+    line.appendChild(txt);
+    const base=f.name.replace(/\.[^.]+$/,'');
+    try{
+      if(/\.(ptly|patternly)$/i.test(f.name)){
+        throw new Error('already a .Ptly file — converting from .Ptly to other formats isn\u2019t supported.');
+      }
+      const buf=await f.arrayBuffer();
+      let fmt=null;
+      if(/\.pat$/i.test(f.name)){
+        if(!ptnlyLooksLikeRawPat(buf)) throw new Error('not a valid PCStitch .pat file.');
+        fmt=PTNLY_FMT_PAT;
+      } else if(/\.(oxs|xml)$/i.test(f.name)){
+        const head=new TextDecoder().decode(new Uint8Array(buf,0,Math.min(200,buf.byteLength)));
+        if(!/<\?xml|<chart[\s>]/i.test(head)) throw new Error('not a valid OXS/XML file.');
+        fmt=PTNLY_FMT_OXS;
+      } else {
+        throw new Error('unsupported format — please use .pat or .oxs.');
+      }
+      const blob=new Blob([ptnlyWrap(buf, fmt)],{type:'application/octet-stream'});
+      txt.textContent=`✅ ${base}.Ptly ready`;
+      const btn=document.createElement('button');
+      btn.textContent='⬇ Download';
+      btn.style.cssText='flex-shrink:0;padding:.3rem .7rem;border:1.5px solid var(--lp-red,#8B1A2B);background:var(--lp-red,#8B1A2B);color:#fff;border-radius:8px;cursor:pointer;font-size:.82rem;font-family:inherit';
+      btn.onclick=()=>{ expBlobDownload(blob, base+'.Ptly'); btn.textContent='✓ Downloaded'; btn.disabled=true; btn.style.opacity='.55'; };
+      line.appendChild(btn);
+    }catch(err){
+      txt.textContent=`⚠ ${f.name}: ${err.message}`;
+      txt.style.color='#b23b3b';
+    }
+  }
+}
+(function(){
+  const drop=document.getElementById('ptlyc-drop'), input=document.getElementById('ptlyc-input');
+  if(!drop) return;
+  drop.addEventListener('click',()=>input.click());
+  input.addEventListener('change',function(){ if(this.files.length) ptlyConvertFiles(this.files); this.value=''; });
+  drop.addEventListener('dragover',e=>{e.preventDefault(); drop.style.borderColor='var(--lp-red,#8B1A2B)';});
+  drop.addEventListener('dragleave',()=>{drop.style.borderColor='';});
+  drop.addEventListener('drop',e=>{
+    e.preventDefault(); drop.style.borderColor='';
+    if(e.dataTransfer.files.length) ptlyConvertFiles(e.dataTransfer.files);
+  });
+  document.getElementById('ptlyc-close').addEventListener('click',ptlyCloseConverter);
+  document.getElementById('ptlyc-overlay').addEventListener('click',e=>{ if(e.target.id==='ptlyc-overlay') ptlyCloseConverter(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') ptlyCloseConverter(); });
+})();
+
+async function trkHandleChartPatternly(file){
   const st=document.getElementById('trk-chart-status'), card=document.getElementById('trk-chart-card');
-  st.textContent='Reading PCStitch file…'; st.style.color='';
+  st.textContent='Reading Patternly file…'; st.style.color='';
   try{
-    const d=pjParsePatData(await file.arrayBuffer());
+    const buf=await file.arrayBuffer();
+    const wrapped=ptnlyUnwrap(buf);
+    if(wrapped){
+      if(wrapped.format===PTNLY_FMT_PAT) return trkHandleChartPat(file, wrapped.data);
+      if(wrapped.format===PTNLY_FMT_OXS) return trkHandleChartOxs(file, new TextDecoder().decode(new Uint8Array(wrapped.data)));
+      throw new Error('This .Ptly file uses a newer inner format this version cannot read.');
+    }
+    // transition courtesy: plainly renamed .pat / .oxs still open
+    if(ptnlyLooksLikeRawPat(buf)) return trkHandleChartPat(file, buf);
+    const head=new TextDecoder().decode(new Uint8Array(buf,0,Math.min(200,buf.byteLength)));
+    if(/<\?xml|<chart[\s>]/i.test(head)) return trkHandleChartOxs(file, new TextDecoder().decode(new Uint8Array(buf)));
+    throw new Error('Not a valid .Ptly file.');
+  }catch(err){
+    console.error(err);
+    card.classList.remove('done');
+    st.style.color='#b23b3b'; st.textContent='⚠ '+err.message;
+  }
+}
+
+async function trkHandleChartPat(file, preBuf){
+  const st=document.getElementById('trk-chart-status'), card=document.getElementById('trk-chart-card');
+  st.textContent=preBuf?'Reading Patternly file…':'Reading PCStitch file…'; st.style.color='';
+  try{
+    const d=pjParsePatData(preBuf || await file.arrayBuffer());
     const {W,H}=d;
     // assign a distinct text symbol per used palette entry
     const usedPi=new Set();
@@ -17769,13 +18201,13 @@ async function trkHandleChartPat(file){
     trackerActiveProjectKey=file.name.replace(/[^a-zA-Z0-9]/g,'_');
     trackerProjectName=trkPendingName || d.title || file.name.replace(/\.[^.]+$/,'');
     card.classList.add('done');
-    window.trackerExactFormat='PCStitch'; window.trkExactGrid=true;
+    window.trackerExactFormat=preBuf?'Patternly':'PCStitch'; window.trkExactGrid=true;
     const bsN=trackerGrid.backstitch.length, knN=trackerGrid.knotsList.length;
-    st.textContent=`✅ ${file.name} — ${W}×${H}, ${trackerLegend.rowCount} colours (PCStitch · exact data)`
+    st.textContent=`✅ ${file.name} — ${W}×${H}, ${trackerLegend.rowCount} colours (${preBuf?'Patternly':'PCStitch'} · exact data)`
       + (bsN?` · ${bsN} backstitch`:'') + (knN?` · ${knN} knots`:'');
     document.getElementById('trk-manual-btn').disabled=true;
     document.getElementById('trk-skip-btn').disabled=true;
-    await trkExactAfterLoad('PCStitch');
+    await trkExactAfterLoad(preBuf?'Patternly':'PCStitch');
   }catch(err){
     console.error(err);
     card.classList.remove('done');
@@ -17920,6 +18352,7 @@ async function trkExtractPdfBackstitch(buf, grid){
   return out.length?out:null;
 }
 async function trkHandleChart(file){
+  if(/\.(ptly|patternly)$/i.test(file.name)) return trkHandleChartPatternly(file);
   if(/\.pat$/i.test(file.name)) return trkHandleChartPat(file);
   window.trkExactGrid=false;
   { const b=document.getElementById('trk-exact-continue'); if(b) b.style.display='none'; }
@@ -17943,7 +18376,18 @@ async function trkHandleChart(file){
       return;
     }
     const expectedWidth = (trackerLegend && trackerLegend.stitchesSize ? trackerLegend.stitchesSize.w : null) || trkManualWidth;
-    const sniff = await trkSniffPdfKind(await file.arrayBuffer());
+    const _buf = await file.arrayBuffer();
+    if(await trkIsRasterPdf(_buf)){
+      st.style.color='#b25f10'; st.textContent='⚠ Scanned / non-vector PDF detected…';
+      const go = await trkConfirmRasterPdf(file.name);
+      if(!go){
+        card.classList.remove('done');
+        st.textContent='⚠ Upload cancelled — scanned/non-vector PDF. Please use the original digital PDF.';
+        return;
+      }
+      st.style.color=''; st.textContent='Reading chart…';
+    }
+    const sniff = await trkSniffPdfKind(_buf);
     if(sniff==='legend'){
       card.classList.remove('done');
       st.style.color='#b23b3b';
@@ -17979,7 +18423,10 @@ async function trkHandleChart(file){
   const sel=document.getElementById('trk-chart-fmt'); if(!sel) return;
   const input=document.getElementById('trk-chart-input'), desc=document.getElementById('trk-chart-desc');
   const apply=()=>{
-    if(sel.value==='oxs'){
+    if(sel.value==='patternly'){
+      input.setAttribute('accept','.Ptly,.ptly,.patternly');
+      desc.textContent='Patternly\u2019s own format \u2014 exact data, 100% accuracy.';
+    } else if(sel.value==='oxs'){
       input.setAttribute('accept','.oxs,.xml');
       desc.textContent='Exported from your stitch software — exact data, 100% accuracy.';
     } else if(sel.value==='pat'){
@@ -18038,6 +18485,59 @@ async function trkSniffPdfKind(buf){
   }catch(e){ return 'unknown'; }
 }
 
+// ── Raster (scanned / image-based) PDF detection: Patternly reads the TEXT and
+//    VECTOR layers of a PDF. A scanned kit has neither — pages are one big
+//    image — so parsing accuracy collapses. Detect it up front and make the
+//    user explicitly accept the risk before we try. ──
+async function trkIsRasterPdf(buf){
+  try{
+    const pdf=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;
+    const nPages=Math.min(pdf.numPages,2);
+    const O=pdfjsLib.OPS;
+    const IMG=[O.paintImageXObject,O.paintInlineImageXObject,O.paintImageMaskXObject,O.paintJpegXObject].filter(v=>v!==undefined);
+    let textItems=0, imageOps=0, textOps=0;
+    for(let p=1;p<=nPages;p++){
+      const page=await pdf.getPage(p);
+      const content=await page.getTextContent();
+      textItems += content.items.filter(it=>it.str && it.str.trim()).length;
+      const ops=await page.getOperatorList();
+      for(const fn of ops.fnArray){
+        if(IMG.indexOf(fn)!==-1) imageOps++;
+        else if(fn===O.showText || fn===O.showSpacedText) textOps++;
+      }
+    }
+    // A vector chart/legend page carries hundreds of glyphs; a scan carries
+    // essentially none and paints one or more page-sized images instead.
+    return (textItems < 20 && textOps < 20 && imageOps > 0);
+  }catch(e){ console.warn('[Patternly] raster sniff failed (ignored)', e); return false; }
+}
+
+// Resolves true = user accepted the risk, false = any dismissal (Cancel,
+// overlay click, Esc). Uses pjShowModal because native confirm() is silently
+// blocked inside the sandboxed iframe.
+function trkConfirmRasterPdf(fileName){
+  return new Promise(resolve=>{
+    let settled=false;
+    const done=v=>{ if(!settled){ settled=true; resolve(v); } };
+    pjShowModal({
+      title:'Non-vector PDF detected',
+      body:`<b>${(fileName||'This file').replace(/</g,'&lt;')}</b> looks like a scanned or image-based (non-vector) PDF.<br><br>`+
+        `Patternly reads the text and vector data inside a PDF — with a scanned file the detected stitches, symbols and colours <b>may be incomplete or inaccurate</b>.<br><br>`+
+        `For best results, use the original digital PDF supplied with your kit.`,
+      requireCheck:'I understand \u2014 proceed at my own risk',
+      confirmLabel:'Proceed anyway',
+      danger:true,
+      onConfirm(){ done(true); }
+    });
+    // Any other way the modal closes counts as "don't proceed".
+    const ov=document.getElementById('pjm-overlay');
+    const obs=new MutationObserver(()=>{
+      if(!ov.classList.contains('show')){ obs.disconnect(); setTimeout(()=>done(false),0); }
+    });
+    obs.observe(ov,{attributes:true,attributeFilter:['class']});
+  });
+}
+
 ['legend','chart'].forEach(kind=>{
   const input=document.getElementById(`trk-${kind}-input`), card=document.getElementById(`trk-${kind}-card`);
   const handler = kind==='legend' ? trkHandleLegend : trkHandleChart;
@@ -18047,8 +18547,8 @@ async function trkSniffPdfKind(buf){
   card.addEventListener('drop',e=>{
     e.preventDefault(); card.style.borderColor='';
     const f=e.dataTransfer.files[0];
-    if(f && (f.type==='application/pdf' || /\.(oxs|xml|pat)$/i.test(f.name))) handler(f);
-    else if(f) toast('Please drop a PDF, OXS, or PCStitch .pat file');
+    if(f && (f.type==='application/pdf' || /\.(oxs|xml|pat|ptly|patternly)$/i.test(f.name))) handler(f);
+    else if(f) toast('Please drop a PDF, OXS, .pat or .Ptly file');
   });
 });
 
@@ -18313,6 +18813,7 @@ function lpMmAction(what){
   if(what==='photo'){ startWithPhoto(); }
   else if(what==='scratch'){ inApp ? pjGuardedLeave(()=>pjNewPattern()) : pjNewPattern(); }
   else if(what==='tracker'){ trackerNav(inApp); }
+  else if(what==='ptlyconv'){ ptlyOpenConverter(); }
   else if(what==='fabric'||what==='time'||what==='thread'){ inApp ? edNav(what) : openCalculators(what); }
 }
 function lpMmNav(hash){
