@@ -2589,7 +2589,10 @@ body.dark .theme-switch .ts-knob::before{content:'☀️'}
 /* Editor dark: counter-invert so the switch keeps its authored colours under the app-wrapper inversion */
 body.dark.app-mode #tb-nav .theme-switch{filter:invert(1) hue-rotate(180deg)}
 /* Mobile editor: nav links hide, but keep the switch reachable */
-@media(max-width:820px){#tb-nav{display:flex;flex:0 0 auto;gap:0}#tb-nav > a,#tb-nav .lp-nav-dd{display:none}}
+@media(max-width:820px){#tb-nav{display:flex;flex:0 0 auto;gap:0}#tb-nav > a,#tb-nav .lp-nav-dd{display:none}#tb-nav .theme-switch{display:none}}
+#tb-menu-btn{display:none;background:none;border:1.5px solid #eadde1;border-radius:9px;width:36px;height:36px;cursor:pointer;font-size:1.05rem;line-height:1;flex-shrink:0;color:#2b2226;align-items:center;justify-content:center;margin-left:.4rem}
+@media(max-width:820px){#tb-menu-btn{display:inline-flex}}
+body.dark.app-mode #lp-mobile-menu{filter:none} /* menu sits outside the inverted app layer — keep authored dark colours */
 
 /* ── EDITOR DARK MODE ──
    The editor is styled with hundreds of hardcoded light colours (largely inline),
@@ -2651,6 +2654,7 @@ body.tracker-mode{overflow:auto}
 .trk-fmt select{font-size:.78rem;font-weight:600;padding:.25rem .5rem;border:1.5px solid #d9c8ce;border-radius:8px;background:#fff;color:var(--lp-ink,#2b2226);cursor:pointer}
 .trk-fmt select:focus{outline:none;border-color:var(--lp-red,#8B1A2B)}
 .trk-card.done .trk-clear{display:inline-block}
+#trk-exact-continue{margin-top:.55rem;border:1.5px solid var(--lp-red,#8B1A2B);background:var(--lp-red,#8B1A2B);color:#fff;border-radius:8px;padding:.4rem .8rem;font-size:.72rem;font-weight:700;cursor:pointer}
 #trk-manual-btn{margin-top:.55rem;border:1.5px dashed #d9c8ce;background:none;border-radius:8px;padding:.35rem .6rem;font-size:.7rem;font-weight:700;color:var(--lp-red,#8B1A2B);cursor:pointer}
 #trk-manual-btn:disabled{opacity:.4;cursor:default}
 #trk-skip-btn{margin-top:.35rem;border:none;background:none;font-size:.7rem;font-weight:700;color:var(--lp-muted,#7d6b72);cursor:pointer;text-decoration:underline}
@@ -2839,7 +2843,21 @@ body.dark #trk-modes button{background:#221b2d;border-color:#4a3d55}
 /* HERO */
 #lp-hero{max-width:1100px;margin:0 auto;padding:5rem 2rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
 @media(max-width:860px){#lp-hero{grid-template-columns:1fr;gap:2.5rem;padding:3rem 1.5rem 2rem}}
-#lp-mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--lp-border);box-shadow:0 16px 32px rgba(43,34,38,.14);padding:.35rem 0 .6rem}
+#lp-mobile-menu{display:none;position:fixed;top:var(--mm-top,64px);left:0;right:0;z-index:960;background:#fff;border-bottom:1px solid var(--lp-border);box-shadow:0 16px 32px rgba(43,34,38,.22);padding:.35rem 0 .6rem;max-height:calc(100vh - var(--mm-top,64px));overflow-y:auto}
+.lp-mm-acc{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;padding:.72rem 1.4rem;font-family:inherit;font-size:.95rem;font-weight:500;color:var(--lp-ink);cursor:pointer;text-align:left}
+.lp-mm-acc:active{background:var(--lp-red-light)}
+.lp-mm-chev{font-size:.75rem;color:var(--lp-muted);transition:transform .2s}
+.lp-mm-acc.open .lp-mm-chev{transform:rotate(180deg)}
+.lp-mm-panel{display:none;background:#fdf8f9}
+.lp-mm-panel.open{display:block}
+#mm-editor-extras{display:none;border-top:1px solid var(--lp-border);margin-top:.35rem}
+body.app-mode #mm-editor-extras{display:block}
+.lp-mm-theme{display:flex;align-items:center;justify-content:space-between;padding:.72rem 1.4rem;border-top:1px solid var(--lp-border);margin-top:.35rem}
+.lp-mm-theme span{font-size:.95rem;font-weight:500;color:var(--lp-ink)}
+body.dark .lp-mm-acc{color:#efe9f3}
+body.dark .lp-mm-panel{background:#251e36}
+body.dark .lp-mm-theme{border-color:#37303f}
+body.dark .lp-mm-theme span{color:#efe9f3}
 #lp-mobile-menu.open{display:block}
 #lp-mobile-menu a{display:block;padding:.72rem 1.4rem;text-decoration:none;color:var(--lp-ink);font-size:.95rem;font-weight:500}
 #lp-mobile-menu a:active{background:var(--lp-red-light)}
@@ -2851,9 +2869,10 @@ body.dark #lp-menu-btn{border-color:#37303f;color:#efe9f3}
 @media(max-width:860px){
   #lp-logo-img{height:64px!important}
   .lp-nav-inner{gap:.5rem;padding:.4rem 1rem}
-  .lp-cta-btn{margin-left:auto;padding:.4rem .8rem;font-size:.8rem}
+  .lp-cta-btn{margin-left:auto !important;padding:.4rem .8rem;font-size:.8rem;order:2}
   .lp-nav-links{display:none}
-  #lp-menu-btn{display:inline-flex !important;align-items:center;justify-content:center;order:10}
+  #lp-theme-btn{display:none !important} /* theme toggle lives inside the menu on mobile */
+  #lp-menu-btn{display:inline-flex !important;align-items:center;justify-content:center;order:3}
 }
 .lp-hero-badge{display:inline-flex;align-items:center;gap:.4rem;background:var(--lp-red-light);color:var(--lp-red);font-size:.75rem;font-weight:600;padding:.35rem .8rem;border-radius:99px;margin-bottom:1.25rem;border:1px solid #f5c5cd}
 .lp-h1{font-family:'DM Serif Display',serif;font-size:3rem;line-height:1.18;color:var(--lp-ink);margin-bottom:1.25rem}
@@ -3401,6 +3420,20 @@ input[type=range]{accent-color:var(--accent)}
 .aida-select:hover{border-color:var(--accent)}
 .aida-select:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(139,26,43,.15)}
 .aida-wrap{position:relative}
+.fabric-trigger{width:100%;padding:.42rem 1.8rem .42rem .55rem;border:1.5px solid #efe0e2;border-radius:8px;font-size:.78rem;font-family:inherit;color:var(--ink);background:#fafafa;cursor:pointer;text-align:left;outline:none;transition:border-color .15s}
+.fabric-trigger:hover,.fabric-trigger.open{border-color:var(--accent)}
+.fabric-trigger.open{box-shadow:0 0 0 2px rgba(139,26,43,.15)}
+.fabric-pop{position:absolute;z-index:60;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1.5px solid #efe0e2;border-radius:10px;box-shadow:0 10px 28px rgba(43,34,38,.16);max-height:290px;overflow-y:auto;padding:.3rem}
+.fabric-group{font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lp-muted,#7d6b72);padding:.42rem .55rem .2rem}
+.fabric-item{padding:.42rem .55rem;border-radius:7px;font-size:.76rem;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.fabric-item:hover{background:#faf3f4}
+.fabric-item.sel{background:rgba(139,26,43,.08);font-weight:700;color:var(--accent)}
+.fabric-item .fi-cm{font-size:.68rem;color:var(--lp-muted,#7d6b72);font-weight:400}
+body.dark .fabric-trigger{background:#221b2d;border-color:#4a3d55;color:#efe6f4}
+body.dark .fabric-pop{background:#221b2d;border-color:#4a3d55;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+body.dark .fabric-item{color:#efe6f4}
+body.dark .fabric-item:hover{background:#2d2440}
+body.dark .fabric-item.sel{background:rgba(255,255,255,.08);color:#f0b8c2}
 .aida-wrap::after{content:"";position:absolute;right:.6rem;top:50%;transform:translateY(-50%);width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--accent);pointer-events:none}
 
 
@@ -3556,14 +3589,24 @@ input[type=range]{accent-color:var(--accent)}
   .topbar-logo img{height:40px !important}
   .topbar-logo span{display:none}
   #pattern-name{width:auto;flex:1;min-width:80px;font-size:.8rem;order:1}
+  /* One clean row: logo · history|undo|redo · 💾 · ⬇ · ☰  (Clear moved to the ☰ menu) */
   .topbar-actions{
-    order:3;width:100%;justify-content:flex-end;gap:.3rem;flex-wrap:wrap;
+    order:0;width:auto;margin-left:auto;justify-content:flex-end;gap:.25rem;flex-wrap:nowrap;
   }
-  .btn{padding:.35rem .55rem;font-size:.7rem}
-  #save-btn,#download-btn,#clear-btn{font-size:0}
-  #save-btn::before{content:"💾";font-size:1rem}
-  #download-btn::before{content:"⬇";font-size:1rem}
-  #clear-btn::before{content:"🗑";font-size:1rem}
+  .btn{padding:.35rem .5rem;font-size:.7rem}
+  .tbh-btn{padding:.3rem .4rem}
+  /* equal 34px squares, black & white (grayscale neutralises the emoji tints) */
+  #save-btn,#download-btn{
+    font-size:0;width:34px;height:34px;padding:0 !important;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:#fff !important;border:1.5px solid #d8ccce !important;
+    color:#2b2226 !important;border-radius:9px;box-shadow:none !important;
+    filter:grayscale(1);
+  }
+  #save-btn::before{content:"💾";font-size:1.05rem}
+  #download-btn::before{content:"⬇";font-size:1.05rem}
+  #clear-btn{display:none !important}
+  #tb-menu-btn{margin-left:.25rem}
 
   /* Hide topbar zoom on mobile — show floating instead */
   #topbar-zoom-controls{display:none !important}
@@ -3668,7 +3711,7 @@ input[type=range]{accent-color:var(--accent)}
   #rp-backdrop.show{display:block}
 
   /* Editor topbar logo matches the home page size */
-  .topbar-logo img{height:64px !important}
+  .topbar-logo img{height:54px !important}
 }
 #view-btn:hover,#adjust-colors-btn:hover{background:#a52338 !important}
 #tl-match-toggle:hover{background:#f8d0d8 !important}
@@ -3721,7 +3764,23 @@ input[type=range]{accent-color:var(--accent)}
 #xp-close:hover{background:#fbe3e7;color:var(--accent)}
 .xp-scroll{overflow-y:auto;padding:.7rem .9rem;flex:1}
 /* ── Photo conversion preview modal ── */
+#cv-tabs{display:flex;gap:.3rem;margin-bottom:.9rem;background:#f6edef;border-radius:9px;padding:3px}
+#cv-tabs button{flex:1;border:0;background:transparent;border-radius:7px;padding:.42rem .3rem;font-size:.72rem;font-weight:700;color:var(--lp-muted,#7d6b72);cursor:pointer;font-family:inherit;white-space:nowrap}
+#cv-tabs button.active{background:#fff;color:var(--lp-red,#8B1A2B);box-shadow:0 1px 4px rgba(43,34,38,.12)}
+.cv-adj-row{margin-bottom:.65rem}
+.cv-adj-row input[type=range]{width:100%;accent-color:var(--lp-red,#8B1A2B)}
+#cv-adj-reset{width:100%;margin-top:.2rem;padding:.42rem;border:1.5px solid #efe0e2;border-radius:8px;background:#fff;color:var(--lp-muted,#7d6b72);font-size:.74rem;font-weight:700;cursor:pointer;font-family:inherit}
+#cv-adj-reset:hover{border-color:var(--lp-red,#8B1A2B);color:var(--lp-red,#8B1A2B)}
+.cv-hint{font-size:.66rem;color:var(--lp-muted,#7d6b72);line-height:1.5;margin-top:.7rem}
+.mask-mode-btn{flex:1;padding:.34rem;border-radius:7px;border:1.5px solid #efe0e2;background:#fff;color:var(--muted,#7d6b72);font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .12s}
+.mask-mode-btn.active{background:var(--accent,#8B1A2B);border-color:var(--accent,#8B1A2B);color:#fff}
+#cv-cc-result{background:#fdf5f7;border-radius:8px;padding:.45rem .6rem;font-size:.72rem;color:var(--lp-muted,#7d6b72);margin-top:.2rem}
+#cv-cc-result b{color:#2E7D32}
 #cv-modal{display:none;position:fixed;inset:0;z-index:690;background:rgba(23,18,32,.5)}
+/* The floating quick bar and its side emblems sit above the photo-preview
+   modal (z 7000 vs 690) and cover the Convert button on phones — hide all
+   three while the preview is open; cvClose restores them for the editor. */
+body.cv-open #quick-bar, body.cv-open #qb-left-btn, body.cv-open #qb-right-btn{display:none !important}
 #cv-modal.open{display:flex;align-items:center;justify-content:center;padding:16px}
 #cv-card{background:#fff;border:1.5px solid #eadde1;border-radius:16px;box-shadow:0 24px 64px rgba(43,34,38,.35);max-width:min(980px,100%);width:100%;max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden}
 #cv-head{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;border-bottom:1px solid #f0e4e8;font-size:.95rem;color:#2b2226}
@@ -4039,7 +4098,6 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
           <a href="#" onclick="openCalculators('thread');return false"><b>Thread Calculator</b><span>Skeins per colour, with safety margin</span></a>
         </div>
       </div>
-      <a href="#coming-soon">Coming soon</a>
       <a href="#about">About</a>
       <a href="https://luca-s.com/" target="_blank" rel="noopener" style="color:var(--lp-red);font-weight:600">Luca·S Shop ↗</a>
     </div>
@@ -4047,20 +4105,34 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
     <button id="lp-theme-btn" class="theme-switch" onclick="toggleTheme()" title="Toggle light/dark theme" aria-label="Toggle dark mode"><span class="ts-knob"></span></button>
     <button class="lp-cta-btn" onclick="openApp()" style="margin-left:0">Open Editor →</button>
   </div>
-  <!-- Mobile dropdown menu -->
-  <div id="lp-mobile-menu">
-    <a href="#features" onclick="lpCloseMenu()">Features</a>
-    <a href="#" onclick="lpCloseMenu();trackerNav();return false">Stitch Tracker</a>
-    <a href="#how-it-works" onclick="lpCloseMenu()">How it works</a>
-    <div class="lp-mm-label">Calculators</div>
-    <a href="#" onclick="lpCloseMenu();openCalculators('fabric');return false" class="lp-mm-sub">📐 Fabric Calculator</a>
-    <a href="#" onclick="lpCloseMenu();openCalculators('time');return false" class="lp-mm-sub">⏱ Time Calculator</a>
-    <a href="#" onclick="lpCloseMenu();openCalculators('thread');return false" class="lp-mm-sub">🧵 Thread Calculator</a>
-    <a href="#coming-soon" onclick="lpCloseMenu()">Coming soon</a>
-    <a href="#about" onclick="lpCloseMenu()">About</a>
-    <a href="https://luca-s.com/" target="_blank" rel="noopener" onclick="lpCloseMenu()" style="color:var(--lp-red);font-weight:600">Luca·S Shop ↗</a>
-  </div>
 </nav>
+
+<!-- Mobile dropdown menu — shared by the landing header AND the editor topbar,
+     mirrors the desktop nav: Features ▾ / How it works / Calculators ▾ / About / Shop -->
+<div id="lp-mobile-menu">
+  <button class="lp-mm-acc" type="button">Features <span class="lp-mm-chev">▾</span></button>
+  <div class="lp-mm-panel">
+    <a href="#" onclick="lpCloseMenu();lpMmAction('photo');return false" class="lp-mm-sub">🖼 Upload Image</a>
+    <a href="#" onclick="lpCloseMenu();lpMmAction('scratch');return false" class="lp-mm-sub">✏️ Start from Scratch</a>
+    <a href="#" onclick="lpCloseMenu();lpMmAction('tracker');return false" class="lp-mm-sub">🧭 Stitch Tracker</a>
+  </div>
+  <a href="#how-it-works" onclick="lpMmNav('#how-it-works');return false">How it works</a>
+  <button class="lp-mm-acc" type="button">Calculators <span class="lp-mm-chev">▾</span></button>
+  <div class="lp-mm-panel">
+    <a href="#" onclick="lpCloseMenu();lpMmAction('fabric');return false" class="lp-mm-sub">📐 Fabric Calculator</a>
+    <a href="#" onclick="lpCloseMenu();lpMmAction('time');return false" class="lp-mm-sub">⏱ Time Calculator</a>
+    <a href="#" onclick="lpCloseMenu();lpMmAction('thread');return false" class="lp-mm-sub">🧵 Thread Calculator</a>
+  </div>
+  <a href="#about" onclick="lpMmNav('#about');return false">About</a>
+  <a href="https://luca-s.com/" target="_blank" rel="noopener" onclick="lpCloseMenu()" style="color:var(--lp-red);font-weight:600">Luca·S Shop ↗</a>
+  <div id="mm-editor-extras">
+    <a href="#" onclick="lpCloseMenu();document.getElementById('clear-btn').click();return false">🗑 Clear canvas</a>
+  </div>
+  <div class="lp-mm-theme">
+    <span>🌙 Dark mode</span>
+    <button class="theme-switch" id="lp-mm-theme-btn" onclick="toggleTheme()" title="Toggle light/dark theme" aria-label="Toggle dark mode"><span class="ts-knob"></span></button>
+  </div>
+</div>
 
 <div id="landing-page">
 
@@ -4500,6 +4572,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         <p>The colour key — symbols, thread codes and stitch counts.</p>
         <div class="trk-status" id="trk-legend-status"></div>
         <button class="trk-clear" id="trk-legend-clear" onclick="event.stopPropagation();trkClearLegend()">✕ Clear file</button>
+        <button id="trk-exact-continue" onclick="event.stopPropagation();trkExactContinue()" style="display:none">➡ Continue with generic symbols</button>
         <button id="trk-manual-btn" onclick="event.stopPropagation();trkManualOpen()" disabled>✍️ No legend? Assign colours manually</button>
         <button id="trk-skip-btn" onclick="event.stopPropagation();trkSkipOpen()" disabled>⏭ Skip — track by symbols only</button>
       </div>
@@ -4530,6 +4603,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
               <button id="trk-grid-btn" title="Grid settings">⚙</button>
               <div id="trk-grid-pop">
                 <label class="tg-row"><span>Grid</span><input type="checkbox" id="tg-on" checked></label>
+                <label class="tg-row" id="tg-bs-row" style="display:none"><span>Backstitch</span><input type="checkbox" id="tg-bs" checked></label>
                 <div class="tg-row"><span>Line opacity</span><span id="tg-op-val">35%</span></div>
                 <input type="range" id="tg-op" min="5" max="100" value="35">
                 <div class="tg-row"><span>Block size</span></div>
@@ -4847,6 +4921,12 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         <div id="cv-info"></div>
       </div>
       <div id="cv-controls">
+        <div id="cv-tabs">
+          <button data-t="size" class="active">Size</button>
+          <button data-t="adjust">🎨 Adjust colours</button>
+          <button data-t="confetti">✨ Confetti</button>
+        </div>
+        <div id="cv-tab-size">
         <div class="cv-label">Pattern size (stitches wide) — <span id="cv-w-val">100</span></div>
         <div class="cv-slider"><button id="cv-w-minus">−</button><input type="range" id="cv-w-range" min="20" max="400" step="5"><button id="cv-w-plus">+</button></div>
         <div id="cv-rec-hint"></div>
@@ -4854,6 +4934,46 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         <div class="cv-slider"><button id="cv-col-minus">−</button><input type="range" id="cv-col-range" min="5" max="60" step="1"><button id="cv-col-plus">+</button></div>
         <div class="cv-label" style="margin-top:1rem">Thread brand</div>
         <div id="cv-brands"></div>
+        <p class="cv-hint">💡 Size, colour count and brand can all be changed after conversion too — from the editor's sidebar.</p>
+        </div>
+        <div id="cv-tab-adjust" style="display:none">
+          <div class="cv-label" style="margin-bottom:.25rem">Style</div>
+          <select id="cv-adj-style" style="width:100%;padding:.35rem .5rem;border:1.5px solid #efe0e2;border-radius:7px;font-size:.75rem;font-family:inherit;outline:none;background:#fafafa;color:#2b2226;cursor:pointer;margin-bottom:.7rem">
+            <option value="balanced">Balanced</option>
+            <option value="pastel">Soft Pastel</option>
+            <option value="detail">High Detail</option>
+            <option value="bw">Black &amp; White</option>
+          </select>
+          <div class="cv-adj-row"><span class="cv-label">Brightness — <span id="cv-adj-br-val">0</span></span>
+            <input type="range" id="cv-adj-br" min="-100" max="100" value="0"></div>
+          <div class="cv-adj-row"><span class="cv-label">Contrast — <span id="cv-adj-ct-val">0</span></span>
+            <input type="range" id="cv-adj-ct" min="-100" max="100" value="0"></div>
+          <div class="cv-adj-row"><span class="cv-label">Saturation — <span id="cv-adj-sa-val">0</span></span>
+            <input type="range" id="cv-adj-sa" min="-100" max="100" value="0"></div>
+          <div class="cv-adj-row"><span class="cv-label">Hue Shift — <span id="cv-adj-hue-val">0</span>°</span>
+            <input type="range" id="cv-adj-hue" min="-180" max="180" value="0"></div>
+          <div class="cv-adj-row"><span class="cv-label">Warmth — <span id="cv-adj-wa-val">0</span></span>
+            <input type="range" id="cv-adj-wa" min="-100" max="100" value="0"></div>
+          <div class="cv-adj-row"><span class="cv-label">B&amp;W Mix — <span id="cv-adj-bw-val">0</span>%</span>
+            <input type="range" id="cv-adj-bw" min="0" max="100" value="0"></div>
+          <button id="cv-adj-reset">↺ Reset adjustments</button>
+          <p class="cv-hint">Adjustments preview live and are baked into the photo when you convert. 💡 You can also fine-tune all of this after conversion — open <b>Adjust Colors</b> in the editor, where a paintable mask lets you adjust just one area.</p>
+        </div>
+        <div id="cv-tab-confetti" style="display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem">
+            <span class="cv-label" style="margin:0">Automatic clean-up</span>
+            <label style="position:relative;display:inline-block;width:36px;height:20px">
+              <input type="checkbox" id="cv-cc-on" style="opacity:0;width:0;height:0">
+              <span id="cv-cc-sw" style="position:absolute;inset:0;border-radius:10px;background:#d9c9cd;cursor:pointer;transition:.2s"><span style="position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s"></span></span>
+            </label>
+          </div>
+          <div id="cv-cc-controls" style="opacity:.45;pointer-events:none">
+            <div class="cv-adj-row"><span class="cv-label">Strength — <span id="cv-cc-str-val">50</span>%</span>
+              <input type="range" id="cv-cc-str" min="1" max="100" value="50"></div>
+            <div id="cv-cc-result">Confetti: —</div>
+          </div>
+          <p class="cv-hint">Confetti — isolated single stitches — slows stitching with constant thread changes. Automatic clean-up replaces them with their strongest neighbouring colour. 💡 This can also be done after conversion: the editor's <b>Confetti tool</b> adds brush &amp; mask control on top of the automatic clean-up.</p>
+        </div>
       </div>
     </div>
     <div id="cv-foot"><button id="cv-cancel">Cancel</button><button id="cv-apply">✓ Convert to pattern</button></div>
@@ -5061,6 +5181,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
     <button class="btn btn-save" id="save-btn" title="Saves to browser storage — reopen this tab to restore">💾 Save</button>
     <button class="btn btn-download" id="download-btn">⬇ Download</button>
   </div>
+  <button id="tb-menu-btn" onclick="lpToggleMenu()" title="Menu">☰</button>
 </div>
 
 <div id="app">
@@ -5237,14 +5358,29 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
       <div>
           <div class="row-label">Fabric count</div>
         <div class="aida-wrap">
-          <select id="aida-select" class="aida-select">
-            <option value="11">Aida 11 ct — 4.3 st/cm</option>
-            <option value="14" selected>Aida 14 ct — 5.5 st/cm</option>
-            <option value="16">Aida 16 ct — 6.0 st/cm</option>
-            <option value="18">Aida 18 ct — 7.0 st/cm</option>
-            <option value="20">Aida 20 ct — 7.9 st/cm</option>
-            <option value="25">Aida 25 ct — 9.8 st/cm</option>
+          <select id="aida-select" class="aida-select" style="display:none">
+            <option value="a6"  data-eff="6"    data-label="Aida 6 count">Aida 6 ct — 2.4 st/cm</option>
+            <option value="a8"  data-eff="8"    data-label="Aida 8 count">Aida 8 ct — 3.1 st/cm</option>
+            <option value="a11" data-eff="11"   data-label="Aida 11 count">Aida 11 ct — 4.3 st/cm</option>
+            <option value="a14" data-eff="14"   data-label="Aida 14 count" selected>Aida 14 ct — 5.5 st/cm</option>
+            <option value="a16" data-eff="16"   data-label="Aida 16 count">Aida 16 ct — 6.3 st/cm</option>
+            <option value="a18" data-eff="18"   data-label="Aida 18 count">Aida 18 ct — 7.1 st/cm</option>
+            <option value="a20" data-eff="20"   data-label="Aida 20 count">Aida 20 ct — 7.9 st/cm</option>
+            <option value="a22" data-eff="22"   data-label="Aida 22 count">Aida 22 ct — 8.7 st/cm</option>
+            <option value="a28" data-eff="28"   data-label="Aida 28 count">Aida 28 ct — 11.0 st/cm</option>
+            <option value="e25" data-eff="12.5" data-label="Evenweave 25 count (over 2)">Evenweave 25 ct — 4.9 st/cm</option>
+            <option value="e28" data-eff="14"   data-label="Evenweave 28 count (over 2)">Evenweave 28 ct — 5.5 st/cm</option>
+            <option value="e32" data-eff="16"   data-label="Evenweave 32 count (over 2)">Evenweave 32 ct — 6.3 st/cm</option>
+            <option value="e36" data-eff="18"   data-label="Evenweave 36 count (over 2)">Evenweave 36 ct — 7.1 st/cm</option>
+            <option value="e40" data-eff="20"   data-label="Evenweave 40 count (over 2)">Evenweave 40 ct — 7.9 st/cm</option>
+            <option value="l25" data-eff="12.5" data-label="Linen 25 count (over 2)">Linen 25 ct — 4.9 st/cm</option>
+            <option value="l28" data-eff="14"   data-label="Linen 28 count (over 2)">Linen 28 ct — 5.5 st/cm</option>
+            <option value="l32" data-eff="16"   data-label="Linen 32 count (over 2)">Linen 32 ct — 6.3 st/cm</option>
+            <option value="l36" data-eff="18"   data-label="Linen 36 count (over 2)">Linen 36 ct — 7.1 st/cm</option>
+            <option value="l40" data-eff="20"   data-label="Linen 40 count (over 2)">Linen 40 ct — 7.9 st/cm</option>
           </select>
+          <button type="button" id="fabric-trigger" class="fabric-trigger"><span id="fabric-trigger-text">Aida 14 ct — 5.5 st/cm</span></button>
+          <div id="fabric-pop" class="fabric-pop" style="display:none"></div>
         </div>
 
       </div>
@@ -5342,6 +5478,46 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         <span class="ac-val" id="ac-bw-val">0%</span>
       </div>
       <input type="range" class="ac-slider" id="ac-bw" min="0" max="100" value="0"/>
+    </div>
+
+    <div style="height:1px;background:#f8ecee;margin:.1rem 0"></div>
+
+    <!-- ── Mask: adjust only a drawn area (mirrors the Confetti mask) ── -->
+    <div class="ac-row">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div class="ac-label-row" style="margin:0"><span class="ac-icon">🎭</span><span class="ac-label">Draw mask</span></div>
+        <label style="position:relative;display:inline-block;width:36px;height:20px">
+          <input type="checkbox" id="ac-draw-mask" style="opacity:0;width:0;height:0">
+          <span id="ac-draw-mask-sw" style="position:absolute;inset:0;border-radius:10px;background:#d9c9cd;cursor:pointer;transition:.2s"><span style="position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s"></span></span>
+        </label>
+      </div>
+      <p style="font-size:.66rem;color:var(--muted);line-height:1.45;margin:.3rem 0 0">Paint an area on the canvas — adjustments apply only inside it. Shift-drag erases.</p>
+    </div>
+    <div id="ac-mask-extras" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem">
+        <span style="font-size:.72rem;color:var(--muted)">Show mask</span>
+        <label style="position:relative;display:inline-block;width:36px;height:20px">
+          <input type="checkbox" id="ac-show-mask" checked style="opacity:0;width:0;height:0">
+          <span id="ac-show-mask-sw" style="position:absolute;inset:0;border-radius:10px;background:var(--accent);cursor:pointer;transition:.2s"><span style="position:absolute;top:3px;left:18px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s"></span></span>
+        </label>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem">
+        <span style="font-size:.72rem;color:var(--muted)">Mask color</span>
+        <input type="color" id="ac-mask-color" value="#2196f3" style="width:28px;height:28px;border-radius:5px;border:1.5px solid #efe0e2;cursor:pointer;padding:1px">
+      </div>
+      <div style="display:flex;gap:.4rem;margin-bottom:.55rem">
+        <button id="ac-mask-mode-draw" class="mask-mode-btn active" type="button">✏️ Draw</button>
+        <button id="ac-mask-mode-erase" class="mask-mode-btn" type="button">🧽 Erase</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.2rem">
+        <span style="font-size:.72rem;color:var(--muted)">Mask brush size</span>
+        <span id="ac-mask-size-val" style="font-size:.72rem;font-weight:700;color:var(--accent)">5</span>
+      </div>
+      <input type="range" id="ac-mask-size" min="1" max="15" value="5" style="width:100%;accent-color:var(--accent);margin-bottom:.5rem">
+      <div style="display:flex;gap:.4rem">
+        <button id="ac-mask-invert-btn" style="flex:1;padding:.34rem;border-radius:7px;border:1.5px solid #efe0e2;background:#fff;color:var(--muted);font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit">◐ Invert</button>
+        <button id="ac-mask-clear-btn" style="flex:1;padding:.34rem;border-radius:7px;border:1.5px solid #efe0e2;background:#fff;color:var(--muted);font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit">🗑 Clear mask</button>
+      </div>
     </div>
 
   </div>
@@ -5870,6 +6046,10 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem">
           <span style="font-size:.72rem;color:var(--muted)">Mask color</span>
           <input type="color" id="cc-mask-color" value="#ff0000" style="width:28px;height:28px;border-radius:5px;border:1.5px solid #efe0e2;cursor:pointer;padding:1px">
+        </div>
+        <div style="display:flex;gap:.4rem;margin-bottom:.55rem">
+          <button id="cc-mask-mode-draw" class="mask-mode-btn active" type="button">✏️ Draw</button>
+          <button id="cc-mask-mode-erase" class="mask-mode-btn" type="button">🧽 Erase</button>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.2rem">
           <span style="font-size:.72rem;color:var(--muted)">Mask brush size</span>
@@ -6703,6 +6883,7 @@ let uploadedImg = null;
 let backgroundRGB = null;
 let filterMode = 'balanced';
 let fabricCount = 14;
+let fabricLabel = 'Aida 14 count';
 let unit = 'cm';
 let lastRender = null;
 
@@ -6794,6 +6975,7 @@ function render() {
   if(typeof drawShapeOverlay === 'function') drawShapeOverlay();
   if(typeof drawTextOverlay === 'function') drawTextOverlay();
   if(typeof drawCcMaskOverlay === 'function') drawCcMaskOverlay();
+  if(typeof drawAcMaskOverlay === 'function') drawAcMaskOverlay();
   // Live confetti overlay
   if(typeof confettiOn !== 'undefined' && confettiOn && typeof drawConfettiScope === 'function') drawConfettiScope();
   // Live FLOW score (only when Check tab is open)
@@ -7985,6 +8167,7 @@ function isLineTool(t){ return t==='backstitch'||t==='longstitch'||t==='halfback
 function isHalfStitch(t){ return t==='halfstitch_tl'||t==='halfstitch_tr'; }
 
 function startInteraction(e){
+  if(acMaskActive()){ isDrawing=true; acPaintMask(e); return; }
   if(activeTool==='pan') return;
   if(activeTool==='shape') return;
   if(activeTool==='text') return;
@@ -8043,6 +8226,7 @@ function moveInteraction(e){
     const cell=cellAt(e); if(!cell) return;
     applyBrush(cell.r, cell.c, e); return;
   }
+  if(acMaskActive() && isDrawing){ acPaintMask(e); return; }
   if(activeTool==='confetti' && isDrawing && ccMode==='brush'){
     ccBrushClean(e); return;
   }
@@ -8451,13 +8635,46 @@ function ccBrushClean(e){
   if(changed) render();
 }
 
+// ── Adjust Colors mask: paint an area, colour adjustments apply only inside ──
+let acMask = new Set(); // "r,c" keys
+function acMaskActive(){
+  const d=document.getElementById('adjust-drawer');
+  return d && d.classList.contains('open') && document.getElementById('ac-draw-mask')?.checked;
+}
+let acMaskErase=false;
+function acPaintMask(e){
+  const cell=cellAt(e); if(!cell) return;
+  const radius=parseInt(document.getElementById('ac-mask-size')?.value)||5;
+  const erase=acMaskErase || e.shiftKey || e.buttons===2;
+  for(let dr=-radius;dr<=radius;dr++)for(let dc=-radius;dc<=radius;dc++){
+    if(Math.sqrt(dr*dr+dc*dc)>radius+0.5) continue;
+    const r=cell.r+dr, c=cell.c+dc;
+    if(r<0||r>=ROWS||c<0||c>=COLS) continue;
+    if(erase) acMask.delete(r+','+c); else acMask.add(r+','+c);
+  }
+  render();
+}
+function drawAcMaskOverlay(){
+  if(!acMaskActive() || acMask.size===0) return;
+  if(!document.getElementById('ac-show-mask')?.checked) return;
+  const hex=document.getElementById('ac-mask-color')?.value||'#2196f3';
+  ctx.save();
+  ctx.globalAlpha=0.35;
+  ctx.fillStyle=hex;
+  acMask.forEach(k=>{
+    const [r,c]=k.split(',').map(Number);
+    if(r<ROWS&&c<COLS) ctx.fillRect(c*CELL, r*CELL, CELL, CELL);
+  });
+  ctx.restore();
+}
 // ── Cleanup mask (Auto mode): paint an area, cleanup applies only inside it ──
 let ccMask = new Set(); // "r,c" keys
 function ccMaskKey(r,c){ return r+','+c; }
+let ccMaskErase=false;
 function ccPaintMask(e){
   const cell=cellAt(e); if(!cell) return;
   const radius=parseInt(document.getElementById('cc-mask-size')?.value)||5;
-  const erase=e.shiftKey || e.buttons===2;
+  const erase=ccMaskErase || e.shiftKey || e.buttons===2;
   for(let dr=-radius;dr<=radius;dr++)for(let dc=-radius;dc<=radius;dc++){
     if(Math.sqrt(dr*dr+dc*dc)>radius+0.5) continue;
     const r=cell.r+dr, c=cell.c+dc;
@@ -8489,15 +8706,21 @@ ccCursor.id='cc-cursor';
 ccCursor.style.cssText='display:none;position:fixed;z-index:6500;pointer-events:none;border:2px solid var(--accent);border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.75), inset 0 0 0 1px rgba(255,255,255,.75);transform:translate(-50%,-50%)';
 document.body.appendChild(ccCursor);
 function ccUpdateCursor(e){
-  const active = activeTool==='confetti' && (ccMode==='brush' || (ccMode==='auto' && document.getElementById('cc-draw-mask')?.checked));
+  const acOn = acMaskActive();
+  const active = acOn || (activeTool==='confetti' && (ccMode==='brush' || (ccMode==='auto' && document.getElementById('cc-draw-mask')?.checked)));
   if(!active){ ccCursor.style.display='none'; return; }
-  const radius = ccMode==='brush'
+  const radius = acOn
+    ? (parseInt(document.getElementById('ac-mask-size')?.value)||5)
+    : ccMode==='brush'
     ? (parseInt(document.getElementById('cc-brush-size')?.value)||2)
     : (parseInt(document.getElementById('cc-mask-size')?.value)||5);
   const d=(radius*2+1)*CELL;
   ccCursor.style.width=d+'px'; ccCursor.style.height=d+'px';
   ccCursor.style.left=e.clientX+'px'; ccCursor.style.top=e.clientY+'px';
-  ccCursor.style.borderColor = ccMode==='auto' ? (document.getElementById('cc-mask-color')?.value||'#ff0000') : 'var(--accent)';
+  ccCursor.style.borderColor = acOn ? (document.getElementById('ac-mask-color')?.value||'#2196f3')
+    : ccMode==='auto' ? (document.getElementById('cc-mask-color')?.value||'#ff0000') : 'var(--accent)';
+  const erasing = acOn ? acMaskErase : (ccMode==='auto' && ccMaskErase);
+  ccCursor.style.borderStyle = erasing ? 'dashed' : 'solid';
   ccCursor.style.display='block';
 }
 canvas.addEventListener('mousemove', ccUpdateCursor);
@@ -8578,6 +8801,14 @@ function ccSyncMaskExtras(){
 document.getElementById('cc-draw-mask').addEventListener('change',()=>{ ccSyncMaskExtras(); updateConfettiResult(); });
 ccSyncMaskExtras();
 document.getElementById('cc-mask-color').addEventListener('input',()=>render());
+document.getElementById('cc-mask-mode-draw').addEventListener('click',function(){
+  ccMaskErase=false; this.classList.add('active');
+  document.getElementById('cc-mask-mode-erase').classList.remove('active');
+});
+document.getElementById('cc-mask-mode-erase').addEventListener('click',function(){
+  ccMaskErase=true; this.classList.add('active');
+  document.getElementById('cc-mask-mode-draw').classList.remove('active');
+});
 document.getElementById('cc-mask-clear-btn').addEventListener('click',()=>{
   ccMask.clear(); render(); updateConfettiResult(); toast('Mask cleared');
 });
@@ -9024,7 +9255,55 @@ document.querySelectorAll('[data-filter]').forEach(tab=>{
   });
 });
 
-document.getElementById('aida-select').addEventListener('change',function(){fabricCount=parseInt(this.value);updateCartPreview();});
+document.getElementById('aida-select').addEventListener('change',function(){
+  const opt=this.options[this.selectedIndex];
+  fabricCount=parseFloat(opt.dataset.eff)||14;
+  fabricLabel=opt.dataset.label||('Aida '+fabricCount+' count');
+  const tt=document.getElementById('fabric-trigger-text'); if(tt) tt.textContent=opt.textContent;
+  _fabricPaintSel();
+  updateCartPreview();
+  if(window._vdRulers && window._drawRulers) window._drawRulers();
+});
+// ── Custom fabric dropdown (styled popover over the hidden native select) ──
+function _fabricPaintSel(){
+  const sel=document.getElementById('aida-select');
+  document.querySelectorAll('#fabric-pop .fabric-item').forEach(it=>it.classList.toggle('sel', it.dataset.v===sel.value));
+}
+(function initFabricDropdown(){
+  const sel=document.getElementById('aida-select');
+  const trg=document.getElementById('fabric-trigger');
+  const pop=document.getElementById('fabric-pop');
+  if(!sel||!trg||!pop) return;
+  const groups={a:'Aida', e:'Evenweave', l:'Linen'};
+  let curG='';
+  let htmlOut='';
+  [...sel.options].forEach(op=>{
+    const g=op.value[0];
+    if(g!==curG){ curG=g; htmlOut+=`<div class="fabric-group">${groups[g]||''}</div>`; }
+    const m=op.textContent.match(/^(.*?)\s+—\s+(.*)$/);
+    const name=m?m[1]:op.textContent, cm=m?m[2]:'';
+    htmlOut+=`<div class="fabric-item" data-v="${op.value}"><span>${name}</span><span class="fi-cm">${cm}</span></div>`;
+  });
+  pop.innerHTML=htmlOut;
+  const close=()=>{ pop.style.display='none'; trg.classList.remove('open'); };
+  trg.addEventListener('click',e=>{
+    e.stopPropagation();
+    const open=pop.style.display!=='none';
+    if(open){ close(); return; }
+    _fabricPaintSel();
+    pop.style.display='';
+    trg.classList.add('open');
+    const s=pop.querySelector('.fabric-item.sel'); if(s) s.scrollIntoView({block:'nearest'});
+  });
+  pop.addEventListener('click',e=>{
+    const it=e.target.closest('.fabric-item'); if(!it) return;
+    sel.value=it.dataset.v;
+    sel.dispatchEvent(new Event('change'));
+    close();
+  });
+  document.addEventListener('click',e=>{ if(!pop.contains(e.target)&&e.target!==trg) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+})();
 
 function editorFitZoom(){
   // pick the largest zoom level at which the whole pattern fits the canvas viewport
@@ -9040,9 +9319,108 @@ function editorFitZoom(){
 
 // ── Photo conversion preview ──
 let cvW=100, cvColors=30, cvBrand='lucas', cvFileName='', cvT=null;
+let cvAdj={br:0,ct:0,sa:0,wa:0,hue:0,bw:0,style:'balanced'};
+let cvCcOn=false, cvCcStr=50;
+// In-place brightness/contrast/saturation/warmth on RGBA pixel data
+function cvApplyAdjust(data){
+  const {br,ct,sa,wa,hue,bw,style}=cvAdj;
+  const styled=style && style!=='balanced';
+  if(!br&&!ct&&!sa&&!wa&&!hue&&!bw&&!styled) return;
+  // Style pre-pass mirrors the editor's canvas filters as pixel math
+  let stB=1, stC=1, stS=1, stG=0;
+  if(style==='pastel'){ stS=0.7; stB=1.18; stC=0.92; }
+  else if(style==='bw'){ stG=1; stC=1.10; }
+  else if(style==='detail'){ stC=1.12; stS=1.08; }
+  const bAdd=br*1.2;
+  const c=ct*1.27, cf=(259*(c+255))/(255*(259-c));
+  const sf=(1+sa/100)*stS;
+  const wR=wa*0.3, wB=-wa*0.3;
+  let hm=null;
+  if(hue){
+    const a=hue*Math.PI/180, cA=Math.cos(a), sA=Math.sin(a);
+    hm=[
+      0.299+0.701*cA+0.168*sA, 0.587-0.587*cA+0.330*sA, 0.114-0.114*cA-0.497*sA,
+      0.299-0.299*cA-0.328*sA, 0.587+0.413*cA+0.035*sA, 0.114-0.114*cA+0.292*sA,
+      0.299-0.300*cA+1.250*sA, 0.587-0.588*cA-1.050*sA, 0.114+0.886*cA-0.203*sA];
+  }
+  const bwK=bw/100;
+  for(let i=0;i<data.length;i+=4){
+    let r=data[i], g=data[i+1], b=data[i+2];
+    if(stB!==1){ r*=stB; g*=stB; b*=stB; }
+    if(stC!==1){ r=(r-128)*stC+128; g=(g-128)*stC+128; b=(b-128)*stC+128; }
+    r=cf*(r-128)+128+bAdd+wR;
+    g=cf*(g-128)+128+bAdd;
+    b=cf*(b-128)+128+bAdd+wB;
+    if(sf!==1){
+      const l=0.299*r+0.587*g+0.114*b;
+      r=l+(r-l)*sf; g=l+(g-l)*sf; b=l+(b-l)*sf;
+    }
+    if(hm){
+      const nr=hm[0]*r+hm[1]*g+hm[2]*b, ng=hm[3]*r+hm[4]*g+hm[5]*b, nb=hm[6]*r+hm[7]*g+hm[8]*b;
+      r=nr; g=ng; b=nb;
+    }
+    if(stG||bwK){
+      const grey=0.299*r+0.587*g+0.114*b;
+      const k=Math.max(stG, bwK);
+      r=r*(1-k)+grey*k; g=g*(1-k)+grey*k; b=b*(1-k)+grey*k;
+    }
+    data[i]  =r<0?0:r>255?255:r;
+    data[i+1]=g<0?0:g>255?255:g;
+    data[i+2]=b<0?0:b>255?255:b;
+  }
+}
+let cvActiveTab='size';
+function cvSetTab(t){
+  cvActiveTab=t;
+  document.querySelectorAll('#cv-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));
+  document.getElementById('cv-tab-size').style.display   = t==='size'?'':'none';
+  document.getElementById('cv-tab-adjust').style.display = t==='adjust'?'':'none';
+  document.getElementById('cv-tab-confetti').style.display = t==='confetti'?'':'none';
+  cvQueue(); // the confetti tab illuminates singles on the preview — re-render on switch
+}
+document.querySelectorAll('#cv-tabs button').forEach(b=>b.addEventListener('click',()=>cvSetTab(b.dataset.t)));
+document.getElementById('cv-adj-style').addEventListener('change',function(){ cvAdj.style=this.value; cvQueue(); });
+[['br','cv-adj-br'],['ct','cv-adj-ct'],['sa','cv-adj-sa'],['wa','cv-adj-wa'],['hue','cv-adj-hue'],['bw','cv-adj-bw']].forEach(([k,id])=>{
+  document.getElementById(id).addEventListener('input',function(){
+    cvAdj[k]=+this.value;
+    document.getElementById(id+'-val').textContent=this.value;
+    cvQueue();
+  });
+});
+document.getElementById('cv-adj-reset').addEventListener('click',()=>{
+  cvAdj={br:0,ct:0,sa:0,wa:0,hue:0,bw:0,style:'balanced'};
+  [['br','cv-adj-br'],['ct','cv-adj-ct'],['sa','cv-adj-sa'],['wa','cv-adj-wa'],['hue','cv-adj-hue'],['bw','cv-adj-bw']].forEach(([k,id])=>{
+    document.getElementById(id).value=0; document.getElementById(id+'-val').textContent='0';
+  });
+  document.getElementById('cv-adj-style').value='balanced';
+  cvQueue();
+});
+document.getElementById('cv-cc-on').addEventListener('change',function(){
+  cvCcOn=this.checked;
+  const sw=document.getElementById('cv-cc-sw');
+  sw.style.background=cvCcOn?'var(--lp-red,#8B1A2B)':'#d9c9cd';
+  sw.firstElementChild.style.left=cvCcOn?'19px':'3px';
+  const ctr=document.getElementById('cv-cc-controls');
+  ctr.style.opacity=cvCcOn?'1':'.45'; ctr.style.pointerEvents=cvCcOn?'':'none';
+  cvQueue();
+});
+document.getElementById('cv-cc-str').addEventListener('input',function(){
+  cvCcStr=+this.value; document.getElementById('cv-cc-str-val').textContent=this.value; cvQueue();
+});
 function cvOpen(fname){
   cvFileName=fname;
   cvBrand=currentBrand;
+  cvAdj={br:0,ct:0,sa:0,wa:0,hue:0,bw:0,style:'balanced'};
+  [['cv-adj-br'],['cv-adj-ct'],['cv-adj-sa'],['cv-adj-wa'],['cv-adj-hue'],['cv-adj-bw']].forEach(([id])=>{
+    const e=document.getElementById(id); if(e){ e.value=0; document.getElementById(id+'-val').textContent='0'; }
+  });
+  const cvs=document.getElementById('cv-adj-style'); if(cvs) cvs.value='balanced';
+  cvCcOn=false; cvCcStr=50;
+  const cco=document.getElementById('cv-cc-on');
+  if(cco){ cco.checked=false; cco.dispatchEvent(new Event('change')); }
+  const ccs=document.getElementById('cv-cc-str');
+  if(ccs){ ccs.value=50; document.getElementById('cv-cc-str-val').textContent='50'; }
+  cvSetTab('size');
   cvColors=parseInt(colorLimitEl.dataset.customValue||colorLimitEl.value)||30;
   // size suggestions grounded in the image itself: ~1 stitch per 6px of source detail
   // recommendation grounded in the image itself, snapped to a tidy step
@@ -9061,6 +9439,7 @@ function cvOpen(fname){
   });
   cvSel();
   document.getElementById('cv-modal').classList.add('open');
+  document.body.classList.add('cv-open');
   cvRender();
 }
 function cvSel(){
@@ -9079,6 +9458,7 @@ function cvRender(){
   const tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H;
   const tc=tmp.getContext('2d'); tc.drawImage(uploadedImg,0,0,W,H);
   const data=tc.getImageData(0,0,W,H).data;
+  cvApplyAdjust(data);
   // median-cut to cvColors, then snap to the chosen brand palette (mirrors the real converter)
   let boxes=[[...Array(W*H).keys()]];
   const chan=(i,c)=>data[i*4+c];
@@ -9102,7 +9482,50 @@ function cvRender(){
   const cv=document.getElementById('cv-canvas');
   cv.width=W; cv.height=H;
   const out=cv.getContext('2d').createImageData(W,H);
-  boxes.forEach((box,bi)=>{ const c=mapCol[bi]; for(const i of box){ out.data[i*4]=c.r; out.data[i*4+1]=c.g; out.data[i*4+2]=c.b; out.data[i*4+3]=data[i*4+3]; } });
+  // palette index per pixel — needed for the confetti pass
+  const pidx=new Int16Array(W*H).fill(-1);
+  boxes.forEach((box,bi)=>{ const c=mapCol[bi]; for(const i of box){ pidx[i]=bi; out.data[i*4]=c.r; out.data[i*4+1]=c.g; out.data[i*4+2]=c.b; out.data[i*4+3]=data[i*4+3]; } });
+  // Automatic confetti clean-up on the preview: isolated singles adopt their
+  // strongest neighbour; deterministic hash keeps the preview stable per pixel
+  if(cvCcOn){
+    let before=0, after=0;
+    const rep=[];
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      const i=y*W+x, ci=pidx[i]; if(ci<0) continue;
+      const nb=[y>0?pidx[i-W]:-1, y<H-1?pidx[i+W]:-1, x>0?pidx[i-1]:-1, x<W-1?pidx[i+1]:-1].filter(v=>v>=0);
+      if(!nb.length || !nb.every(n=>n!==ci)) continue;
+      before++;
+      if(((i*2654435761)>>>0)%100 < cvCcStr){
+        const cnt={}; nb.forEach(n=>cnt[n]=(cnt[n]||0)+1);
+        rep.push([i, +Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0]]);
+      } else after++;
+    }
+    rep.forEach(([i,bi])=>{ const c=mapCol[bi]; pidx[i]=bi; out.data[i*4]=c.r; out.data[i*4+1]=c.g; out.data[i*4+2]=c.b; });
+    const el=document.getElementById('cv-cc-result');
+    if(el) el.innerHTML=`Confetti: ${before} → <b>${after}</b> singles`;
+  } else {
+    const el=document.getElementById('cv-cc-result');
+    if(el && cvActiveTab==='confetti'){
+      let n=0;
+      for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+        const i=y*W+x, ci=pidx[i]; if(ci<0) continue;
+        const nb=[y>0?pidx[i-W]:-1, y<H-1?pidx[i+W]:-1, x>0?pidx[i-1]:-1, x<W-1?pidx[i+1]:-1].filter(v=>v>=0);
+        if(nb.length && nb.every(nn=>nn!==ci)) n++;
+      }
+      el.innerHTML=`Confetti: <b>${n}</b> singles highlighted`;
+    } else if(el) el.textContent='Confetti: —';
+  }
+  // Confetti tab illumination: every remaining isolated single lights up red so
+  // toggling the clean-up visibly changes the preview (evidence: mobile report
+  // "I switch confettis on, but they do not illuminate")
+  if(cvActiveTab==='confetti'){
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      const i=y*W+x, ci=pidx[i]; if(ci<0) continue;
+      const nb=[y>0?pidx[i-W]:-1, y<H-1?pidx[i+W]:-1, x>0?pidx[i-1]:-1, x<W-1?pidx[i+1]:-1].filter(v=>v>=0);
+      if(!nb.length || !nb.every(n=>n!==ci)) continue;
+      out.data[i*4]=255; out.data[i*4+1]=30; out.data[i*4+2]=30;
+    }
+  }
   cv.getContext('2d').putImageData(out,0,0);
   // constant visual size: fit the stage regardless of stitch count — more
   // stitches = finer detail in the same frame, never a smaller image
@@ -9113,11 +9536,42 @@ function cvRender(){
   const uniq=new Set(mapCol.map(c=>c.label)).size;
   document.getElementById('cv-info').textContent=`${W} × ${H} stitches · ~${(W/5.5).toFixed(0)} × ${(H/5.5).toFixed(0)} cm on 14ct · ${uniq} ${PALETTES[cvBrand].name} colours`;
 }
-function cvClose(){ document.getElementById('cv-modal').classList.remove('open'); }
+function cvClose(){ document.getElementById('cv-modal').classList.remove('open'); document.body.classList.remove('cv-open'); }
 document.getElementById('cv-close').addEventListener('click', cvClose);
 document.getElementById('cv-cancel').addEventListener('click', cvClose);
 document.getElementById('cv-modal').addEventListener('click', e=>{ if(e.target.id==='cv-modal') cvClose(); });
-document.getElementById('cv-apply').addEventListener('click', ()=>{
+// Auto confetti clean-up on the real editor grid (no mask, no brush)
+function cvAutoCleanGrid(strength){
+  let changed=0;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    const ci=grid[r][c]; if(ci===null||ci===undefined) continue;
+    const nb=[grid[r-1]?.[c],grid[r+1]?.[c],grid[r]?.[c-1],grid[r]?.[c+1]].filter(x=>x!==null&&x!==undefined);
+    if(!nb.length || !nb.every(n=>n!==ci)) continue;
+    if(((( r*COLS+c)*2654435761)>>>0)%100 >= strength) continue;
+    const cnt={}; nb.forEach(n=>cnt[n]=(cnt[n]||0)+1);
+    grid[r][c]=+Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0];
+    changed++;
+  }
+  return changed;
+}
+document.getElementById('cv-apply').addEventListener('click', async ()=>{
+  // bake colour adjustments into the source photo so the converter (and any
+  // future re-conversion) sees exactly what the preview showed
+  if(cvAdj.br||cvAdj.ct||cvAdj.sa||cvAdj.wa||cvAdj.hue||cvAdj.bw||cvAdj.style!=='balanced'){
+    const bk=document.createElement('canvas');
+    bk.width=uploadedImg.width; bk.height=uploadedImg.height;
+    const bc=bk.getContext('2d');
+    bc.drawImage(uploadedImg,0,0);
+    const id=bc.getImageData(0,0,bk.width,bk.height);
+    cvApplyAdjust(id.data);
+    bc.putImageData(id,0,0);
+    await new Promise(res=>{
+      const im=new Image();
+      im.onload=()=>{ uploadedImg=im; res(); };
+      im.src=bk.toDataURL('image/png');
+    });
+    cvAdj={br:0,ct:0,sa:0,wa:0,hue:0,bw:0,style:'balanced'};
+  }
   // brand via the existing switcher (rebuilds palettes properly)
   const bbtn=document.querySelector(`[data-img-brand="${cvBrand}"]`);
   if(bbtn && cvBrand!==currentBrand) bbtn.click();
@@ -9135,6 +9589,10 @@ document.getElementById('cv-apply').addEventListener('click', ()=>{
   initGrid(cols,rows,false);
   if(document.getElementById('bg-toggle').checked) detectBackground(uploadedImg);
   convertImage();
+  if(cvCcOn){
+    const n=cvAutoCleanGrid(cvCcStr);
+    if(n){ render(); toast('✨ Confetti clean-up: '+n+' isolated stitches merged'); }
+  }
   if(typeof fitZoomToView==='function') fitZoomToView();
   statsBump('photos');
   updateHeightLock();
@@ -9447,6 +9905,7 @@ function pjCollectSettings(){
     s.extViewMode=extViewMode;
     s.fabricColorHex=fabricColorHex;
     s.fabricCount=fabricCount;
+    s.fabricKey=document.getElementById('aida-select').value;
     s.symmetryMode=symmetryMode;
     s.activeTool=activeTool;
     s.stitchType=stitchType;
@@ -10013,9 +10472,9 @@ function expBuildPdf(){
     [`• Pattern: ${name}`,
      `• Stitch count: ${COLS} × ${ROWS}`,
      `• Colors: ${uPalette.length}`,
-     `• Fabric: Aida ${fabricCount||14} count`].forEach(t=>{ pdf.text(t, L.m+3, y); y+=5.4; });
+     `• Fabric: ${fabricLabel||('Aida '+(fabricCount||14)+' count')}`].forEach(t=>{ pdf.text(t, L.m+3, y); y+=5.4; });
     y+=2; pdf.text('Finished size:', L.m+3, y); y+=5.4;
-    [[`Aida ${fabricCount||14} count: `, dims(fabricCount||14)],
+    [[(fabricLabel||('Aida '+(fabricCount||14)+' count'))+': ', dims(fabricCount||14)],
      ['Aida 18 count: ', dims(18)],
      ['Evenweave 28 count (over 2): ', dims(14)]].forEach(([a,b])=>{ pdf.text(a+b, L.m+7, y); y+=5.2; });
     y+=7;
@@ -10036,7 +10495,7 @@ function expBuildPdf(){
      'Pages are numbered left-to-right, top-to-bottom.',
      'The minimap in the bottom-left corner shows your current position.',
      EXP.overlap>0 ? `Overlap areas (shaded, ${L.o} cells) help you align pages when stitching.` : 'Pages tile edge-to-edge with no overlap.',
-     `Thread Key page shows skeins needed for each color (2 strands, Aida ${fabricCount||14} count).`
+     `Thread Key page shows skeins needed for each color (2 strands, ${fabricLabel||('Aida '+(fabricCount||14)+' count')}).`
     ].forEach(t=>{ pdf.text('• '+t, L.m+3, y); y+=5.4; });
   }
 
@@ -10189,9 +10648,9 @@ function xpPreviewRender(){
     F(12,true); T('Pattern Information',L.m,y); y+=6;
     g.fillStyle='#463c42'; F(9.5,false);
     const dims=ct=>{ const iw=COLS/ct, ih=ROWS/ct; return `${iw.toFixed(2)}" × ${ih.toFixed(2)}"  (${(iw*2.54).toFixed(1)} × ${(ih*2.54).toFixed(1)} cm)`; };
-    [`• Pattern: ${name}`,`• Stitch count: ${COLS} × ${ROWS}`,`• Colors: ${uPalette.length}`,`• Fabric: Aida ${fabricCount||14} count`].forEach(t=>{ T(t,L.m+3,y); y+=5.4; });
+    [`• Pattern: ${name}`,`• Stitch count: ${COLS} × ${ROWS}`,`• Colors: ${uPalette.length}`,`• Fabric: ${fabricLabel||('Aida '+(fabricCount||14)+' count')}`].forEach(t=>{ T(t,L.m+3,y); y+=5.4; });
     y+=2; T('Finished size:',L.m+3,y); y+=5.4;
-    [[`Aida ${fabricCount||14} count: `,dims(fabricCount||14)],['Aida 18 count: ',dims(18)],['Evenweave 28 count (over 2): ',dims(14)]].forEach(([a,b])=>{ T(a+b,L.m+7,y); y+=5.2; });
+    [[(fabricLabel||('Aida '+(fabricCount||14)+' count'))+': ',dims(fabricCount||14)],['Aida 18 count: ',dims(18)],['Evenweave 28 count (over 2): ',dims(14)]].forEach(([a,b])=>{ T(a+b,L.m+7,y); y+=5.2; });
     y+=7;
     g.fillStyle='#1e1920'; F(12,true); T('Stitching Tips',L.m,y); y+=6;
     g.fillStyle='#463c42'; F(9.5,false);
@@ -10208,7 +10667,7 @@ function xpPreviewRender(){
      'Pages are numbered left-to-right, top-to-bottom.',
      'The minimap in the bottom-left corner shows your current position.',
      EXP.overlap>0 ? `Overlap areas (shaded, ${L.o} cells) help you align pages when stitching.` : 'Pages tile edge-to-edge with no overlap.',
-     `Thread Key page shows skeins needed for each color (2 strands, Aida ${fabricCount||14} count).`
+     `Thread Key page shows skeins needed for each color (2 strands, ${fabricLabel||('Aida '+(fabricCount||14)+' count')}).`
     ].forEach(t=>{ T('• '+t,L.m+3,y); y+=5.4; });
     title.textContent='Live preview — instructions page';
     cap.textContent=`${sizeName0} · tips, sizing & how to use the chart pages`;
@@ -11393,7 +11852,17 @@ function pjApplySettings(saved){
       if(sw.style&&sw.style.background) sw.classList.toggle('selected', sw.style.background && rgbOrHexEq(sw.style.background, s.fabricColorHex));
     });
   }
-  if(s.fabricCount){ fabricCount=s.fabricCount; const sel=document.getElementById('aida-select'); if(sel) sel.value=String(s.fabricCount); }
+  if(s.fabricKey || s.fabricCount){
+    const sel=document.getElementById('aida-select');
+    if(sel){
+      let v=s.fabricKey && [...sel.options].some(o=>o.value===s.fabricKey) ? s.fabricKey : null;
+      if(!v && s.fabricCount){ // legacy numeric project: match an Aida count, else nearest effective
+        v=([...sel.options].find(o=>o.value==='a'+s.fabricCount)||{}).value;
+        if(!v){ let best=null,bd=1e9; [...sel.options].forEach(o=>{ const d=Math.abs(parseFloat(o.dataset.eff)-s.fabricCount); if(d<bd){bd=d;best=o.value;} }); v=best; }
+      }
+      if(v){ sel.value=v; sel.dispatchEvent(new Event('change')); }
+    } else if(s.fabricCount){ fabricCount=s.fabricCount; }
+  }
   // Symmetry
   if(s.symmetryMode){ symmetryMode=s.symmetryMode; document.querySelectorAll('.sym-btn').forEach(b=>b.classList.toggle('active', b.dataset.sym===s.symmetryMode)); }
   // Stitch type
@@ -11530,17 +11999,25 @@ initGrid(50,50);
       const newIdx = closestPaletteIdx(adj.r, adj.g, adj.b);
       remap.set(origIdx, newIdx);
     });
-    // Apply to grid
+    // With a drawn mask, only cells inside it are remapped — everything else
+    // returns to the snapshot untouched
+    const useMask = acMaskActive() && acMask.size>0;
     for(let r=0;r<grid.length;r++){
       for(let c=0;c<grid[r].length;c++){
         const orig = _snapGrid[r][c];
-        if(orig === null) grid[r][c] = null;
-        else grid[r][c] = remap.has(orig) ? remap.get(orig) : orig;
+        if(orig === null){ grid[r][c] = null; continue; }
+        if(useMask && !acMask.has(r+','+c)){ grid[r][c] = orig; continue; }
+        grid[r][c] = remap.has(orig) ? remap.get(orig) : orig;
       }
     }
-    // Update working palette to new indices
+    // Update working palette: scan what the grid actually uses now (with a
+    // mask, originals outside it must stay in the palette)
     const newPalSet = new Set();
-    remap.forEach(newIdx => newPalSet.add(newIdx));
+    if(useMask){
+      grid.forEach(row=>row&&row.forEach(ci=>{ if(ci!==null&&ci!==undefined) newPalSet.add(ci); }));
+    } else {
+      remap.forEach(newIdx => newPalSet.add(newIdx));
+    }
     workingPalette = newPalSet;
     render();
     buildWorkingPalette();
@@ -11570,6 +12047,52 @@ initGrid(50,50);
     if(!uploadedImg && !window._acRestored) snapshotGrid();
   }, true); // capture phase so it runs before the toggle
 
+  // Draw-mask toggle: the current pattern becomes the baseline the moment the
+  // mask turns on — sliders return to neutral so masked tweaks start from zero
+  document.getElementById('ac-draw-mask').addEventListener('change', function(){
+    const sw=document.getElementById('ac-draw-mask-sw');
+    sw.style.background=this.checked?'var(--accent)':'#d9c9cd';
+    sw.firstElementChild.style.left=this.checked?'19px':'3px';
+    document.getElementById('ac-mask-extras').style.display=this.checked?'':'none';
+    if(this.checked){
+      snapshotGrid();
+      window._acRestored=false;
+      sliderIds.forEach(id=>{ const el=document.getElementById(id); if(el){ el.value=0; updateVal(id); } });
+      toast('Paint the area to adjust on the canvas 🎭');
+    }
+    render();
+  });
+  document.getElementById('ac-show-mask').addEventListener('change', function(){
+    const sw=document.getElementById('ac-show-mask-sw');
+    sw.style.background=this.checked?'var(--accent)':'#d9c9cd';
+    sw.firstElementChild.style.left=this.checked?'19px':'3px';
+    render();
+  });
+  document.getElementById('ac-mask-color').addEventListener('input', render);
+  document.getElementById('ac-mask-size').addEventListener('input', function(){
+    document.getElementById('ac-mask-size-val').textContent=this.value;
+  });
+  document.getElementById('ac-mask-invert-btn').addEventListener('click', ()=>{
+    const inv=new Set();
+    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){ const k=r+','+c; if(!acMask.has(k)) inv.add(k); }
+    acMask=inv;
+    applyAdjustToGrid();
+  });
+  document.getElementById('ac-mask-clear-btn').addEventListener('click', ()=>{
+    acMask.clear();
+    applyAdjustToGrid();
+    render();
+  });
+  // Draw / Erase mode for the adjust mask — touch-friendly alternative to shift-drag
+  document.getElementById('ac-mask-mode-draw').addEventListener('click', function(){
+    acMaskErase=false; this.classList.add('active');
+    document.getElementById('ac-mask-mode-erase').classList.remove('active');
+  });
+  document.getElementById('ac-mask-mode-erase').addEventListener('click', function(){
+    acMaskErase=true; this.classList.add('active');
+    document.getElementById('ac-mask-mode-draw').classList.remove('active');
+  });
+
   function updateVal(id){
     const val = document.getElementById(id).value;
     let display = val;
@@ -11583,7 +12106,7 @@ initGrid(50,50);
     if(!el) return;
     el.addEventListener('input',()=>{
       updateVal(id);
-      if(uploadedImg) liveReconvert(); else applyAdjustToGrid();
+      if(uploadedImg && !(acMaskActive() && acMask.size>0)) liveReconvert(); else applyAdjustToGrid();
     });
     updateVal(id);
   });
@@ -11596,7 +12119,7 @@ initGrid(50,50);
     });
     document.getElementById('ac-style').value = 'balanced';
     filterMode = 'balanced';
-    if(uploadedImg) liveReconvert();
+    if(uploadedImg && !(acMaskActive() && acMask.size>0)) liveReconvert();
     else {
       // Restore original grid from snapshot
       if(_snapGrid){
@@ -11610,7 +12133,7 @@ initGrid(50,50);
 
   document.getElementById('ac-apply').addEventListener('click',()=>{
     // Commit — the adjustment becomes the new baseline
-    if(!uploadedImg){
+    if(!uploadedImg || (acMaskActive() && acMask.size>0)){
       snapshotGrid();
       window._acRestored = false;
       // Sliders return to neutral: their effect is now baked in, so leaving them
@@ -13391,7 +13914,7 @@ document.querySelectorAll('.ct-btn[data-tool]').forEach(btn=>{
   function drawRulers(){
     if(!window._vdRulers) return;
     const unit = window._rulerUnit || 'cm';
-    const aida = parseInt(document.getElementById('aida-select').value) || 14;
+    const aida = fabricCount || 14; // effective st/inch (evenweave/linen counted over 2)
     const stPerUnit = unit === 'cm' ? aida / 2.54 : aida;
     const color = unit === 'cm' ? '#5a4a80' : '#3a7a6a';
 
@@ -13880,7 +14403,9 @@ function trkSaveProject(){
       finalToRaw: _fontMode ? trkFinalToRaw : null,
       fontMissing: _fontMode ? [...missSet] : null,
       sprites: _fontMode ? fontModeSprites : Object.fromEntries(Object.entries(trackerSprites).map(([k,v])=>[k,v.url])),
-      symbolsOnly:trackerSymbolsOnly, bwOnly:trackerBwOnly
+      symbolsOnly:trackerSymbolsOnly, bwOnly:trackerBwOnly,
+      backstitch: (trackerGrid.backstitch&&trackerGrid.backstitch.length)?trackerGrid.backstitch:null,
+      knotsList: (trackerGrid.knotsList&&trackerGrid.knotsList.length)?trackerGrid.knotsList:null
     }));
     const prev=trkIndex().find(p=>p.id===id);
     const list=trkIndex().filter(p=>p.id!==id);
@@ -13927,6 +14452,8 @@ function trkOpenProject(id){
       if(s.fontCells) trackerGrid.fontCells=s.fontCells.split('\n').map(r=>r.split('\u0001'));
     }
     trackerGrid.fontMissing = new Set(s.fontMissing||[]);
+    if(s.backstitch) trackerGrid.backstitch=s.backstitch;
+    if(s.knotsList) trackerGrid.knotsList=s.knotsList;
     trkFinalToRaw = s.finalToRaw || {};
     trkTitleReset();
     // Backfill: older saves have no preview image — generate one now
@@ -14459,6 +14986,9 @@ function parseLegendText(text){
     };
     if(xi>0){
       const syms=toks.slice(1,xi);
+      // strand count rides on the X-anchor itself: "X2" fused, or "X 2" split
+      const strands=/^X\d$/i.test(toks[xi]) ? +toks[xi].slice(1)
+                   : (/^\d$/.test(toks[xi+1]||'') ? +toks[xi+1] : null);
       const symsOk = syms.length>=1 && syms.length<=2 &&
         !syms.some(t=>/^\d{2,}$/.test(t) || /\//.test(t)) &&
         (syms.length===1 || syms[0]===syms[1] || !/^\d+$/.test(syms[1]));
@@ -14477,7 +15007,7 @@ function parseLegendText(text){
         }
         if(code!==null){
           if(!bySymbol[symbol]){
-            const entry={nr, symbol, code, stitches, li};
+            const entry={nr, symbol, code, stitches, li, strands};
             bySymbol[symbol]=entry; if(!byCode[code]) byCode[code]=entry;
           }
           continue;
@@ -14607,6 +15137,36 @@ function _trkRepairSfnt(input){
   }
   dirs=dirs.filter(d=>!DROP.has(d.tag));
   for(const d of dirs){ d.data=src.slice(d.off, d.off+d.len); }
+  // OTS requires an OS/2 table; PDF subsets often omit it entirely (evidence
+  // B_G734: CrossStitch3 subsets ship without one). Synthesize a minimal v4
+  // OS/2 from head/hhea metrics so the browser will accept the font.
+  if(!dirs.find(d=>d.tag==='OS/2')){
+    const hheaD=dirs.find(d=>d.tag==='hhea');
+    let asc=800, desc=-200;
+    if(hheaD && hheaD.data.length>=10){
+      const hv=new DataView(hheaD.data.buffer, hheaD.data.byteOffset, hheaD.data.byteLength);
+      asc=hv.getInt16(4); desc=hv.getInt16(6);
+    }
+    const os2=new Uint8Array(96);
+    const ov=new DataView(os2.buffer);
+    ov.setUint16(0,4);            // version 4
+    ov.setInt16(2,500);           // xAvgCharWidth
+    ov.setUint16(4,400);          // usWeightClass regular
+    ov.setUint16(6,5);            // usWidthClass medium
+    // fsType 0 (installable), ySubscript/Superscript/Strikeout fields left 0
+    os2.set([0x50,0x41,0x54,0x54],58); // achVendID "PATT"
+    ov.setUint16(62,0x40);        // fsSelection REGULAR
+    ov.setUint16(64,0x20);        // usFirstCharIndex
+    ov.setUint16(66,0xFFFD);      // usLastCharIndex
+    ov.setInt16(68,asc);          // sTypoAscender
+    ov.setInt16(70,desc);         // sTypoDescender
+    ov.setInt16(72,0);            // sTypoLineGap
+    ov.setUint16(74,Math.max(1,asc));       // usWinAscent
+    ov.setUint16(76,Math.max(1,-desc||1));  // usWinDescent
+    // ulCodePageRange1/2 zero, sxHeight/sCapHeight zero
+    ov.setUint16(92,0x20);        // usBreakChar (space)
+    dirs.push({tag:'OS/2', off:0, len:96, data:os2});
+  }
   dirs.sort((a,b)=> a.tag<b.tag?-1:a.tag>b.tag?1:0);
   const n=dirs.length;
   let entrySelector=0; while((1<<(entrySelector+1))<=n) entrySelector++;
@@ -14660,13 +15220,18 @@ async function trkExtractCrossStitchTTF(arrayBuffer){
     // Every embedded TrueType face + its descriptor
     const cands=[];
     for(const num in objText){ const b=objText[num];
-      if(/\/Subtype\s*\/TrueType/.test(b)){
+      // simple TrueType faces AND composite CIDFontType2 descendants — chart
+      // generators embed extra symbol subsets as CID fonts (evidence B_G734:
+      // second CrossStitch3 subset is CIDFontType2, invisible to the old filter)
+      if(/\/Subtype\s*\/TrueType/.test(b) || /\/Subtype\s*\/CIDFontType2/.test(b)){
         const bf=b.match(/\/BaseFont\s*\/([A-Za-z0-9+._\-]+)/);
         const fd=b.match(/\/FontDescriptor\s+(\d+)\s+0\s+R/);
         if(bf && fd){ const nm=bf[1].replace(/^[A-Z]{6}\+/,''); cands.push({name:nm, desc:fd[1], raw:bf[1]}); }
       }
     }
-    // also CID/descendant descriptors named like a stitch font (fallback only)
+    // one candidate per descriptor (a Type0 wrapper and its descendant share one)
+    const seenDesc=new Set();
+    for(let i=cands.length-1;i>=0;i--){ if(seenDesc.has(cands[i].desc)) cands.splice(i,1); else seenDesc.add(cands[i].desc); }
     trackerChartFontNames=cands.map(c=>c.name);
     const isText=n=>/^(arial|helvetica|times|courier|verdana|calibri|tahoma|georgia|segoe|symbol|cambria|consolas)/i.test(n);
     const order=[
@@ -14679,41 +15244,61 @@ async function trkExtractCrossStitchTTF(arrayBuffer){
     if(!picked) return null;
     // try the picked one first, then any other stitch-ish candidate
     const tryList=[picked, ...cands.filter(c=>c!==picked && /stitch|cross|floss|symbol/i.test(c.name))];
+    // A chart can split its symbols across SEVERAL subsets of the same face
+    // (evidence B_G734: two CrossStitch3 subsets; one symbol lives only in the
+    // second) — so collect every stitch-font subset, first pick leading.
+    const found=[];
     for(const c of tryList){
       const ttf=await _trkFontFromDescriptor(bytes, s, objText, c.desc);
-      if(ttf) return {ttf, name:c.name};
+      if(ttf) found.push({ttf, name:c.name});
     }
-    return null;
+    return found.length ? found : null;
   }catch(e){ return null; }
+}
+const TRK_FONT_FAMS=['CrossStitch3','CrossStitch3B','CrossStitch3C','CrossStitch3D'];
+let trkChartFontStack="'CrossStitch3'";
+function _trkSetFontStack(count){
+  trkChartFontStack=TRK_FONT_FAMS.slice(0,Math.max(1,count)).map(f=>"'"+f+"'").join(',');
 }
 async function trkRegisterChartFont(arrayBuffer){
   trackerChartFontReady=false; trackerChartFontReason='';
   try{
     if(!window.FontFace){ trackerChartFontReason='no FontFace API'; console.warn('[Patternly] FontFace API unavailable'); return false; }
     if(!window.DecompressionStream){ trackerChartFontReason='no DecompressionStream'; console.warn('[Patternly] DecompressionStream unavailable'); return false; }
-    const res=await trkExtractCrossStitchTTF(arrayBuffer);
-    if(!res){
+    const list=await trkExtractCrossStitchTTF(arrayBuffer);
+    if(!list || !list.length){
       trackerChartFontReason = 'no symbol font'+(trackerChartFontNames.length?' — fonts in PDF: '+trackerChartFontNames.join(', '):'');
       console.log('[Patternly] '+trackerChartFontReason);
       return false;
     }
-    let fontBytes=res.ttf.slice();
-    try{ const rep=_trkRepairSfnt(fontBytes); if(rep && _looksLikeTTF(rep)) fontBytes=rep; }
-    catch(e){ console.warn('[Patternly] sfnt repair failed; trying raw font', e); }
-    try{
-      const ff=new FontFace('CrossStitch3', fontBytes.buffer);
-      await ff.load();
-      document.fonts.add(ff);
-      try{ await document.fonts.load('32px CrossStitch3'); }catch(e){}
-    }catch(e){
-      trackerChartFontReason='font "'+res.name+'" rejected by browser';
-      console.warn('[Patternly] FontFace rejected the font even after repair ('+res.name+')', e);
+    // Register every subset under its own family; the renderer uses the whole
+    // stack so a glyph missing from subset 1 falls through to subset 2 instead
+    // of a system text font (evidence B_G734 symbol ¤).
+    const okB64=[], okNames=[];
+    for(let i=0;i<list.length && i<TRK_FONT_FAMS.length;i++){
+      let fontBytes=list[i].ttf.slice();
+      try{ const rep=_trkRepairSfnt(fontBytes); if(rep && _looksLikeTTF(rep)) fontBytes=rep; }
+      catch(e){ console.warn('[Patternly] sfnt repair failed; trying raw font', e); }
+      try{
+        const fam=TRK_FONT_FAMS[okB64.length];
+        const ff=new FontFace(fam, fontBytes.buffer);
+        await ff.load();
+        document.fonts.add(ff);
+        try{ await document.fonts.load('32px '+fam); }catch(e){}
+        okB64.push(_u8ToB64(fontBytes)); okNames.push(list[i].name);
+      }catch(e){
+        console.warn('[Patternly] FontFace rejected subset '+i+' ('+list[i].name+')', e);
+      }
+    }
+    if(!okB64.length){
+      trackerChartFontReason='font "'+list[0].name+'" rejected by browser';
       return false;
     }
+    _trkSetFontStack(okB64.length);
     trackerChartFontReady=true;
-    trackerChartFontReason='ok: '+res.name;
-    try{ trackerChartFontB64=_u8ToB64(fontBytes); }catch(e){ trackerChartFontB64=''; }
-    console.log('[Patternly] symbol font "'+res.name+'" loaded ('+res.ttf.length+' bytes), usable='+document.fonts.check('32px CrossStitch3'));
+    trackerChartFontReason='ok: '+okNames.join(' + ')+(okB64.length>1?' ('+okB64.length+' subsets)':'');
+    try{ trackerChartFontB64=JSON.stringify(okB64); }catch(e){ trackerChartFontB64=''; }
+    console.log('[Patternly] symbol font loaded: '+okNames.join(' + ')+' ('+okB64.length+' subset(s)), usable='+document.fonts.check('32px CrossStitch3'));
     return true;
   }catch(e){ trackerChartFontReason='error: '+(e&&e.message||e); console.warn('[Patternly] chart font registration error', e); return false; }
 }
@@ -14731,7 +15316,7 @@ function _glyphRendersBlank(ch){
     const c=(_glyphTestCv||(_glyphTestCv=document.createElement('canvas')));
     c.width=c.height=36; const g=c.getContext('2d');
     g.clearRect(0,0,36,36); g.fillStyle='#000';
-    g.font='30px CrossStitch3'; g.textAlign='center'; g.textBaseline='middle';
+    g.font='30px '+trkChartFontStack; g.textAlign='center'; g.textBaseline='middle';
     g.fillText(ch,18,18);
     const d=g.getImageData(0,0,36,36).data;
     for(let i=3;i<d.length;i+=4){ if(d[i]!==0) return false; }
@@ -14755,10 +15340,21 @@ async function trkRegisterChartFontFromB64(b64){
   trackerChartFontReady=false;
   try{
     if(!window.FontFace || !b64) return false;
-    const u8=_b64ToU8(b64);
-    const ff=new FontFace('CrossStitch3', u8.buffer);
-    await ff.load(); document.fonts.add(ff);
-    try{ await document.fonts.load('32px CrossStitch3'); }catch(e){}
+    let arr;
+    try{ const j=JSON.parse(b64); arr=Array.isArray(j)?j:[b64]; }catch(e){ arr=[b64]; }
+    let ok=0;
+    for(let i=0;i<arr.length && i<TRK_FONT_FAMS.length;i++){
+      try{
+        const u8=_b64ToU8(arr[i]);
+        const fam=TRK_FONT_FAMS[ok];
+        const ff=new FontFace(fam, u8.buffer);
+        await ff.load(); document.fonts.add(ff);
+        try{ await document.fonts.load('32px '+fam); }catch(e){}
+        ok++;
+      }catch(e){ console.warn('[Patternly] restore subset '+i+' failed', e); }
+    }
+    if(!ok) return false;
+    _trkSetFontStack(ok);
     trackerChartFontReady=true; trackerChartFontB64=b64;
     return true;
   }catch(e){ console.warn('[Patternly] restore chart font failed', e); return false; }
@@ -14890,7 +15486,16 @@ async function parseChartPdf(file, expectedWidth){
         }
         if(!s.trim()) return;
         out.push(it.half ? '\u0001'+s : s); // sentinel marks half-stitch cells through band assembly
-        if(!it.half && !(s in glyphPos)) glyphPos[s]={page:p, x:it.x, y:it.y};
+        if(!it.half){
+          // Keep the first occurrence as the sprite anchor plus an ALTERNATE a
+          // few rows deeper. Edge cells sit beside ruler labels, and when cell
+          // border detection fails there the fallback crop captures digit
+          // fragments instead of the glyph (evidence B_G734 ¤: sprite showed
+          // the bottom of ruler label "60") — the alternate rescues those.
+          const cur=glyphPos[s];
+          if(!cur) glyphPos[s]={page:p, x:it.x, y:it.y};
+          else if(!cur.alt && Math.abs(cur.y-it.y)>10) cur.alt={page:p, x:it.x, y:it.y};
+        }
         if(prevX!==null){ const d=it.x-prevX; if(d>1 && d<60) pitches.push(d); }
         prevX=it.x;
       });
@@ -15067,6 +15672,24 @@ function trkFindLucas(code){
   if(!found && /^\d+$/.test(code)) found = LUCAS_RAW.find(c=>c.label===code.padStart(3,'0'));
   return found || null;
 }
+// Brand-aware thread lookup for the manual palette wizard. Returns a unified
+// {r,g,b,label} or null. One brand per legend — never mixed.
+const TRK_BRAND_NAMES={lucas:'Luca-S', dmc:'DMC', anchor:'Anchor'};
+function trkFindBrandCode(brand, code){
+  code=(code||'').trim();
+  if(!code) return null;
+  if(brand==='dmc'){
+    const u=code.toUpperCase();
+    const f=DMC_RAW.find(c=>c.c===code||c.c===u);
+    return f?{r:f.r,g:f.g,b:f.b,label:f.c}:null;
+  }
+  if(brand==='anchor'){
+    const f=ANCHOR_RAW.find(c=>c.c===code);
+    return f?{r:f.r,g:f.g,b:f.b,label:f.c}:null;
+  }
+  const f=trkFindLucas(code);
+  return f?{r:f.r,g:f.g,b:f.b,label:f.label}:null;
+}
 function resolveTrackerColours(legend){
   const map = {}, missing = [];
   for(const sym in legend.bySymbol){
@@ -15086,10 +15709,10 @@ function resolveTrackerColours(legend){
     }
     const found = trkFindLucas(code);
     if(found){
-      map[sym] = {r:found.r, g:found.g, b:found.b, code, stitches:entry.stitches, label:'Luca-S '+code};
+      map[sym] = {r:found.r, g:found.g, b:found.b, code, stitches:entry.stitches, label:'Luca-S '+code, strands:entry.strands||null};
     } else {
       missing.push(code);
-      map[sym] = {r:160, g:160, b:160, code, stitches:entry.stitches, label:'Luca-S '+code+' (not found)'};
+      map[sym] = {r:160, g:160, b:160, code, stitches:entry.stitches, label:'Luca-S '+code+' (not found)', strands:entry.strands||null};
     }
   }
   return {map, missing};
@@ -15121,7 +15744,7 @@ function trackerVerifyCounts(){
 }
 
 function trackerShowVerification(){
-  if(trackerLegend && trackerLegend.byCode && !trackerChartBuf && trackerGrid && !trackerManual && !trackerSymbolsOnly && trackerLegend.stitchesSize && Object.keys(trackerSprites).length===0){
+  if(window.trkExactGrid && trackerLegend && trackerLegend.byCode && trackerGrid){
     const box=document.getElementById('trk-verify');
     box.style.borderColor='#3f8f5f';
     box.innerHTML=`<b style="color:#2E7D32">✓ Exact import.</b> ${window.trackerExactFormat||'OXS'} is a data format — ${trackerLegend.rowCount} colours and every one of ${trackerGrid.cells.flat().filter(c=>c!==' ').length.toLocaleString()} stitches read directly, nothing parsed from a picture.`;
@@ -15347,7 +15970,7 @@ function trkBindPending(){
 //    so the tracker shows the SAME symbols as the printed chart (any brand). ──
 let trackerSprites={}, trkFinalToRaw={}, trackerCellColors={}, trkChartIsColor=false;
 let trkRawSprites={}, trkLegendSprites={};
-function trkMaskToInk(imgData, w, h, side, expX, expY, mrg, mcg){
+function trkMaskToInk(imgData, w, h, side, expX, expY, mrg, mcg, skipLineErase){
   // 1) ink alpha, relative to the cell's own background — on colour charts a
   //    symbol over a dark cell is printed in WHITE, so "ink" means "differs
   //    from the background", not "is dark".
@@ -15367,8 +15990,14 @@ function trkMaskToInk(imgData, w, h, side, expX, expY, mrg, mcg){
   // 2) erase grid lines: ink runs spanning most of the crop are lines, not glyph
   //    strokes. Same ink threshold as banding/drawing (60) so faint anti-aliased
   //    lines can't slip between "not a line" and "still visible".
+  // A measured cell interior contains no grid lines by construction, and a bold
+  // glyph can legitimately span >80% of it (evidence B_G734 ¤: the flower's
+  // widest rows were erased as "lines", decapitating the sprite) — so callers
+  // cropping a found interior skip the erasure.
+  if(!skipLineErase){
   for(let y=0;y<h;y++){ let run=0; for(let x=0;x<w;x++) if(A[y*w+x]>60) run++; if(run>=0.80*w) for(let x=0;x<w;x++) A[y*w+x]=0; }
   for(let x=0;x<w;x++){ let run=0; for(let y=0;y<h;y++) if(A[y*w+x]>60) run++; if(run>=0.80*h) for(let y=0;y<h;y++) A[y*w+x]=0; }
+  }
   // faint residue below the ink threshold never renders
   for(let p=0;p<w*h;p++) if(A[p]<=60) A[p]=0;
   // 3) the tall window can contain the neighbouring row's glyph too — segment
@@ -15451,10 +16080,15 @@ function trkFindCellInterior(g, cx, cy, pitchPx, cvW, cvH){
   const dark=(x,y)=>{ const i=((y*w)+x)*4; return (0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])<150; };
   const colScore=x=>{ let n=0; for(let y=0;y<h;y++) if(dark(x,y)) n++; return n/h; };
   const rowScore=y=>{ let n=0; for(let x=0;x<w;x++) if(dark(x,y)) n++; return n/w; };
+  // A grid line is CONTINUOUS ink for (nearly) the whole window — a dense
+  // glyph column can match the darkness fraction but never the unbroken run
+  // (evidence B_G734: flower columns hit 0.65 darkness and faked a border).
+  const colRun=x=>{ let run=0,best=0; for(let y=0;y<h;y++){ if(dark(x,y)){ if(++run>best)best=run; } else run=0; } return best/h; };
+  const rowRun=y=>{ let run=0,best=0; for(let x=0;x<w;x++){ if(dark(x,y)){ if(++run>best)best=run; } else run=0; } return best/w; };
   const gx=cx-x0, gy=cy-y0;
-  const seek=(score,len,from,dir)=>{ // walk from the glyph centre until a line is hit
+  const seek=(score,run,len,from,dir)=>{ // walk from the glyph centre until a line is hit
     for(let i=Math.round(from)+dir*2; i>1 && i<len-2; i+=dir){
-      if(score(i)>0.62){
+      if(score(i)>0.62 && run(i)>0.8){
         // i is where we first hit the line walking OUTWARD from the glyph —
         // that IS the near edge. Return it; the interior stops just inside it.
         return i;
@@ -15462,8 +16096,8 @@ function trkFindCellInterior(g, cx, cy, pitchPx, cvW, cvH){
     }
     return -1;
   };
-  const L=seek(colScore,w,gx,-1), Rr=seek(colScore,w,gx,1);
-  const T=seek(rowScore,h,gy,-1), B=seek(rowScore,h,gy,1);
+  const L=seek(colScore,colRun,w,gx,-1), Rr=seek(colScore,colRun,w,gx,1);
+  const T=seek(rowScore,rowRun,h,gy,-1), B=seek(rowScore,rowRun,h,gy,1);
   if(L<0||Rr<0||T<0||B<0) return null;
   const iw=Rr-L-3, ih=B-T-3;
   const lo=arguments.length>6?arguments[6]:0.5, hi=arguments.length>7?arguments[7]:1.6;
@@ -15471,6 +16105,46 @@ function trkFindCellInterior(g, cx, cy, pitchPx, cvW, cvH){
   return {sx:x0+L+2, sy:y0+T+2, w:iw, h:ih};
 }
 
+// Remove grid-line remnants: bar-shaped components hugging the sprite's
+// margins while a distinct main glyph sits in the centre (evidence B_G734 ¤:
+// bold decade lines flanked the flower). Real bar-like glyphs ARE the main
+// component, so they survive.
+function trkSpriteTrimBars(cv){
+  const s=cv.width, g=cv.getContext('2d');
+  const img=g.getImageData(0,0,s,s);
+  const a=i=>img.data[i*4+3]>60;
+  const lab=new Int16Array(s*s).fill(-1); let L=0;
+  const comps=[];
+  for(let i=0;i<s*s;i++){
+    if(!a(i)||lab[i]!==-1) continue;
+    const comp={minX:s,maxX:0,minY:s,maxY:0,px:[]};
+    const stack=[i]; lab[i]=L;
+    while(stack.length){
+      const j=stack.pop(); comp.px.push(j);
+      const y=(j/s)|0, x=j%s;
+      if(x<comp.minX)comp.minX=x; if(x>comp.maxX)comp.maxX=x;
+      if(y<comp.minY)comp.minY=y; if(y>comp.maxY)comp.maxY=y;
+      if(x>0){const k=j-1; if(a(k)&&lab[k]===-1){lab[k]=L; stack.push(k);}}
+      if(x<s-1){const k=j+1; if(a(k)&&lab[k]===-1){lab[k]=L; stack.push(k);}}
+      if(y>0){const k=j-s; if(a(k)&&lab[k]===-1){lab[k]=L; stack.push(k);}}
+      if(y<s-1){const k=j+s; if(a(k)&&lab[k]===-1){lab[k]=L; stack.push(k);}}
+    }
+    comps.push(comp); L++;
+  }
+  if(comps.length<2) return cv;
+  let main=comps[0]; for(const c of comps) if(c.px.length>main.px.length) main=c;
+  const mcx=(main.minX+main.maxX)/2, mcy=(main.minY+main.maxY)/2;
+  if(mcx<s*0.3||mcx>s*0.7||mcy<s*0.3||mcy>s*0.7) return cv; // no clear centred glyph
+  for(const c of comps){
+    if(c===main) continue;
+    const w=c.maxX-c.minX+1, h=c.maxY-c.minY+1;
+    const vBar = h>s*0.55 && w<s*0.22 && (c.maxX<s*0.3 || c.minX>s*0.7);
+    const hBar = w>s*0.55 && h<s*0.22 && (c.maxY<s*0.3 || c.minY>s*0.7);
+    if(vBar||hBar) for(const j of c.px) img.data[j*4+3]=0;
+  }
+  g.putImageData(img,0,0);
+  return cv;
+}
 async function trkBuildSprites(){
   try{
     if(!trackerGrid || !trackerGrid.glyphPos || !trackerChartBuf || !window.pdfjsLib) return;
@@ -15482,7 +16156,7 @@ async function trkBuildSprites(){
       if(have.has(fin)) continue;
       have.add(fin);
       const g=trackerGrid.glyphPos[raw];
-      (needed[g.page]=needed[g.page]||[]).push({fin, x:g.x, y:g.y});
+      (needed[g.page]=needed[g.page]||[]).push({fin, x:g.x, y:g.y, alt:g.alt||null});
     }
     const side=30;
     const scale=side/(trackerGrid.pitch||8);
@@ -15497,10 +16171,18 @@ async function trkBuildSprites(){
       g.fillStyle='#fff'; g.fillRect(0,0,cv.width,cv.height);
       await page.render({canvasContext:g, viewport:vp}).promise;
       for(const it of needed[pStr]){
-        const [vx,vy]=vp.convertToViewportPoint(it.x, it.y);
+        let [vx,vy]=vp.convertToViewportPoint(it.x, it.y);
         // measure the REAL cell borders around this glyph and crop between
         // them — lines are excluded by geometry, the glyph is whole by definition
-        const cell=trkFindCellInterior(g, vx+side*0.45, vy-side*0.42, side, cv.width, cv.height);
+        let cell=trkFindCellInterior(g, vx+side*0.45, vy-side*0.42, side, cv.width, cv.height);
+        if(!cell && it.alt && it.alt.page===+pStr){
+          // no borders detected at the primary anchor — move to the alternate
+          // even if borders fail there too: its neighbourhood is interior grid,
+          // so the window fallback crops clean cells instead of ruler digits
+          const [ax,ay]=vp.convertToViewportPoint(it.alt.x, it.alt.y);
+          const acell=trkFindCellInterior(g, ax+side*0.45, ay-side*0.42, side, cv.width, cv.height);
+          vx=ax; vy=ay; if(acell) cell=acell;
+        }
         let sx, sy, rw, rh, expX, expY, mrg, mcg;
         if(cell){
           sx=cell.sx; sy=cell.sy; rw=cell.w; rh=cell.h;
@@ -15513,7 +16195,8 @@ async function trkBuildSprites(){
           expX=(vx-sx)+side*0.45; expY=(vy-sy)-side*0.42;
         }
         if(rw<8||rh<8) continue;
-        let black=trkMaskToInk(g.getImageData(sx,sy,rw,rh), rw, rh, side, expX, expY, mrg, mcg);
+        let black=trkMaskToInk(g.getImageData(sx,sy,rw,rh), rw, rh, side, expX, expY, mrg, mcg, !!cell);
+        if(!cell){ trkSpriteTrimTop(black); trkSpriteTrimBars(black); }
         black=trkSpriteShave(black);
         if(black.empty) continue;
         const canon=trkLibMatch(black);
@@ -15637,7 +16320,7 @@ function trkSymbolLib(){
   _trkLib=lib;
   return lib;
 }
-function trkLibMatch(black){
+function trkLibMatch(black, minS, minSep){
   try{
     const lib=trkSymbolLib();
     const gr=trkSpriteGrid(black);
@@ -15651,7 +16334,7 @@ function trkLibMatch(black){
       else if(s>second) second=s;
     }
     // strict: must clearly be this one shape
-    if(best && bestS>=0.62 && bestS-second>=0.08) return best.cv;
+    if(best && bestS>=(minS||0.62) && bestS-second>=(minSep||0.08)) return best.cv;
   }catch(e){}
   return null;
 }
@@ -15763,6 +16446,121 @@ async function trkBuildLegendSprites(){
   }catch(e){ console.warn('[tracker] legend sprite pass failed — chart sprites kept', e); }
 }
 
+// ── Hybrid legend sprite pass (exact data grid + legend PDF only) ──
+// There is no chart PDF to act as ground truth here, so acceptance must be
+// strict on its own: a crop is used only if it matches the canonical Luca-S
+// shape library, or failing that, if its ink reads as ONE compact glyph.
+// Repeated-symbol strips and table debris fail both tests and are dropped —
+// the extracted text character then renders instead.
+// Drop ink components that hover fully above the main glyph — bleed-through
+// from the table row above (evidence BU5102 tight row spacing).
+function trkSpriteTrimTop(cv){
+  const s=cv.width, g=cv.getContext('2d');
+  const img=g.getImageData(0,0,s,s);
+  const a=i=>img.data[i*4+3]>60;
+  const lab=new Int16Array(s*s).fill(-1); let L=0;
+  const comps=[];
+  for(let i=0;i<s*s;i++){
+    if(!a(i)||lab[i]!==-1) continue;
+    const comp={minY:s, maxY:0, px:[]};
+    const stack=[i]; lab[i]=L;
+    while(stack.length){
+      const j=stack.pop(); comp.px.push(j);
+      const y=(j/s)|0, x=j%s;
+      if(y<comp.minY)comp.minY=y; if(y>comp.maxY)comp.maxY=y;
+      if(x>0){const k=j-1; if(a(k)&&lab[k]===-1){lab[k]=L; stack.push(k);}}
+      if(x<s-1){const k=j+1; if(a(k)&&lab[k]===-1){lab[k]=L; stack.push(k);}}
+      if(y>0){const k=j-s; if(a(k)&&lab[k]===-1){lab[k]=L; stack.push(k);}}
+      if(y<s-1){const k=j+s; if(a(k)&&lab[k]===-1){lab[k]=L; stack.push(k);}}
+    }
+    comps.push(comp); L++;
+  }
+  if(comps.length<2) return cv;
+  let main=comps[0]; for(const c of comps) if(c.px.length>main.px.length) main=c;
+  for(const c of comps){
+    if(c===main) continue;
+    if(c.maxY < Math.max(main.minY + (main.maxY-main.minY)*0.15, s*0.32))
+      for(const j of c.px) img.data[j*4+3]=0;
+  }
+  g.putImageData(img,0,0);
+  return cv;
+}
+function trkSpriteCompact(cv){
+  const s=cv.width, d=cv.getContext('2d').getImageData(0,0,s,s).data;
+  let n=0,minx=s,maxx=0,miny=s,maxy=0;
+  for(let y=0;y<s;y++)for(let x=0;x<s;x++){ if(d[(y*s+x)*4+3]>60){ n++; if(x<minx)minx=x; if(x>maxx)maxx=x; if(y<miny)miny=y; if(y>maxy)maxy=y; } }
+  if(!n) return false;
+  const bw=maxx-minx+1, bh=maxy-miny+1;
+  if(bw/bh>2.6 || bh/bw>2.6) return false;      // strip-shaped
+  if(n/(bw*bh)<0.14) return false;              // scattered specks
+  const frac=n/(s*s);
+  return frac>=0.03 && frac<=0.8;               // neither dust nor a filled block
+}
+async function trkBuildLegendSpritesHybrid(){
+  try{
+    if(!trackerLegendBuf || !trackerLegendGlyphs || !trackerLegend || !window.pdfjsLib) return;
+    const side=30;
+    const needed={};
+    for(const sym in trackerLegend.bySymbol){
+      const g=trackerLegendGlyphs[sym];
+      if(!g) continue;
+      // chart-column crop (alt) FIRST — the thread-holder column often has a
+      // repeated-symbol strip printed beneath it (evidence BU5102)
+      if(g.alt) (needed[g.alt.page]=needed[g.alt.page]||[]).push({sym, ...g.alt, pri:0});
+      (needed[g.page]=needed[g.page]||[]).push({sym, ...g, pri:1});
+    }
+    if(!Object.keys(needed).length) return;
+    const pdf=await pdfjsLib.getDocument({data:new Uint8Array(trackerLegendBuf.slice(0))}).promise;
+    const cand={}; // sym -> best-so-far {rank, cv}  (rank 0 best)
+    for(const pStr in needed){
+      const hs=needed[pStr].map(n=>n.h).sort((a,b)=>a-b);
+      const medH=hs[Math.floor(hs.length/2)]||8;
+      const scale=26/medH;
+      const page=await pdf.getPage(+pStr);
+      const vp=page.getViewport({scale});
+      const cv=document.createElement('canvas');
+      cv.width=Math.ceil(vp.width); cv.height=Math.ceil(vp.height);
+      const g=cv.getContext('2d');
+      g.fillStyle='#fff'; g.fillRect(0,0,cv.width,cv.height);
+      await page.render({canvasContext:g, viewport:vp}).promise;
+      for(const it of needed[pStr]){
+        const [vx,vy]=vp.convertToViewportPoint(it.x, it.y);
+        const gh=it.h*scale;
+        // The glyph anchor is precise (left edge + baseline + size from the
+        // text layer) — crop a tight box around the glyph itself. Cell-interior
+        // hunting was built for chart pages and grabs wrong regions in legend
+        // tables (evidence BU5102: strips and neighbouring marks).
+        const gw=Math.max(it.w*scale, gh*0.7);
+        const sx=Math.max(0, Math.round(vx-gh*0.15));
+        const sy=Math.max(0, Math.round(vy-gh*1.02));
+        const rw=Math.min(Math.round(gw+gh*0.3), cv.width-sx);
+        const rh=Math.min(Math.round(gh*1.22), cv.height-sy);
+        if(rw<8||rh<8) continue;
+        const black=trkMaskToInk(g.getImageData(sx,sy,rw,rh), rw, rh, side,
+          (vx-sx)+gw*0.5, (vy-sy)-gh*0.42, Math.round(gh*0.18), Math.round(gh*0.2));
+        if(black.empty) continue;
+        trkSpriteTrimTop(black);
+        if(trkSpriteEdgeLine(black)) continue;
+        const canon=trkLibMatch(black, 0.8, 0.12);
+        // rank: 0 canon+chart-col · 1 canon+holder-col · 2 compact+chart-col · 3 compact+holder-col
+        let rank=null, use=null;
+        if(canon){ rank=it.pri; use=canon; }
+        else if(trkSpriteCompact(black)){ rank=2+it.pri; use=black; }
+        if(rank===null) continue;
+        if(!cand[it.sym] || rank<cand[it.sym].rank) cand[it.sym]={rank, cv:use, canon:!!canon};
+      }
+    }
+    let applied=0, canonN=0;
+    for(const sym in cand){
+      const c=cand[sym];
+      trackerSprites[sym]={dark:c.cv, light:trkTintSprite(c.cv), url:c.cv.toDataURL(), canon:c.canon};
+      applied++; if(c.canon) canonN++;
+    }
+    console.log('[tracker] hybrid legend sprites: '+applied+' applied ('+canonN+' canonical), '+
+      (Object.keys(trackerLegend.bySymbol).length-applied)+' using text fallback');
+  }catch(e){ console.warn('[tracker] hybrid legend sprite pass failed', e); }
+}
+
 async function tryBuildTracker(){
   if(!trackerLegend || !trackerGrid || !trackerColourMap) return;
   // Crops FIRST — normalization uses shapes as evidence. Pre-normalization the
@@ -15770,8 +16568,8 @@ async function tryBuildTracker(){
   trkRawSprites={}; trkLegendSprites={};
   try{ await trkBuildSprites(); }catch(e){}
   trkRawSprites=Object.assign({}, trackerSprites);
-  try{ await trkBuildLegendSprites(); }catch(e){}
-  trkNormalizeChartSymbols();
+  try{ await (window.trkExactGrid ? trkBuildLegendSpritesHybrid() : trkBuildLegendSprites()); }catch(e){}
+  if(!window.trkExactGrid) trkNormalizeChartSymbols(); // exact data grids are already correct — shape normalization would corrupt them
   // carry chart crops over to their final symbols
   for(const fin in trkFinalToRaw){
     const raw=trkFinalToRaw[fin];
@@ -15823,6 +16621,7 @@ function trkViewport(){
   const c0=px*N, r0=py*N;
   return {r0, c0, nr:Math.min(N,trackerGrid.rows-r0), nc:Math.min(N,trackerGrid.cols-c0), tiles:tx*ty};
 }
+let trkShowBackstitch = localStorage.getItem('patternly_trk_bs')!=='0';
 const trkCanvas=document.getElementById('trk-canvas');
 const trkCtx=trkCanvas.getContext('2d');
 
@@ -15881,7 +16680,7 @@ function renderTracker(){
               if(spr) trkCtx.drawImage(spr.dark, x+1, y+1, cell-1, cell-1);
             } else if(g){
               trkCtx.fillStyle='rgba(0,0,0,0.9)';
-              trkCtx.font=`${chartFontPx}px CrossStitch3`;
+              trkCtx.font=`${chartFontPx}px `+trkChartFontStack;
               trkCtx.textAlign='center'; trkCtx.textBaseline='middle';
               trkCtx.fillText(g, x+cell*0.5, y+cell*0.5);
             }
@@ -15921,7 +16720,7 @@ function renderTracker(){
             if(spr) trkCtx.drawImage(lum>140?spr.dark:spr.light, x+1, y+1, cell-1, cell-1);
           } else if(g){
             trkCtx.fillStyle=lum>140?'rgba(0,0,0,0.85)':'rgba(255,255,255,0.9)';
-            trkCtx.font=`${chartFontPx}px CrossStitch3`;
+            trkCtx.font=`${chartFontPx}px `+trkChartFontStack;
             trkCtx.textAlign='center'; trkCtx.textBaseline='middle';
             trkCtx.fillText(g, x+cell*0.5, y+cell*0.5);
           }
@@ -15964,6 +16763,40 @@ function renderTracker(){
     trkCtx.strokeStyle=`rgba(0,0,0,${boldA})`; trkCtx.lineWidth=trkGridCfg.bw;
     for(let gc=Math.ceil(vp.c0/B)*B; gc<=vp.c0+vp.nc; gc+=B){const x=(gc-vp.c0)*cell+0.5;trkCtx.beginPath();trkCtx.moveTo(x,0);trkCtx.lineTo(x,vp.nr*cell);trkCtx.stroke();}
     for(let gr=Math.ceil(vp.r0/B)*B; gr<=vp.r0+vp.nr; gr+=B){const y=(gr-vp.r0)*cell+0.5;trkCtx.beginPath();trkCtx.moveTo(0,y);trkCtx.lineTo(vp.nc*cell,y);trkCtx.stroke();}
+  }
+  // ── Backstitch & French knot overlay (exact-format imports) ──
+  // Drawn above the grid, exactly like a printed chart. The ⚙ popover has a
+  // low-key toggle; a colour highlight dims the overlay so symbols stay legible.
+  if(trkShowBackstitch && trackerGrid.backstitch && trackerGrid.backstitch.length){
+    const bwMode=trackerViewMode==='bw';
+    const dim=trkSelActive()?0.22:1;
+    trkCtx.save();
+    trkCtx.lineCap='round';
+    trkCtx.lineWidth=Math.max(1.4, cell*0.16);
+    trkCtx.globalAlpha=dim;
+    for(const l of trackerGrid.backstitch){
+      const x1=(l.x1-vp.c0)*cell, y1=(l.y1-vp.r0)*cell, x2=(l.x2-vp.c0)*cell, y2=(l.y2-vp.r0)*cell;
+      if(Math.max(x1,x2)<0 || Math.min(x1,x2)>trkCanvas.width) continue;
+      if(Math.max(y1,y2)<0 || Math.min(y1,y2)>trkCanvas.height) continue;
+      trkCtx.strokeStyle=bwMode?'#000':`rgb(${l.r},${l.g},${l.b})`;
+      trkCtx.beginPath(); trkCtx.moveTo(x1,y1); trkCtx.lineTo(x2,y2); trkCtx.stroke();
+    }
+    trkCtx.restore();
+  }
+  if(trkShowBackstitch && trackerGrid.knotsList && trackerGrid.knotsList.length){
+    const bwMode=trackerViewMode==='bw';
+    const dim=trkSelActive()?0.22:1;
+    trkCtx.save();
+    trkCtx.globalAlpha=dim;
+    for(const k of trackerGrid.knotsList){
+      const x=(k.x-vp.c0)*cell, y=(k.y-vp.r0)*cell;
+      if(x<-cell||x>trkCanvas.width+cell||y<-cell||y>trkCanvas.height+cell) continue;
+      trkCtx.fillStyle=bwMode?'#000':`rgb(${k.r},${k.g},${k.b})`;
+      trkCtx.beginPath(); trkCtx.arc(x,y,Math.max(2,cell*0.18),0,7); trkCtx.fill();
+      trkCtx.strokeStyle='rgba(0,0,0,0.5)'; trkCtx.lineWidth=1;
+      trkCtx.stroke();
+    }
+    trkCtx.restore();
   }
 }
 
@@ -16013,7 +16846,15 @@ function trkApplyMode(){
 }
 document.getElementById('trk-mode-pan').addEventListener('click',()=>{ trkMode='pan'; trkApplyMode(); });
 document.getElementById('trk-mode-mark').addEventListener('click',()=>{ trkMode='mark'; trkApplyMode(); });
+document.getElementById('tg-bs').addEventListener('change',function(){
+  trkShowBackstitch=this.checked;
+  try{ localStorage.setItem('patternly_trk_bs', this.checked?'1':'0'); }catch(e){}
+  renderTracker();
+});
 document.getElementById('trk-grid-btn').addEventListener('click',function(){
+  const hasOv=!!(trackerGrid && ((trackerGrid.backstitch&&trackerGrid.backstitch.length)||(trackerGrid.knotsList&&trackerGrid.knotsList.length)));
+  document.getElementById('tg-bs-row').style.display=hasOv?'':'none';
+  document.getElementById('tg-bs').checked=trkShowBackstitch;
   document.getElementById('trk-grid-pop').classList.toggle('open');
 });
 (function(){
@@ -16144,7 +16985,7 @@ function updateTrackerProgressUI(){
         const spr=trackerSprites[sym];
         if(spr) return `<img class="sy" src="${spr.url}" style="width:${px+3}px;height:${px+3}px" alt="">`;
       }
-      return `<span class="sy" style="font-family:'CrossStitch3';font-size:${px}px;width:${px+3}px;height:${px+3}px;line-height:${px+3}px;text-align:center;display:inline-block;overflow:hidden">${_esc(gch)}</span>`;
+      return `<span class="sy" style="font-family:${trkChartFontStack};font-size:${px}px;width:${px+3}px;height:${px+3}px;line-height:${px+3}px;text-align:center;display:inline-block;overflow:hidden">${_esc(gch)}</span>`;
     }
     const spr=trackerSprites[sym];
     return spr?`<img class="sy" src="${spr.url}" style="width:${px+3}px;height:${px+3}px" alt="">`
@@ -16176,6 +17017,10 @@ function updateTrackerProgressUI(){
       `<span class="ct">${d}/${t}</span>`;
     list.appendChild(row);
   }
+  // Thread-length estimate: 2.5 cm of working thread per full cross at 14 ct,
+  // scaled by the kit's fabric count (same formula as the editor's estimator)
+  const trkMetrage = st => st*0.025*(14/((trackerLegend&&trackerLegend.fabricCount)||14));
+  const trkFmtM = m => m>=10 ? Math.round(m)+' m' : m>=1 ? m.toFixed(1)+' m' : Math.round(m*100)+' cm';
   // header card: always the big symbol of the most-recently-tapped colour. When
   // several are selected, keep that big symbol and add a small "+N more", a row of
   // swatch dots, and the combined total — rather than a cluttered chip strip.
@@ -16189,10 +17034,12 @@ function updateTrackerProgressUI(){
     let infoTop, infoBot, swatches='';
     if(selArr.length===1){
       infoTop = (pcol.label||'Symbol').replace(/</g,'&lt;');
-      infoBot = `${(done[primary]||0).toLocaleString()} / ${(total[primary]||0).toLocaleString()} stitched`;
+      infoBot = `${(done[primary]||0).toLocaleString()} / ${(total[primary]||0).toLocaleString()} stitched`
+        + ` · ${pcol.strands||2} strand${(pcol.strands||2)>1?'s':''}`
+        + ` · ≈ ${trkFmtM(trkMetrage(total[primary]||0))}`;
     } else {
       infoTop = `${(pcol.label||'Symbol').replace(/</g,'&lt;')} <span class="mm">+${selArr.length-1} more</span>`;
-      infoBot = `${selArr.length} colours · ${cd.toLocaleString()} / ${ct.toLocaleString()}`;
+      infoBot = `${selArr.length} colours · ${cd.toLocaleString()} / ${ct.toLocaleString()} · ≈ ${trkFmtM(trkMetrage(ct))}`;
       const MAXDOTS=8, shown=selArr.slice(0,MAXDOTS);
       swatches = `<div class="trk-selswatches">`+shown.map((s,i)=>{const c=trackerColourMap[s];return `<span class="sw" data-i="${i}" style="background:rgb(${c.r},${c.g},${c.b})" title="${(c.label||'').replace(/"/g,'&quot;').replace(/</g,'&lt;')} — tap to remove"></span>`;}).join('')+
         (selArr.length>MAXDOTS?`<span class="ovf">+${selArr.length-MAXDOTS}</span>`:'')+`</div>`;
@@ -16345,10 +17192,14 @@ function trkManualOpen(){
   const hexAuto=syms.map((s,i)=>hex(auto(i))); // used only as fallback render colours on finish
 
   box.innerHTML=`<h3>Assign colours manually</h3>
-    <div class="sub">The chart has <b>${syms.length}</b> symbols (${trackerGrid.cols}×${trackerGrid.rows}). Enter the Luca-S code for each thread from your kit — you can go back and forth, skip any, and finish anytime.
+    <div class="sub">The chart has <b>${syms.length}</b> symbols (${trackerGrid.cols}×${trackerGrid.rows}). Pick your thread brand, then enter the code for each thread from your kit — you can go back and forth, skip any, and finish anytime.
     <br>Multi-page chart looking scrambled? Enter the pattern width from your kit:
     <input type="number" id="trk-manual-w" min="10" max="1000" placeholder="${trackerGrid.cols}" style="width:78px;height:30px;border:1.5px solid #e6d9dd;border-radius:8px;padding:0 .5rem;font-size:.75rem;font-family:inherit">
     <button id="trk-manual-rew" style="height:30px;border:1.5px solid var(--lp-red,#8B1A2B);background:none;color:var(--lp-red,#8B1A2B);border-radius:8px;padding:0 .7rem;font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit">↻ Re-read chart</button></div>
+    <div class="cv-label" style="margin:.6rem 0 .35rem">Thread brand</div>
+    <div id="trk-wiz-brands" style="display:flex;gap:.4rem;flex-wrap:wrap">
+      <button data-k="lucas">Luca-S</button><button data-k="dmc">DMC</button><button data-k="anchor">Anchor</button>
+    </div>
     <div id="trk-wiz">
       <div id="trk-wiz-head"><span id="trk-wiz-step"></span><span id="trk-wiz-done"></span></div>
       <div id="trk-wiz-card">
@@ -16365,22 +17216,35 @@ function trkManualOpen(){
     <button id="trk-manual-apply">✓ Finish & use these colours</button>`;
 
   const el=id=>document.getElementById(id);
+  let wizBrand='lucas';
+  const brandBtns=[...box.querySelectorAll('#trk-wiz-brands button')];
+  const wizBrandPaint=()=>{ brandBtns.forEach(x=>x.style.borderColor = x.dataset.k===wizBrand ? 'var(--lp-red,#8B1A2B)' : '#e6d9dd'); };
+  brandBtns.forEach(b=>{
+    b.style.cssText='border:1.5px solid #e6d9dd;background:#fff;border-radius:9px;padding:.4rem .7rem;font-size:.74rem;font-weight:700;color:#7d6b72;cursor:pointer;font-family:inherit';
+    b.onclick=()=>{
+      wizBrand=b.dataset.k; wizBrandPaint();
+      el('trk-wiz-code').placeholder=TRK_BRAND_NAMES[wizBrand]+' code, e.g. '+(wizBrand==='dmc'?'321':wizBrand==='anchor'?'46':'312');
+      wizFeedback();
+      el('trk-wiz-done').textContent=codes.filter(c=>c.trim()&&trkFindBrandCode(wizBrand,c)).length+' assigned';
+    };
+  });
+  wizBrandPaint();
   function wizFeedback(){
     const code=codes[mi].trim();
-    const f=code?trkFindLucas(code):null;
+    const f=code?trkFindBrandCode(wizBrand,code):null;
     const fb=el('trk-wiz-feedback');
-    if(f){ fb.innerHTML=`<span class="sw" style="background:rgb(${f.r},${f.g},${f.b})"></span> Luca-S ${f.label} ✓`; fb.className='ok'; }
-    else if(code){ fb.textContent='Code not found in the Luca-S range'; fb.className='warn'; }
+    if(f){ fb.innerHTML=`<span class="sw" style="background:rgb(${f.r},${f.g},${f.b})"></span> ${TRK_BRAND_NAMES[wizBrand]} ${f.label} ✓`; fb.className='ok'; }
+    else if(code){ fb.textContent='Code not found in the '+TRK_BRAND_NAMES[wizBrand]+' range'; fb.className='warn'; }
     else { fb.textContent='No colour assigned yet'; fb.className=''; }
   }
   function wizShow(){
     const s=syms[mi];
     el('trk-wiz-step').textContent=`Symbol ${mi+1} of ${syms.length}`;
-    el('trk-wiz-done').textContent=codes.filter(c=>c.trim()&&trkFindLucas(c.trim())).length+' assigned';
+    el('trk-wiz-done').textContent=codes.filter(c=>c.trim()&&trkFindBrandCode(wizBrand,c)).length+' assigned';
     const useF = trackerGrid.chartFont==='CrossStitch3' && trackerChartFontReady;
     if(useF){
       const g=(s+'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-      el('trk-wiz-sym').innerHTML = `<span style="font-family:'CrossStitch3';font-size:40px;line-height:46px">${g}</span>`;
+      el('trk-wiz-sym').innerHTML = `<span style="font-family:${trkChartFontStack};font-size:40px;line-height:46px">${g}</span>`;
     } else {
       const sprW=trackerSprites[s];
       el('trk-wiz-sym').innerHTML = sprW ? `<img src="${sprW.url}" style="width:40px;height:40px" alt="">` : '';
@@ -16393,7 +17257,7 @@ function trkManualOpen(){
     wizFeedback();
     el('trk-wiz-code').focus();
   }
-  el('trk-wiz-code').addEventListener('input',function(){ codes[mi]=this.value; wizFeedback(); el('trk-wiz-done').textContent=codes.filter(c=>c.trim()&&trkFindLucas(c.trim())).length+' assigned'; });
+  el('trk-wiz-code').addEventListener('input',function(){ codes[mi]=this.value; wizFeedback(); el('trk-wiz-done').textContent=codes.filter(c=>c.trim()&&trkFindBrandCode(wizBrand,c)).length+' assigned'; });
   el('trk-wiz-code').addEventListener('keydown',e=>{ if(e.key==='Enter') el('trk-wiz-next').click(); });
   el('trk-wiz-back').addEventListener('click',()=>{ if(mi>0){ mi--; wizShow(); } });
   el('trk-wiz-next').addEventListener('click',()=>{ if(mi<syms.length-1){ mi++; wizShow(); } else el('trk-manual-apply').focus(); });
@@ -16408,13 +17272,14 @@ function trkManualOpen(){
   };
   document.getElementById('trk-manual-apply').onclick=()=>{
     const bySymbol={}, map={};
+    const bn=TRK_BRAND_NAMES[wizBrand];
     let unknown=0;
     syms.forEach((s,i)=>{
       const code=codes[i].trim();
-      const f=code?trkFindLucas(code):null;
+      const f=code?trkFindBrandCode(wizBrand,code):null;
       if(f){
         bySymbol[s]={nr:i+1, symbol:s, code:f.label, stitches:counts[s]};
-        map[s]={r:f.r,g:f.g,b:f.b, code:f.label, stitches:counts[s], label:'Luca-S '+f.label};
+        map[s]={r:f.r,g:f.g,b:f.b, code:f.label, stitches:counts[s], label:bn+' '+f.label};
       } else {
         if(code) unknown++;
         const v=hexAuto[i];
@@ -16437,7 +17302,7 @@ function trkManualOpen(){
 }
 
 function trkClearChart(){
-  trackerGrid=null; trackerStitched=null; trackerLastChartFile=null; trkManualWidth=null; trackerSprites={}; trackerChartBuf=null;
+  trackerGrid=null; trackerStitched=null; trackerLastChartFile=null; trkManualWidth=null; trackerSprites={}; trackerChartBuf=null; window.trkExactGrid=false; window.trkPdfLegendParsed=false; window.trkPdfLegend=null; (function(){const b=document.getElementById('trk-exact-continue'); if(b) b.style.display='none';})();
   document.getElementById('trk-chart-card').classList.remove('done');
   document.getElementById('trk-chart-status').textContent='';
   document.getElementById('trk-manual-btn').disabled=true;
@@ -16447,6 +17312,8 @@ function trkClearChart(){
 }
 function trkClearLegend(){
   trackerLegend=null; trackerColourMap=null; trackerManual=false; trackerLegendBuf=null; trackerLegendGlyphs=null;
+  window.trkPdfLegendParsed=false; window.trkPdfLegend=null;
+  const _ec=document.getElementById('trk-exact-continue'); if(_ec) _ec.style.display='none';
   document.getElementById('trk-legend-card').classList.remove('done');
   document.getElementById('trk-legend-status').textContent='';
   document.getElementById('trk-manual').style.display='none';
@@ -16547,9 +17414,98 @@ function trkApplyViewAvail(){
   if(trackerBwOnly){ trackerViewMode='bw'; bbtn.classList.add('active'); cbtn.classList.remove('active'); }
 }
 
+// ── Hybrid symbol merge: exact data grid (.pat/OXS) + kit legend PDF ──
+// Thread codes are the join key. Where a legend row's code matches a colour in
+// the data file, the placeholder symbol is renamed to the kit's printed symbol
+// and the legend's glyph crop becomes its sprite. Unmatched colours keep a
+// collision-free placeholder. Counts and colours always come from the data
+// file — it is exact; only the symbols and their looks come from the legend.
+async function trkMergeLegendIntoExact(file, st, card){
+  st.textContent='Reading legend for kit symbols…'; st.style.color='';
+  document.getElementById('trk-exact-continue').style.display='none';
+  try{
+    const legend=await parseLegendPdf(file); // also fills trackerLegendBuf + trackerLegendGlyphs
+    const r=trkApplyLegendSymbols(legend);
+    card.classList.add('done');
+    if(!r.matched){
+      st.style.color='#b25f10';
+      st.textContent='⚠ No thread codes in this legend match the loaded pattern — is it from the same kit? Symbols left unchanged.';
+      await tryBuildTracker(); return;
+    }
+    let msg=`✅ ${file.name} — kit symbols applied to ${r.matched} of ${r.total} colours`;
+    if(r.matched<r.total) msg+=` · ${r.total-r.matched} kept placeholders`;
+    if(r.countWarn){ msg+=` · ⚠ ${r.countWarn} colour(s) have different stitch counts in the legend`; st.style.color='#b25f10'; }
+    st.textContent=msg;
+    await tryBuildTracker();
+    renderTracker(); updateTrackerProgressUI();
+  }catch(err){
+    console.error(err);
+    st.style.color='#b23b3b'; st.textContent='⚠ '+err.message;
+  }
+}
+// Core symbol merge — legend must already be parsed (trackerLegendBuf/Glyphs set).
+function trkApplyLegendSymbols(legend){
+  {
+    const norm=c=>String(c||'').replace(/\s+/g,'').toLowerCase();
+    const legByCode={};
+    for(const s in legend.bySymbol){ const e=legend.bySymbol[s]; if(e.code && !(norm(e.code) in legByCode)) legByCode[norm(e.code)]=e; }
+    // build old->new symbol mapping by code
+    const remap={}, takenNew=new Set(); let matched=0, countWarn=0;
+    for(const oldSym in trackerLegend.bySymbol){
+      const e=trackerLegend.bySymbol[oldSym];
+      const le=legByCode[norm(e.code)];
+      if(le && le.symbol && !takenNew.has(le.symbol)){
+        remap[oldSym]=le.symbol; takenNew.add(le.symbol); matched++;
+        if(le.stitches && Math.abs(le.stitches - e.stitches) > 0.5) countWarn++;
+      }
+    }
+    const total=Object.keys(trackerLegend.bySymbol).length;
+    if(!matched) return {matched:0, total, countWarn:0};
+    // unmatched placeholders that now collide with a kit symbol get a new letter
+    const finalTaken=new Set(Object.values(remap));
+    for(const oldSym in trackerLegend.bySymbol){
+      if(remap[oldSym]) continue;
+      if(!finalTaken.has(oldSym)){ remap[oldSym]=oldSym; finalTaken.add(oldSym); continue; }
+      let k=0, alt;
+      do{ alt=TRK_OXS_SYMBOLS[k]||String.fromCharCode(0x2460+k-TRK_OXS_SYMBOLS.length); k++; }while(finalTaken.has(alt));
+      remap[oldSym]=alt; finalTaken.add(alt);
+    }
+    // one-pass rewrite of the grid…
+    const g=trackerGrid;
+    for(let r=0;r<g.rows;r++)for(let c=0;c<g.cols;c++){
+      const s=g.cells[r][c]; if(s!==' ' && remap[s]) g.cells[r][c]=remap[s];
+    }
+    // …and of the legend + colour map (data-file counts and colours kept)
+    const bySymbol={}, byCode={}, map={};
+    for(const oldSym in trackerLegend.bySymbol){
+      const e=trackerLegend.bySymbol[oldSym], ns=remap[oldSym];
+      const ne={...e, symbol:ns};
+      bySymbol[ns]=ne; if(!byCode[ne.code]) byCode[ne.code]=ne;
+      if(trackerColourMap[oldSym]){
+        map[ns]=trackerColourMap[oldSym];
+        const le2=legByCode[norm(e.code)];
+        if(le2 && le2.strands && !map[ns].strands) map[ns].strands=le2.strands;
+      }
+    }
+    trackerLegend={...trackerLegend, bySymbol, byCode};
+    trackerColourMap=map;
+    // clear old text-symbol sprites so the legend glyph pass provides the looks
+    trackerSprites={};
+    return {matched, total, countWarn};
+  }
+}
+
 async function trkHandleLegend(file){
   const st=document.getElementById('trk-legend-status'), card=document.getElementById('trk-legend-card');
+  // Hybrid: an exact data import (.pat/OXS) is already loaded — the legend PDF
+  // is then used ONLY to swap our placeholder symbols for the kit's printed
+  // ones, matched by thread code. Stitch data stays untouched.
+  if(window.trkExactGrid && trackerGrid && trackerLegend){
+    return trkMergeLegendIntoExact(file, st, card);
+  }
   st.textContent='Reading legend…'; st.style.color='';
+  window.trkExactGrid=false; window.trkPdfLegendParsed=false; window.trkPdfLegend=null;
+  const _ec=document.getElementById('trk-exact-continue'); if(_ec) _ec.style.display='none';
   trackerGrid=null; trackerColourMap=null; trackerStitched=null; trackerManual=false; trkManualWidth=null; trackerSymbolsOnly=false; trackerBwOnly=false; trkApplyViewAvail();
   document.getElementById('trk-manual').style.display='none';
   document.getElementById('trk-manual-btn').disabled=true;
@@ -16567,6 +17523,7 @@ async function trkHandleLegend(file){
       return;
     }
     trackerLegend = await parseLegendPdf(file);
+    window.trkPdfLegendParsed=true; window.trkPdfLegend=trackerLegend;
     const resolved = resolveTrackerColours(trackerLegend);
     trackerColourMap = resolved.map;
     card.classList.add('done');
@@ -16656,13 +17613,11 @@ async function trkHandleChartOxs(file){
     trackerActiveProjectKey=file.name.replace(/[^a-zA-Z0-9]/g,'_');
     trackerProjectName=trkPendingName || (props.getAttribute('charttitle')||'').trim() || file.name.replace(/\.[^.]+$/,'');
     card.classList.add('done');
-    window.trackerExactFormat='OXS';
+    window.trackerExactFormat='OXS'; window.trkExactGrid=true;
     st.textContent=`✅ ${file.name} — ${W}×${H}, ${trackerLegend.rowCount} colours (OXS · exact data)`;
-    document.getElementById('trk-legend-status').textContent='✅ Included in the OXS file';
-    document.getElementById('trk-legend-card').classList.add('done');
     document.getElementById('trk-manual-btn').disabled=true;
     document.getElementById('trk-skip-btn').disabled=true;
-    tryBuildTracker();
+    await trkExactAfterLoad('OXS');
   }catch(err){
     console.error(err);
     card.classList.remove('done');
@@ -16731,6 +17686,40 @@ function trkLoadEmbedded(payload, fileName){
   trackerProjectName=trkPendingName || payload.name || (fileName||'').replace(/\.[^.]+$/,'') || 'Tracked Pattern';
 }
 
+// After an exact data import: if a kit legend PDF was already parsed, merge its
+// symbols immediately; otherwise wait on the upload page so the person can
+// optionally add the legend (or continue with generic symbols).
+async function trkExactAfterLoad(formatLabel){
+  const ls=document.getElementById('trk-legend-status');
+  const lc=document.getElementById('trk-legend-card');
+  if(window.trkPdfLegendParsed && window.trkPdfLegend){
+    const r=trkApplyLegendSymbols(window.trkPdfLegend);
+    lc.classList.add('done');
+    if(r.matched){
+      let msg=`✅ Kit symbols applied to ${r.matched} of ${r.total} colours`;
+      if(r.matched<r.total) msg+=` · ${r.total-r.matched} kept placeholders`;
+      if(r.countWarn){ msg+=` · ⚠ ${r.countWarn} colour(s) differ in stitch count`; ls.style.color='#b25f10'; }
+      ls.textContent=msg;
+    } else {
+      ls.style.color='#b25f10';
+      ls.textContent='⚠ No thread codes in the legend match this pattern — generic symbols kept.';
+    }
+    document.getElementById('trk-exact-continue').style.display='none';
+    await tryBuildTracker();
+    return;
+  }
+  ls.style.color='';
+  ls.textContent='Optional: upload your kit legend PDF here to use its printed symbols — or continue.';
+  lc.classList.remove('done');
+  document.getElementById('trk-exact-continue').style.display='';
+}
+async function trkExactContinue(){
+  document.getElementById('trk-exact-continue').style.display='none';
+  document.getElementById('trk-legend-card').classList.add('done');
+  document.getElementById('trk-legend-status').textContent='✅ Included in the data file';
+  await tryBuildTracker();
+}
+
 async function trkHandleChartPat(file){
   const st=document.getElementById('trk-chart-status'), card=document.getElementById('trk-chart-card');
   st.textContent='Reading PCStitch file…'; st.style.color='';
@@ -16770,16 +17759,23 @@ async function trkHandleChartPat(file){
       fabricCount:d.clothW||null, stitchesSize:{w:W,h:H}, finishedSize:null,
       rowCount:Object.keys(bySymbol).length};
     trackerColourMap=map; trackerManual=false; trackerSymbolsOnly=false; trackerBwOnly=false;
+    // Backstitch, French knots and per-colour strands are in the file — keep them.
+    // Overlay data lives on trackerGrid; strands ride on the colour map entries.
+    piList.forEach((pi)=>{ const s=symOf[pi]; if(map[s]) map[s].strands=d.palette[pi].strands||2; });
+    trackerGrid.backstitch=(d.lines||[]).map(l=>{ const pe=d.palette[l.pi]||{};
+      return {x1:l.x1,y1:l.y1,x2:l.x2,y2:l.y2,r:pe.r||0,g:pe.g||0,b:pe.b||0,code:pe.code||''}; });
+    trackerGrid.knotsList=(d.knots||[]).map(k=>{ const pe=d.palette[k.pi]||{};
+      return {x:k.x,y:k.y,r:pe.r||0,g:pe.g||0,b:pe.b||0,code:pe.code||''}; });
     trackerActiveProjectKey=file.name.replace(/[^a-zA-Z0-9]/g,'_');
     trackerProjectName=trkPendingName || d.title || file.name.replace(/\.[^.]+$/,'');
     card.classList.add('done');
-    window.trackerExactFormat='PCStitch';
-    st.textContent=`✅ ${file.name} — ${W}×${H}, ${trackerLegend.rowCount} colours (PCStitch · exact data)`;
-    document.getElementById('trk-legend-status').textContent='✅ Included in the PCStitch file';
-    document.getElementById('trk-legend-card').classList.add('done');
+    window.trackerExactFormat='PCStitch'; window.trkExactGrid=true;
+    const bsN=trackerGrid.backstitch.length, knN=trackerGrid.knotsList.length;
+    st.textContent=`✅ ${file.name} — ${W}×${H}, ${trackerLegend.rowCount} colours (PCStitch · exact data)`
+      + (bsN?` · ${bsN} backstitch`:'') + (knN?` · ${knN} knots`:'');
     document.getElementById('trk-manual-btn').disabled=true;
     document.getElementById('trk-skip-btn').disabled=true;
-    tryBuildTracker();
+    await trkExactAfterLoad('PCStitch');
   }catch(err){
     console.error(err);
     card.classList.remove('done');
@@ -16787,8 +17783,146 @@ async function trkHandleChartPat(file){
   }
 }
 
+
+// ── Vector backstitch extraction ──────────────────────────────────────────
+// Backstitches in a vector chart are stroked line paths, invisible to the
+// text-layer parser. The grid lines in the SAME operator list self-calibrate
+// the coordinate system (regular-pitch verticals ⇒ columns, horizontals ⇒
+// rows); every stroked segment that isn't part of that lattice maps to stitch
+// coordinates as a backstitch. Fully additive: runs after the normal parse in
+// a try/catch — any failure just means no overlay. Single-page charts only
+// (multi-page band offsets are a later step).
+async function trkExtractPdfBackstitch(buf, grid){
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;
+  if(pdf.numPages!==1) { console.log('[Patternly] backstitch scan: multi-page chart — skipped'); return null; }
+  const page=await pdf.getPage(1);
+  const ops=await page.getOperatorList();
+  const O=pdfjsLib.OPS;
+  // CTM + graphics state walk
+  const I=[1,0,0,1,0,0];
+  const mul=(a,b)=>[a[0]*b[0]+a[2]*b[1], a[1]*b[0]+a[3]*b[1], a[0]*b[2]+a[2]*b[3], a[1]*b[2]+a[3]*b[3], a[0]*b[4]+a[2]*b[5]+a[4], a[1]*b[4]+a[3]*b[5]+a[5]];
+  const ap=(m,x,y)=>[m[0]*x+m[2]*y+m[4], m[1]*x+m[3]*y+m[5]];
+  let ctm=I.slice(), stack=[], col=[0,0,0], lw=1, pend=null;
+  const segs=[];
+  for(let i=0;i<ops.fnArray.length;i++){
+    const f=ops.fnArray[i], a=ops.argsArray[i];
+    if(f===O.save) stack.push({ctm:ctm.slice(), col:col.slice(), lw});
+    else if(f===O.restore){ const s=stack.pop(); if(s){ ctm=s.ctm; col=s.col; lw=s.lw; } }
+    else if(f===O.transform) ctm=mul(ctm, a);
+    else if(f===O.setStrokeRGBColor) col=[a[0],a[1],a[2]];
+    else if(f===O.setLineWidth) lw=a[0];
+    else if(f===O.constructPath){
+      const sub=a[0], co=a[1]; let p=0, cur=null, list=[];
+      for(const op of sub){
+        if(op===O.moveTo){ cur=ap(ctm,co[p],co[p+1]); p+=2; }
+        else if(op===O.lineTo){ const nx=ap(ctm,co[p],co[p+1]); p+=2; if(cur) list.push([cur[0],cur[1],nx[0],nx[1]]); cur=nx; }
+        else if(op===O.curveTo){ p+=6; cur=ap(ctm,co[p-2],co[p-1]); }
+        else if(op===O.curveTo2||op===O.curveTo3){ p+=4; cur=ap(ctm,co[p-2],co[p-1]); }
+        else if(op===O.closePath){ }
+        else if(op===O.rectangle){
+          const [x,y,w,h]=[co[p],co[p+1],co[p+2],co[p+3]]; p+=4;
+          const c0=ap(ctm,x,y), c1=ap(ctm,x+w,y), c2=ap(ctm,x,y+h);
+          const wT=Math.hypot(c1[0]-c0[0],c1[1]-c0[1]), hT=Math.hypot(c2[0]-c0[0],c2[1]-c0[1]);
+          // thin rectangle = a drawn line; take its centreline
+          if(Math.min(wT,hT)<2.0 && Math.max(wT,hT)>2.5){
+            if(wT>=hT) list.push([(c0[0]+c2[0])/2,(c0[1]+c2[1])/2,(c1[0]+c2[0]+ (c1[0]-c0[0]))/2,(c1[1]+c2[1]+(c1[1]-c0[1]))/2]);
+            else list.push([(c0[0]+c1[0])/2,(c0[1]+c1[1])/2,(c2[0]+c1[0]+(c2[0]-c0[0]))/2,(c2[1]+c1[1]+(c2[1]-c0[1]))/2]);
+          }
+        } else break;
+      }
+      pend=list;
+    }
+    else if(f===O.stroke || f===O.fillStroke || f===O.eoFillStroke){
+      if(pend) for(const s of pend) segs.push({x1:s[0],y1:s[1],x2:s[2],y2:s[3],col:col.slice()});
+      pend=null;
+    }
+    else if(f===O.endPath || f===O.fill || f===O.eoFill) pend=null;
+  }
+  if(!segs.length) return null;
+  // Split axis-aligned long lines (grid candidates) from the rest
+  const AX=0.8; // pt tolerance for axis alignment
+  const vx=[], hy=[], rest=[];
+  let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+  for(const s of segs){ minX=Math.min(minX,s.x1,s.x2); maxX=Math.max(maxX,s.x1,s.x2);
+                        minY=Math.min(minY,s.y1,s.y2); maxY=Math.max(maxY,s.y1,s.y2); }
+  const spanX=maxX-minX, spanY=maxY-minY;
+  for(const s of segs){
+    const dx=Math.abs(s.x2-s.x1), dy=Math.abs(s.y2-s.y1);
+    if(dx<AX && dy>spanY*0.5) vx.push((s.x1+s.x2)/2);
+    else if(dy<AX && dx>spanX*0.5) hy.push((s.y1+s.y2)/2);
+    else rest.push(s);
+  }
+  // Cluster positions, derive origin+pitch; a real grid needs many lines at a
+  // steady pitch (cv < 6%)
+  const calib=(arr)=>{
+    if(arr.length<8) return null;
+    arr.sort((a,b)=>a-b);
+    const cl=[arr[0]]; for(const v of arr){ if(v-cl[cl.length-1]>0.6) cl.push(v); }
+    if(cl.length<8) return null;
+    const difs=[]; for(let i=1;i<cl.length;i++) difs.push(cl[i]-cl[i-1]);
+    difs.sort((a,b)=>a-b);
+    const med=difs[Math.floor(difs.length/2)];
+    const good=difs.filter(d=>Math.abs(d-med)<med*0.25);
+    if(good.length<difs.length*0.7 || med<1.5) return null;
+    const pitch=good.reduce((a,b)=>a+b,0)/good.length;
+    return {o:cl[0], pitch, n:cl.length};
+  };
+  const cx=calib(vx), cy=calib(hy);
+  if(!cx || !cy){ console.log('[Patternly] backstitch scan: no grid lattice in vector layer — skipped'); return null; }
+  // Map the remaining segments to stitch space; PDF y is up ⇒ row 0 is at TOP
+  // boundary = max clustered y
+  const yTop=cy.o + (cy.n-1)*cy.pitch;
+  const toCol=x=>(x-cx.o)/cx.pitch, toRow=y=>(yTop-y)/cy.pitch;
+  const snap=v=>{ const s=Math.round(v*2)/2; return Math.abs(v-s)<0.22 ? s : v; };
+  const out=[];
+  for(const s of rest){
+    let c1=toCol(s.x1), r1=toRow(s.y1), c2=toCol(s.x2), r2=toRow(s.y2);
+    const len=Math.hypot(c2-c1, r2-r1);
+    if(len<0.35 || len>60) continue;                          // noise / frames
+    const sl=-0.6, sc=grid.cols+0.6, sr=grid.rows+0.6;
+    if(c1<sl||c2<sl||r1<sl||r2<sl||c1>sc||c2>sc||r1>sr||r2>sr) continue;
+    c1=snap(c1); r1=snap(r1); c2=snap(c2); r2=snap(r2);
+    // an axis-aligned segment sitting exactly ON a grid line is lattice debris
+    if((c1===c2 && Number.isInteger(c1) && Math.abs(r2-r1)>=3) ||
+       (r1===r2 && Number.isInteger(r1) && Math.abs(c2-c1)>=3)) continue;
+    out.push({x1:c1,y1:r1,x2:c2,y2:r2,
+      r:Math.round((s.col[0]<=1?s.col[0]*255:s.col[0])), g:Math.round((s.col[1]<=1?s.col[1]*255:s.col[1])), b:Math.round((s.col[2]<=1?s.col[2]*255:s.col[2])), code:''});
+  }
+  // Decoration filter: charts print small vector markers (evidence B_G734:
+  // a centre-arrow triangle at the bottom edge read as 3 segments). Connected
+  // clusters of 3+ segments confined to a tiny box are markers, not stitching.
+  if(out.length){
+    const par=out.map((_,i)=>i);
+    const find=i=>{ while(par[i]!==i) i=par[i]=par[par[i]]; return i; };
+    const near=(a,b)=>Math.abs(a-b)<0.16;
+    for(let i=0;i<out.length;i++)for(let j=i+1;j<out.length;j++){
+      const A=out[i],B=out[j];
+      const touch=[[A.x1,A.y1],[A.x2,A.y2]].some(([x,y])=>
+        (near(x,B.x1)&&near(y,B.y1))||(near(x,B.x2)&&near(y,B.y2)));
+      if(touch){ par[find(i)]=find(j); }
+    }
+    const groups={};
+    out.forEach((s,i)=>{ (groups[find(i)]=groups[find(i)]||[]).push(s); });
+    const keep=[];
+    for(const k in groups){
+      const g=groups[k];
+      if(g.length>=3){
+        let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+        for(const s of g){ mnx=Math.min(mnx,s.x1,s.x2); mxx=Math.max(mxx,s.x1,s.x2);
+                           mny=Math.min(mny,s.y1,s.y2); mxy=Math.max(mxy,s.y1,s.y2); }
+        if(mxx-mnx<1.7 && mxy-mny<1.7) continue; // tiny closed marker
+      }
+      keep.push(...g);
+    }
+    out.length=0; out.push(...keep);
+  }
+  console.log('[Patternly] backstitch scan: '+segs.length+' segments · lattice '+cx.n+'×'+cy.n+' · '+out.length+' backstitch');
+  return out.length?out:null;
+}
 async function trkHandleChart(file){
   if(/\.pat$/i.test(file.name)) return trkHandleChartPat(file);
+  window.trkExactGrid=false;
+  { const b=document.getElementById('trk-exact-continue'); if(b) b.style.display='none'; }
   if(/\.(oxs|xml)$/i.test(file.name)) return trkHandleChartOxs(file);
   trackerLastChartFile=file;
   const st=document.getElementById('trk-chart-status'), card=document.getElementById('trk-chart-card');
@@ -16817,8 +17951,17 @@ async function trkHandleChart(file){
       return;
     }
     trackerGrid = await parseChartPdf(file, expectedWidth);
+    // Backstitch overlay from the vector layer — strictly additive: any failure
+    // here leaves the parsed symbols exactly as they are.
+    try{
+      if(trackerChartBuf){
+        const bs=await trkExtractPdfBackstitch(trackerChartBuf, trackerGrid);
+        if(bs) trackerGrid.backstitch=bs;
+      }
+    }catch(e){ console.warn('[Patternly] backstitch scan failed (ignored)', e); }
     card.classList.add('done');
     let status = `✅ ${file.name} — ${trackerGrid.cols}×${trackerGrid.rows} stitches detected` + (trackerGrid.chartFont ? ' · vector symbols ✓' : ' · bitmap symbols'+(trackerChartFontReason?' ['+trackerChartFontReason+']':''));
+    if(trackerGrid.backstitch && trackerGrid.backstitch.length) status += ` · ${trackerGrid.backstitch.length} backstitch`;
     document.getElementById('trk-manual-btn').disabled=false;
     document.getElementById('trk-skip-btn').disabled=false;
     if(expectedWidth && trackerGrid.cols !== expectedWidth){ status += ` · ⚠ legend declares ${expectedWidth} wide`; st.style.color='#b25f10'; }
@@ -17137,12 +18280,52 @@ applyTheme((()=>{ try{ return localStorage.getItem('patternly_theme')||'light'; 
 })();
 
 // Mobile hamburger menu
-function lpToggleMenu(){ document.getElementById('lp-mobile-menu').classList.toggle('open'); }
+function lpToggleMenu(){
+  const mm=document.getElementById('lp-mobile-menu');
+  if(!mm.classList.contains('open')){
+    // dock under whichever header is showing: landing nav or the editor topbar
+    const hdr=document.body.classList.contains('app-mode')
+      ? document.getElementById('topbar') : document.getElementById('lp-nav');
+    const b=hdr ? hdr.getBoundingClientRect().bottom : 64;
+    mm.style.setProperty('--mm-top', Math.max(0,Math.round(b))+'px');
+  }
+  mm.classList.toggle('open');
+}
 function lpCloseMenu(){ document.getElementById('lp-mobile-menu').classList.remove('open'); }
 document.addEventListener('click', e=>{
   const mm=document.getElementById('lp-mobile-menu');
-  if(mm && mm.classList.contains('open') && !mm.contains(e.target) && e.target.id!=='lp-menu-btn') lpCloseMenu();
+  if(mm && mm.classList.contains('open') && !mm.contains(e.target) && !e.target.closest('#lp-menu-btn,#tb-menu-btn')) lpCloseMenu();
 });
+// Accordion groups inside the mobile menu — one open at a time, like the desktop dropdowns
+document.querySelectorAll('.lp-mm-acc').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const panel=btn.nextElementSibling;
+    const opening=!panel.classList.contains('open');
+    document.querySelectorAll('.lp-mm-panel').forEach(p=>p.classList.remove('open'));
+    document.querySelectorAll('.lp-mm-acc').forEach(a=>a.classList.remove('open'));
+    if(opening){ panel.classList.add('open'); btn.classList.add('open'); }
+  });
+});
+// Menu actions work from ANY page: the editor routes through edNav (guarded),
+// the landing pages call the feature helpers directly
+function lpMmAction(what){
+  const inApp=document.body.classList.contains('app-mode');
+  if(what==='photo'){ startWithPhoto(); }
+  else if(what==='scratch'){ inApp ? pjGuardedLeave(()=>pjNewPattern()) : pjNewPattern(); }
+  else if(what==='tracker'){ trackerNav(inApp); }
+  else if(what==='fabric'||what==='time'||what==='thread'){ inApp ? edNav(what) : openCalculators(what); }
+}
+function lpMmNav(hash){
+  lpCloseMenu();
+  const b=document.body;
+  if(b.classList.contains('app-mode')){ edNav(hash); return; }
+  if(b.classList.contains('projects-mode')||b.classList.contains('calc-mode')||b.classList.contains('tracker-mode')){
+    goHome();
+    setTimeout(()=>{ const el=document.querySelector(hash); if(el) el.scrollIntoView({behavior:'smooth'}); },200);
+    return;
+  }
+  const el=document.querySelector(hash); if(el) el.scrollIntoView({behavior:'smooth'});
+}
 
 // Nav dropdown: hover on desktop (CSS), tap-to-toggle on touch
 document.querySelectorAll('.lp-nav-dd > a').forEach(a=>{
