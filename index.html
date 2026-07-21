@@ -2505,7 +2505,7 @@ body.dark .pj-opt span{color:#a596ab}
 
 /* Global nav: on all pages except the editor */
 body.app-mode #lp-nav{display:none}
-body.projects-mode .pj-header, body.calc-mode .pj-header, body.tracker-mode .pj-header{display:none}
+body.projects-mode .pj-header, body.calc-mode .pj-header, body.tracker-mode .pj-header, body.threads-mode .pj-header{display:none}
 
 /* ── DARK THEME (landing, My Patterns, Calculators + editor) ── */
 #landing-page{background:#fdf9f5}  /* explicit — never rely on the embedding page's background */
@@ -2528,7 +2528,7 @@ body.dark .lp-feature-card,body.dark .lp-tracker-preview,body.dark .lp-nav-dd-me
 body.dark .lp-nav-dd-menu a:hover{background:#2b2338}
 body.dark .lp-feature-soon{background:#2a2418;border-color:#5a4a20}
 body.dark .lp-btn-white{background:#221c30;color:var(--lp-ink);border-color:var(--lp-border)}
-body.dark #projects-page,body.dark #calc-page{background:#171220}
+body.dark #projects-page,body.dark #calc-page,body.dark #threads-page{background:#171220}
 body.dark .pj-header{background:#1e1830;border-color:#37303f}
 body.dark .pj-title,body.dark .calc-title{color:#efe9f3}
 body.dark .pj-sub,body.dark .calc-sub{color:#b6abc2}
@@ -2632,7 +2632,75 @@ body.dark.app-mode #download-modal img{filter:invert(1) hue-rotate(180deg)}
 body.calc-mode #landing-page,body.calc-mode #app-wrapper,body.calc-mode #projects-page{display:none!important}
 body.calc-mode #calc-page{display:block}
 body.calc-mode{overflow:auto}
-body.tracker-mode #landing-page,body.tracker-mode #app-wrapper,body.tracker-mode #projects-page,body.tracker-mode #calc-page{display:none!important}
+#threads-page{display:none;min-height:100vh;background:#faf6f7;font-family:'Inter',system-ui,sans-serif}
+.th-grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.4rem}
+.th-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.4rem}
+@media(max-width:760px){.th-grid2,.th-grid3{grid-template-columns:1fr}}
+.th-h2{font-family:'Fraunces',Georgia,serif;font-size:1.35rem;color:var(--lp-ink,#2b2226);margin:.2rem 0 .55rem}
+.th-muted{font-size:.82rem;color:#7d6b72;line-height:1.55;margin:.2rem 0 .6rem}
+.th-soon{font-size:.8rem;color:#b9a6ad;font-style:italic;margin:.3rem 0}
+.th-ccard{border:1.5px solid #f0e4e8;border-radius:12px;background:#fff;padding:.8rem .85rem;cursor:pointer;display:flex;flex-direction:column;gap:.2rem;transition:border-color .15s,transform .15s}
+.th-ccard:hover{border-color:#d9aab5;transform:translateY(-1px)}
+.th-ccard b{font-size:.88rem;color:#2b2226}
+.th-ccard span{font-size:.7rem;color:#7d6b72;line-height:1.4}
+.th-ccard em{font-size:.72rem;font-style:normal;font-weight:700;color:var(--accent,#8B1A2B);margin-top:.2rem}
+body.dark #threads-page .th-ccard{background:#221b2e;border-color:#3a3048}
+body.dark #threads-page .th-ccard b{color:#e8e3ee}
+.thc-filter-label{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9c8a91;margin-bottom:.3rem;display:block}
+.thc-chips{display:flex;gap:.3rem;flex-wrap:wrap}
+.thc-chip{padding:.3rem .65rem;border-radius:20px;border:1.5px solid #eadde1;background:#fff;color:#5a4a51;font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .12s}
+.thc-chip:hover{border-color:#d9aab5}
+.thc-chip.active{background:#2b2226;border-color:#2b2226;color:#fff}
+body.dark #threads-page .thc-chip{background:#221b2e;border-color:#3a3048;color:#c9bcc4}
+body.dark #threads-page .thc-chip.active{background:#e8e3ee;border-color:#e8e3ee;color:#221b2e}
+.thbv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:.55rem}
+.thbv-card{border:1.5px solid #f0e4e8;border-radius:10px;background:#fff;overflow:hidden;cursor:pointer;transition:transform .12s,border-color .12s}
+.thbv-card:hover{transform:translateY(-1px);border-color:#d9aab5}
+.thbv-sw{height:44px}
+.thbv-code{font-size:.7rem;font-weight:800;color:#2b2226;padding:.25rem .35rem .3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+body.dark #threads-page .thbv-card{background:#221b2e;border-color:#3a3048}
+body.dark #threads-page .thbv-code{color:#e8e3ee}
+.thcv-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+@media(max-width:700px){.thcv-grid{grid-template-columns:1fr}}
+.thcv-card{display:flex;align-items:stretch;border:1.5px solid #f0e4e8;border-radius:11px;background:#fff;overflow:hidden}
+.thcv-half{flex:1;min-width:0;display:flex;align-items:center;gap:.45rem;padding:.5rem .55rem}
+.thcv-sw{width:34px;height:34px;border-radius:8px;border:1px solid rgba(0,0,0,.12);flex-shrink:0}
+.thcv-code{font-size:.82rem;font-weight:800;color:#2b2226;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thcv-arrow{align-self:center;color:#c4aeb6;font-size:.8rem;flex-shrink:0}
+.thcv-badge{flex-shrink:0;width:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;font-size:.6rem;font-weight:800}
+.thcv-badge.b-exc{background:#dff2e3;color:#1d7a35}
+.thcv-badge.b-good{background:#e9f3ec;color:#3a7d52}
+.thcv-badge.b-fair{background:#fdf0dd;color:#a76b12}
+.thcv-badge.b-appr{background:#f4e7e9;color:#9c3d4e}
+body.dark #threads-page .thcv-card{background:#221b2e;border-color:#3a3048}
+body.dark #threads-page .thcv-code{color:#e8e3ee}
+.th-prow{display:flex;align-items:center;gap:.55rem;padding:.4rem .45rem;border:1.5px solid #f0e4e8;border-radius:10px;background:#fff;margin-bottom:.4rem}
+.th-prow-src{width:30px;height:30px;border-radius:7px;border:1px solid rgba(0,0,0,.12);flex-shrink:0}
+.th-prow-arrow{color:#c4aeb6;font-size:.8rem;flex-shrink:0}
+.th-prow-sw{width:30px;height:30px;border-radius:7px;border:1px solid rgba(0,0,0,.12);flex-shrink:0}
+.th-prow-code{font-size:.78rem;font-weight:800;color:#2b2226;white-space:nowrap}
+body.dark #threads-page .th-prow{background:#221b2e;border-color:#3a3048}
+body.dark #threads-page .th-prow-code{color:#e8e3ee}
+.th-mcards{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+@media(max-width:480px){.th-mcards{grid-template-columns:1fr}}
+.th-mcard{display:flex;gap:.6rem;align-items:center;border:1.5px solid #f0e4e8;border-radius:11px;padding:.55rem .6rem;background:#fff}
+.th-mcard-sw{width:52px;height:52px;border-radius:9px;border:1px solid rgba(0,0,0,.12);flex-shrink:0}
+.th-mcard-info{min-width:0;flex:1}
+.th-mcard-code{font-size:.84rem;font-weight:800;color:#2b2226;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th-mcard-brand{font-size:.68rem;color:#7d6b72;font-weight:600}
+.th-badge{display:inline-flex;align-items:center;gap:.25rem;font-size:.62rem;font-weight:800;padding:.16rem .45rem;border-radius:20px;margin-top:.25rem}
+.th-badge.b-exc{background:#e3f4e6;color:#1d7a35}
+.th-badge.b-good{background:#e7f2ea;color:#3a7d52}
+.th-badge.b-fair{background:#fdf0dd;color:#a76b12}
+.th-badge.b-appr{background:#f4e7e9;color:#9c3d4e}
+body.dark #threads-page .th-mcard{background:#221b2e;border-color:#3a3048}
+body.dark #threads-page .th-mcard-code{color:#e8e3ee}
+body.dark #threads-page .th-h2{color:#e8e3ee}
+body.dark #threads-page .th-muted{color:#a99bb0}
+body.threads-mode #landing-page,body.threads-mode #app-wrapper,body.threads-mode #projects-page,body.threads-mode #calc-page,body.threads-mode #tracker-page{display:none!important}
+body.threads-mode #threads-page{display:block}
+body.threads-mode{overflow:auto}
+body.tracker-mode #landing-page,body.tracker-mode #app-wrapper,body.tracker-mode #projects-page,body.tracker-mode #calc-page,body.tracker-mode #threads-page{display:none!important}
 body.tracker-mode #tracker-page{display:block}
 body.tracker-mode{overflow:auto}
 #tracker-page{display:none;min-height:100vh;background:var(--lp-bg,#fdf9f5)}
@@ -3194,6 +3262,22 @@ body.dark #lpc-handle{background:#2a2138;color:#eee}
 }
 .rp-tab svg{ transition:stroke .15s; }
 .rp-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.ly-row{display:flex;align-items:center;gap:.35rem;padding:.42rem .5rem;border:1.5px solid #f0e4e8;border-radius:9px;background:#fff;margin-bottom:.4rem;cursor:pointer;transition:border-color .12s}
+.ly-row:hover{border-color:#d9aab5}
+.ly-row.active{border-color:var(--accent);box-shadow:0 0 0 1.5px rgba(139,26,43,.14)}
+.ly-btn{border:none;background:none;cursor:pointer;font-size:.85rem;padding:.1rem .15rem;line-height:1;font-family:inherit}
+.ly-name{flex:1;min-width:0;font-size:.8rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ly-mark{color:var(--accent);font-weight:800;font-size:.85rem;width:14px;text-align:center}
+.ly-act{flex:1;height:30px;border-radius:7px;border:1.5px solid #efe0e2;background:#fafafa;cursor:pointer;font-size:.82rem;font-family:inherit;color:var(--ink)}
+.sel-mode-btn{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.5rem .2rem;border-radius:8px;border:1.5px solid #efe0e2;background:#fafafa;cursor:pointer;font-family:inherit;color:var(--muted)}
+.sel-mode-btn span{font-size:.63rem;font-weight:600}
+.sel-mode-btn.active{border-color:var(--accent);background:#fbe3e7;color:var(--accent)}
+.sel-act-btn{padding:.45rem .3rem;border-radius:7px;border:1.5px solid #efe0e2;background:#fafafa;color:var(--ink);font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit}
+.sel-act-btn:hover{background:#f8ecee;border-color:#e8b9c0}
+.ly-act:hover{background:#f8ecee;border-color:#e8b9c0}
+.ly-act.ly-danger:hover{background:#fbeaea;border-color:#d99;color:#9c3d4e}
+body.dark .ly-row{background:#221b2e;border-color:#3a3048}
+body.dark .ly-name{color:#e8e3ee}
 .rp-tab.active svg{ stroke:var(--accent); }
 .rp-tab:hover:not(.active){color:var(--ink)}
 .rp-pane{display:none;flex-direction:column;flex:1;min-height:0;overflow:hidden;background:var(--white);margin:0 .75rem .75rem;border-radius:0 0 10px 10px;border:1.5px solid #efe0e2;border-top:none}
@@ -3215,7 +3299,7 @@ body.dark #lpc-handle{background:#2a2138;color:#eee}
 }
 .wp-view-btn svg{stroke:var(--muted);transition:stroke .15s}
 .wp-hl-btn{
-  width:32px;height:32px;border-radius:7px;border:1.5px solid #efe0e2;
+  width:28px;height:28px;border-radius:7px;border:1.5px solid #efe0e2;
   background:#fafafa;cursor:pointer;display:flex;align-items:center;justify-content:center;
   padding:0;font-size:.95rem;transition:background .15s,border-color .15s;
 }
@@ -4078,18 +4162,18 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
 #ruler-h, #ruler-v{
   position:absolute;background:#fef8f9;border:1px solid #f0d5da;
 }
-#ruler-h{ top:0;left:32px;right:0;height:28px; }
-#ruler-v{ top:0;left:0;width:32px;bottom:0; }
+#ruler-h{ top:0;left:38px;right:0;height:32px; }
+#ruler-v{ top:0;left:0;width:38px;bottom:0; }
 #ruler-corner{
-  position:absolute;top:0;left:0;width:32px;height:28px;
+  position:absolute;top:0;left:0;width:38px;height:32px;
   background:#ede8f8;border:1px solid #f0d5da;
   display:flex;align-items:center;justify-content:center;flex-direction:column;
   font-size:.5rem;font-weight:700;color:var(--accent);line-height:1.3;
   user-select:none;z-index:11;
 }
 #canvas-area.rulers-on{
-  padding-top:calc(1.5rem + 28px);
-  padding-left:calc(1.5rem + 32px);
+  padding-top:calc(1.5rem + 32px);
+  padding-left:calc(1.5rem + 38px);
 }
 
 </style>
@@ -4104,7 +4188,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
 <input type="file" id="lp-photo-input" accept="image/*" style="display:none">
 <nav id="lp-nav">
   <div class="lp-nav-inner">
-    <a href="#" class="lp-logo" onclick="if(document.body.classList.contains('projects-mode')||document.body.classList.contains('calc-mode')||document.body.classList.contains('tracker-mode')){goHome();}else{window.scrollTo({top:0,behavior:'smooth'});}return false" title="Patternly home">
+    <a href="#" class="lp-logo" onclick="if(document.body.classList.contains('projects-mode')||document.body.classList.contains('calc-mode')||document.body.classList.contains('tracker-mode')||document.body.classList.contains('threads-mode')){goHome();}else{window.scrollTo({top:0,behavior:'smooth'});}return false" title="Patternly home">
       <img id="lp-logo-img" alt="Patternly by Luca-S" style="height:140px;display:block"/>
     </a>
     <div class="lp-nav-links">
@@ -4117,7 +4201,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
           <a href="#" onclick="ptlyOpenConverter();return false"><b>Convert to .Ptly</b><span>Turn .pat / .oxs into Patternly&rsquo;s format</span></a>
         </div>
       </div>
-      <a href="#how-it-works">How it works</a>
+      <a href="#" onclick="openThreads();return false">Thread Colours</a>
       <div class="lp-nav-dd">
         <a href="#" onclick="openCalculators('fabric');return false">Calculators ▾</a>
         <div class="lp-nav-dd-menu">
@@ -4126,7 +4210,6 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
           <a href="#" onclick="openCalculators('thread');return false"><b>Thread Calculator</b><span>Skeins per colour, with safety margin</span></a>
         </div>
       </div>
-      <a href="#about">About</a>
       <a href="https://luca-s.com/" target="_blank" rel="noopener" style="color:var(--lp-red);font-weight:600">Luca·S Shop ↗</a>
     </div>
     <button id="lp-menu-btn" onclick="lpToggleMenu()" title="Menu" style="display:none;background:none;border:1.5px solid var(--lp-border);border-radius:9px;width:36px;height:36px;cursor:pointer;font-size:1.05rem;line-height:1;flex-shrink:0;color:var(--lp-ink)">☰</button>
@@ -4145,14 +4228,13 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
     <a href="#" onclick="lpCloseMenu();lpMmAction('tracker');return false" class="lp-mm-sub">🧭 Stitch Tracker</a>
     <a href="#" onclick="lpCloseMenu();lpMmAction('ptlyconv');return false" class="lp-mm-sub">🔒 Convert to .Ptly</a>
   </div>
-  <a href="#how-it-works" onclick="lpMmNav('#how-it-works');return false">How it works</a>
+  <a href="#" onclick="lpCloseMenu();lpMmAction('threads');return false">🎨 Thread Colours</a>
   <button class="lp-mm-acc" type="button">Calculators <span class="lp-mm-chev">▾</span></button>
   <div class="lp-mm-panel">
     <a href="#" onclick="lpCloseMenu();lpMmAction('fabric');return false" class="lp-mm-sub">📐 Fabric Calculator</a>
     <a href="#" onclick="lpCloseMenu();lpMmAction('time');return false" class="lp-mm-sub">⏱ Time Calculator</a>
     <a href="#" onclick="lpCloseMenu();lpMmAction('thread');return false" class="lp-mm-sub">🧵 Thread Calculator</a>
   </div>
-  <a href="#about" onclick="lpMmNav('#about');return false">About</a>
   <a href="https://luca-s.com/" target="_blank" rel="noopener" onclick="lpCloseMenu()" style="color:var(--lp-red);font-weight:600">Luca·S Shop ↗</a>
   <div id="mm-editor-extras">
     <a href="#" onclick="lpCloseMenu();document.getElementById('clear-btn').click();return false">🗑 Clear canvas</a>
@@ -4520,7 +4602,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
           </div>
           <div class="pj-opt" onclick="pjOptImport()">
             <div class="pj-opt-icon">📥</div>
-            <div><b>Upload a pattern</b><span>Open an OXS or PCStitch (.pat) file in the editor</span></div>
+            <div><b>Upload a pattern</b><span>Open a Patternly (.Ptly), OXS or PCStitch (.pat) file</span></div>
           </div>
           <div class="pj-opt" onclick="pjOptQr()">
             <div class="pj-opt-icon">🔳</div>
@@ -4533,7 +4615,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         </div>
       </div>
     </div>
-    <input type="file" id="pj-oxs-input" accept=".oxs,.xml,.pat" style="display:none">
+    <input type="file" id="pj-oxs-input" accept=".oxs,.xml,.pat,.Ptly,.patternly" style="display:none">
     <div class="pj-head">
       <div class="pj-head-text">
         <h1 class="pj-title">My Patterns</h1>
@@ -4938,6 +5020,227 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
   </div>
 </div><!-- /calc-page -->
 
+<!-- ═════════════════════════════════════════════════
+     THREAD COLOUR HUB PAGE
+     ═════════════════════════════════════════════════ -->
+<div id="threads-page">
+  <div class="pj-header">
+    <div class="pj-header-left" onclick="goHome()" title="Back to home">
+      <img id="threads-logo-img" alt="Patternly" style="height:140px;display:block">
+    </div>
+    <a href="#" class="pj-home-link" onclick="goHome();return false">← Back to home</a>
+  </div>
+  <div class="calc-container">
+    <div id="th-hub">
+    <h1 class="calc-title">Thread Colour Hub</h1>
+    <p class="calc-sub">Match colours to threads, convert between brands, and browse every colour chart — Luca·S, DMC and Anchor.</p>
+
+    <div class="th-grid2">
+      <!-- Stage 2: colour → thread matcher -->
+      <div class="calc-card" id="th-match-card">
+        <h3>🎯 Match a Colour to Thread</h3>
+        <p class="th-muted">Pick a colour or enter a hex code to find the closest thread in every brand.</p>
+        <div id="th-match-body">
+          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem">
+            <input type="color" id="th-colour" value="#5b8ec9" style="width:46px;height:40px;border:1.5px solid #eadde1;border-radius:9px;padding:2px;cursor:pointer;background:#fff">
+            <input type="text" id="th-hex" value="#5B8EC9" spellcheck="false" maxlength="7"
+              style="flex:1;min-width:110px;padding:.55rem .7rem;border:1.5px solid #eadde1;border-radius:9px;font-family:inherit;font-size:.9rem;font-weight:600;letter-spacing:.03em">
+            <button id="th-find" style="padding:.55rem .9rem;border-radius:9px;border:none;background:var(--accent,#8B1A2B);color:#fff;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit">Find Matches</button>
+          </div>
+          <div id="th-match-results" class="th-mcards"></div>
+        </div>
+      </div>
+      <!-- Stage 3: photo → palette -->
+      <div class="calc-card" id="th-photo-card">
+        <h3>📷 Match from a Photo</h3>
+        <p class="th-muted">Upload any image and extract the dominant shades as a ready-to-stitch thread palette.</p>
+        <div id="th-photo-body">
+          <label id="th-photo-drop" for="th-photo-input"
+            style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;border:2px dashed #e2cdd3;border-radius:12px;padding:1rem;cursor:pointer;text-align:center;margin-bottom:.7rem;background:#fdfafb">
+            <span style="font-size:1.6rem">📷</span>
+            <span style="font-size:.78rem;font-weight:700;color:#5a4a51">Tap to upload a photo</span>
+            <span style="font-size:.68rem;color:#a08a92">JPG / PNG — analysed locally, never uploaded</span>
+            <img id="th-photo-thumb" alt="" style="display:none;max-width:100%;max-height:120px;border-radius:8px;margin-top:.3rem">
+          </label>
+          <input type="file" id="th-photo-input" accept="image/*" style="display:none">
+          <div style="display:flex;gap:.5rem;align-items:center;margin-bottom:.7rem;flex-wrap:wrap">
+            <select id="th-photo-brand" style="flex:1;min-width:100px;padding:.4rem .5rem;border:1.5px solid #eadde1;border-radius:8px;font-family:inherit;font-size:.78rem;background:#fafafa;cursor:pointer">
+              <option value="lucas">Luca·S</option><option value="dmc">DMC</option><option value="anchor">Anchor</option><option value="cosmo">Cosmo</option><option value="madeira">Madeira</option>
+            </select>
+            <select id="th-photo-count" style="padding:.4rem .5rem;border:1.5px solid #eadde1;border-radius:8px;font-family:inherit;font-size:.78rem;background:#fafafa;cursor:pointer">
+              <option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+            <span style="font-size:.7rem;color:#7d6b72">shades</span>
+          </div>
+          <div id="th-photo-results"></div>
+          <button id="th-photo-add" style="display:none;width:100%;margin-top:.6rem;padding:.5rem;border-radius:9px;border:none;background:var(--accent,#8B1A2B);color:#fff;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit">➕ Add these threads to my editor palette</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 4: conversion charts -->
+    <h2 class="th-h2">Conversion Charts</h2>
+    <p class="th-muted" style="margin:-.3rem 0 .8rem">Full cross-reference tables between thread brands, with match quality ratings for every colour.</p>
+    <div id="th-charts" class="th-grid3">
+      <div class="th-ccard" onclick="thOpenChart('lucas','dmc')"><b>Luca·S &amp; DMC</b><span>Full conversion chart, both directions, with match quality</span><em>View chart →</em></div>
+      <div class="th-ccard" onclick="thOpenChart('lucas','anchor')"><b>Luca·S &amp; Anchor</b><span>Full conversion chart, both directions, with match quality</span><em>View chart →</em></div>
+      <div class="th-ccard" onclick="thOpenChart('dmc','anchor')"><b>DMC &amp; Anchor</b><span>Full conversion chart, both directions, with match quality</span><em>View chart →</em></div>
+      <div class="th-ccard" onclick="thOpenChart('lucas','cosmo')"><b>Luca·S &amp; Cosmo</b><span>Full conversion chart, both directions, with match quality</span><em>View chart →</em></div>
+      <div class="th-ccard" onclick="thOpenChart('lucas','madeira')"><b>Luca·S &amp; Madeira</b><span>Full conversion chart, both directions, with match quality</span><em>View chart →</em></div>
+    </div>
+    <div class="calc-card" style="margin-bottom:1.4rem;padding:.7rem .85rem">
+      <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+        <span class="thc-filter-label" style="margin:0">Or compare any two brands</span>
+        <select id="thx-a" style="padding:.4rem .5rem;border:1.5px solid #eadde1;border-radius:8px;font-family:inherit;font-size:.78rem;background:#fafafa;cursor:pointer">
+          <option value="dmc">DMC</option><option value="lucas">Luca·S</option><option value="anchor">Anchor</option><option value="cosmo">Cosmo</option><option value="madeira">Madeira</option>
+        </select>
+        <span style="color:#c4aeb6;font-weight:700">↔</span>
+        <select id="thx-b" style="padding:.4rem .5rem;border:1.5px solid #eadde1;border-radius:8px;font-family:inherit;font-size:.78rem;background:#fafafa;cursor:pointer">
+          <option value="dmc">DMC</option><option value="lucas">Luca·S</option><option value="anchor">Anchor</option><option value="cosmo" selected>Cosmo</option><option value="madeira">Madeira</option>
+        </select>
+        <button onclick="thxOpen()" style="padding:.42rem .8rem;border-radius:8px;border:none;background:var(--accent,#8B1A2B);color:#fff;font-size:.76rem;font-weight:700;cursor:pointer;font-family:inherit">View chart →</button>
+      </div>
+    </div>
+
+    <!-- Stage 5: browse + about -->
+    <h2 class="th-h2">Browse by Brand</h2>
+    <div id="th-browse" class="th-grid3">
+      <div class="th-ccard" onclick="thOpenBrowse('lucas')"><b>Luca·S Colours</b><span id="th-bc-lucas">— colours</span><em>Browse →</em></div>
+      <div class="th-ccard" onclick="thOpenBrowse('dmc')"><b>DMC Colours</b><span id="th-bc-dmc">— colours</span><em>Browse →</em></div>
+      <div class="th-ccard" onclick="thOpenBrowse('anchor')"><b>Anchor Colours</b><span id="th-bc-anchor">— colours</span><em>Browse →</em></div>
+      <div class="th-ccard" onclick="thOpenBrowse('cosmo')"><b>Cosmo Colours</b><span id="th-bc-cosmo">— colours</span><em>Browse →</em></div>
+      <div class="th-ccard" onclick="thOpenBrowse('madeira')"><b>Madeira Colours</b><span id="th-bc-madeira">— colours</span><em>Browse →</em></div>
+    </div>
+
+    <div class="calc-card" id="th-about" style="margin-top:1.2rem">
+      <h3>About Thread Colour Conversion</h3>
+      <p class="th-muted">Cross stitch kits and patterns usually name one brand's colours, but you might prefer or only have access to another. This hub finds the perceptually closest match between Luca·S, DMC and Anchor using Delta E colour distance (CIE76) in the CIELAB colour space.</p>
+      <p class="th-muted">Match quality is rated <b>Excellent</b> (ΔE under 3 — barely perceptible), <b>Good</b> (3–6 — noticeable but similar), <b>Fair</b> (6–10 — obviously different but related) or <b>Approximate</b> (over 10 — use with caution).</p>
+    </div>
+    </div><!-- /th-hub -->
+
+    <!-- ── Conversion chart sub-view (full page, like a dedicated chart page) ── -->
+    <div id="th-chart-view" style="display:none">
+      <p style="font-size:.75rem;color:#7d6b72;margin:0 0 .6rem">
+        <a href="#" onclick="goHome();return false" style="color:var(--accent,#8B1A2B);text-decoration:none;font-weight:600">Home</a>
+        <span style="opacity:.5"> / </span>
+        <a href="#" onclick="thcBack();return false" style="color:var(--accent,#8B1A2B);text-decoration:none;font-weight:600">Thread Colour Hub</a>
+        <span style="opacity:.5"> / </span>
+        <span id="thc-crumb" style="font-weight:700;color:#2b2226"></span>
+      </p>
+      <div class="calc-card" style="margin-bottom:1rem">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;flex-wrap:wrap">
+          <div style="min-width:0">
+            <h3 id="thc-title" style="margin:0 0 .15rem">Chart</h3>
+            <p id="thc-sub" class="th-muted" style="margin:0"></p>
+          </div>
+          <input type="text" id="thc-search" placeholder="Search by code…" spellcheck="false"
+            style="padding:.5rem .65rem;border:1.5px solid #eadde1;border-radius:9px;font-family:inherit;font-size:.85rem;min-width:170px">
+        </div>
+        <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:.7rem">
+          <div>
+            <div class="thc-filter-label">Direction</div>
+            <div class="thc-chips" id="thc-dir-chips"></div>
+          </div>
+          <div>
+            <div class="thc-filter-label">Sort by</div>
+            <div class="thc-chips" id="thc-sort-chips">
+              <button class="thc-chip active" data-v="code">Code</button>
+              <button class="thc-chip" data-v="colour">Colour</button>
+            </div>
+          </div>
+          <div>
+            <div class="thc-filter-label">Match quality</div>
+            <div class="thc-chips" id="thc-qual-chips">
+              <button class="thc-chip active" data-v="all">All</button>
+              <button class="thc-chip" data-v="b-exc">✓ Excellent</button>
+              <button class="thc-chip" data-v="b-good">✓ Good</button>
+              <button class="thc-chip" data-v="b-fair">≈ Fair</button>
+              <button class="thc-chip" data-v="b-appr">~ Approx</button>
+            </div>
+          </div>
+          <div style="min-width:0">
+            <div class="thc-filter-label">Colour family</div>
+            <div class="thc-chips" id="thc-fam-chips">
+              <button class="thc-chip active" data-v="all">All</button>
+              <button class="thc-chip" data-v="red">Red</button>
+              <button class="thc-chip" data-v="orange">Orange</button>
+              <button class="thc-chip" data-v="yellow">Yellow</button>
+              <button class="thc-chip" data-v="green">Green</button>
+              <button class="thc-chip" data-v="blue">Blue</button>
+              <button class="thc-chip" data-v="purple">Purple</button>
+              <button class="thc-chip" data-v="pink">Pink</button>
+              <button class="thc-chip" data-v="brown">Brown</button>
+              <button class="thc-chip" data-v="gray">Gray</button>
+              <button class="thc-chip" data-v="white">White</button>
+              <button class="thc-chip" data-v="black">Black</button>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:.65rem">
+          <span id="thc-count" style="font-size:.75rem;color:#7d6b72;font-weight:600"></span>
+        </div>
+      </div>
+      <div style="display:flex;gap:.6rem;margin-bottom:.35rem;padding:0 .2rem">
+        <span id="thc-head-src" class="thc-filter-label" style="flex:1"></span>
+        <span id="thc-head-dst" class="thc-filter-label" style="flex:1"></span>
+      </div>
+      <div id="thc-rows" class="thcv-grid"></div>
+    </div>
+
+    <!-- ── Browse-by-brand sub-view ── -->
+    <div id="th-browse-view" style="display:none">
+      <p style="font-size:.75rem;color:#7d6b72;margin:0 0 .6rem">
+        <a href="#" onclick="goHome();return false" style="color:var(--accent,#8B1A2B);text-decoration:none;font-weight:600">Home</a>
+        <span style="opacity:.5"> / </span>
+        <a href="#" onclick="thbBack();return false" style="color:var(--accent,#8B1A2B);text-decoration:none;font-weight:600">Thread Colour Hub</a>
+        <span style="opacity:.5"> / </span>
+        <span id="thb-crumb" style="font-weight:700;color:#2b2226"></span>
+      </p>
+      <div class="calc-card" style="margin-bottom:1rem">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;flex-wrap:wrap">
+          <div style="min-width:0">
+            <h3 id="thb-title" style="margin:0 0 .15rem">Colours</h3>
+            <p id="thb-sub" class="th-muted" style="margin:0">Tap any colour to find its match in the other brands.</p>
+          </div>
+          <input type="text" id="thb-search" placeholder="Search by code…" spellcheck="false"
+            style="padding:.5rem .65rem;border:1.5px solid #eadde1;border-radius:9px;font-family:inherit;font-size:.85rem;min-width:170px">
+        </div>
+        <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:.7rem">
+          <div>
+            <div class="thc-filter-label">Sort by</div>
+            <div class="thc-chips" id="thb-sort-chips">
+              <button class="thc-chip active" data-v="code">Code</button>
+              <button class="thc-chip" data-v="colour">Colour</button>
+            </div>
+          </div>
+          <div style="min-width:0">
+            <div class="thc-filter-label">Colour family</div>
+            <div class="thc-chips" id="thb-fam-chips">
+              <button class="thc-chip active" data-v="all">All</button>
+              <button class="thc-chip" data-v="red">Red</button>
+              <button class="thc-chip" data-v="orange">Orange</button>
+              <button class="thc-chip" data-v="yellow">Yellow</button>
+              <button class="thc-chip" data-v="green">Green</button>
+              <button class="thc-chip" data-v="blue">Blue</button>
+              <button class="thc-chip" data-v="purple">Purple</button>
+              <button class="thc-chip" data-v="pink">Pink</button>
+              <button class="thc-chip" data-v="brown">Brown</button>
+              <button class="thc-chip" data-v="gray">Gray</button>
+              <button class="thc-chip" data-v="white">White</button>
+              <button class="thc-chip" data-v="black">Black</button>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:.65rem">
+          <span id="thb-count" style="font-size:.75rem;color:#7d6b72;font-weight:600"></span>
+        </div>
+      </div>
+      <div id="thb-grid" class="thbv-grid"></div>
+    </div>
+  </div>
+</div><!-- /threads-page -->
+
 <!-- Shared confirmation modal (works over any page) -->
 <div id="rp-backdrop" onclick="closeRightPanelMobile()"></div>
 
@@ -5227,7 +5530,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         <a href="#" onclick="ptlyOpenConverter();return false"><b>Convert to .Ptly</b><span>Turn .pat / .oxs into Patternly&rsquo;s format</span></a>
       </div>
     </div>
-    <a href="#" onclick="edNav('#about');return false">About</a>
+    <a href="#" onclick="pjGuardedLeave(()=>openThreads());return false">Thread Colours</a>
     <a href="https://luca-s.com/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Luca·S Shop ↗</a>
     <button id="tb-theme-btn" class="theme-switch" onclick="toggleTheme()" title="Toggle light/dark theme" aria-label="Toggle dark mode"><span class="ts-knob"></span></button>
   </div>
@@ -5282,6 +5585,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
           <button class="ct-btn" data-tool="shape" title="Shape Stamp (S)" id="shape-tool-btn"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="12" height="12" rx="1.5"/></svg></button>
           <button class="ct-btn" data-tool="text" title="Text to Stitch (T)" id="text-tool-btn"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5h10M9 5v8M6 13h6"/></svg></button>
           <button class="ct-btn" data-tool="confetti" title="Confetti Cleanup"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l3-3m0 0l2-6 4 4-6 2zm3-3l4-8 4 4-8 4z"/><circle cx="14" cy="4" r="1" fill="currentColor" stroke="none"/></svg></button>
+          <button class="ct-btn" data-tool="select" title="Selection (V)" id="select-tool-btn"><svg viewBox="0 0 18 18" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="13" height="13" rx="1.5" stroke-dasharray="3 2.2"/><path d="M8 8l4.5 1.8-1.9.8-.8 1.9z" fill="currentColor" stroke="none"/></svg></button>
         </div>
         <button id="tools-drawer-btn" title="All tools" style="display:none">
           <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2" y1="3.5" x2="12" y2="3.5"/><line x1="2" y1="7" x2="12" y2="7"/><line x1="2" y1="10.5" x2="12" y2="10.5"/></svg>
@@ -5370,6 +5674,15 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         <input type="number" id="rows-custom" min="1" max="9999" placeholder="H" style="width:48px;padding:.25rem .4rem;border:1.5px solid #efe0e2;border-radius:5px;font-size:.78rem;font-family:inherit;outline:none;text-align:center"/>
         <button class="apply-btn" id="apply-custom" style="flex:1;margin:0">Set</button>
       </div>
+
+      <!-- Plain border: empty fabric on all four sides -->
+      <div style="display:flex;gap:.4rem;margin-top:.55rem;align-items:center">
+        <span style="font-size:.72rem;color:var(--muted);flex-shrink:0">Plain border:</span>
+        <input type="number" id="pb-n" min="1" max="50" value="5" style="width:44px;padding:.25rem .4rem;border:1.5px solid #efe0e2;border-radius:5px;font-size:.78rem;font-family:inherit;outline:none;text-align:center"/>
+        <button id="pb-add" style="flex:1;padding:.34rem .4rem;border-radius:6px;border:1.5px solid #efe0e2;background:#fafafa;color:var(--ink);font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit">➕ Add</button>
+        <button id="pb-remove" title="Trim all empty edges around the design" style="flex:1;padding:.34rem .4rem;border-radius:6px;border:1.5px solid #efe0e2;background:#fafafa;color:var(--ink);font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit">➖ Remove</button>
+      </div>
+      <p style="font-size:.65rem;color:var(--muted);margin:.15rem 0 .1rem;line-height:1.4">Add puts that many empty stitches on every side · Remove trims <b>all</b> empty edges around the design.</p>
     </div>
 
     <!-- CONVERT FROM IMAGE -->
@@ -5405,11 +5718,13 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         </div>
 
         <div class="row-label" style="margin-top:.4rem">Thread brand</div>
-        <div style="display:flex;gap:.25rem;margin-bottom:.4rem">
-          <button class="filter-tab active" data-img-brand="lucas" style="flex:1;padding:.3rem .2rem;font-size:.68rem">Luca-S</button>
-          <button class="filter-tab" data-img-brand="dmc" style="flex:1;padding:.3rem .2rem;font-size:.68rem">DMC</button>
-          <button class="filter-tab" data-img-brand="anchor" style="flex:1;padding:.3rem .2rem;font-size:.68rem">Anchor</button>
-        </div>
+        <select id="img-brand-select" style="width:100%;margin-bottom:.4rem;padding:.35rem .5rem;border:1.5px solid #efe0e2;border-radius:7px;font-size:.75rem;font-family:inherit;outline:none;background:#fafafa;color:var(--ink);cursor:pointer">
+          <option value="lucas">Luca-S</option>
+          <option value="dmc">DMC</option>
+          <option value="anchor">Anchor</option>
+          <option value="cosmo">Cosmo</option>
+          <option value="madeira">Madeira</option>
+        </select>
 
       </div>
     </div>
@@ -6105,7 +6420,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem">
           <span style="font-size:.72rem;color:var(--muted)">Draw mask</span>
           <label style="position:relative;display:inline-block;width:36px;height:20px">
-            <input type="checkbox" id="cc-draw-mask" checked style="opacity:0;width:0;height:0">
+            <input type="checkbox" id="cc-draw-mask" style="opacity:0;width:0;height:0">
             <span id="cc-draw-mask-sw" style="position:absolute;inset:0;border-radius:10px;background:var(--accent);cursor:pointer;transition:.2s"><span style="position:absolute;top:3px;left:18px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s"></span></span>
           </label>
         </div>
@@ -6150,6 +6465,59 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         <input type="range" id="cc-brush-size" min="1" max="8" value="2" style="width:100%;accent-color:var(--accent)">
       </div>
     </div><!-- /confetti-panel -->
+
+    <div id="select-panel" style="display:none">
+      <div class="td-group-label" style="margin-top:.5rem">Selection mode</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.35rem;margin-top:.3rem;margin-bottom:.6rem">
+        <button class="sel-mode-btn active" data-selmode="rect">
+          <svg viewBox="0 0 22 16" width="22" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="1.5" width="19" height="13" rx="1.5" stroke-dasharray="3 2"/></svg>
+          <span>Rectangle</span>
+        </button>
+        <button class="sel-mode-btn" data-selmode="ellipse">
+          <svg viewBox="0 0 22 16" width="22" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="11" cy="8" rx="9.5" ry="6.5" stroke-dasharray="3 2"/></svg>
+          <span>Ellipse</span>
+        </button>
+        <button class="sel-mode-btn" data-selmode="lasso">
+          <svg viewBox="0 0 22 16" width="22" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 12c-3-4 1-10 8-10s10 4 7 8-7 1-9 3-4 1-6-1z" stroke-dasharray="3 2"/></svg>
+          <span>Lasso</span>
+        </button>
+      </div>
+      <p style="font-size:.66rem;color:var(--muted);line-height:1.45;margin:.1rem 0 .55rem" id="sel-hint">Drag on the canvas to select a region of stitches.</p>
+      <div class="td-group-label">Selection</div>
+      <p id="sel-count" style="font-size:.7rem;font-weight:700;color:var(--accent);margin:.25rem 0 .45rem">Nothing selected</p>
+      <div id="sel-float-bar" style="display:none;margin:.2rem 0 .5rem;padding:.45rem .5rem;border:1.5px solid var(--accent);border-radius:8px;background:#fbe3e7">
+        <p style="font-size:.68rem;font-weight:700;color:var(--accent);margin:0 0 .35rem">✥ Floating — drag it on the canvas, then place it.</p>
+        <div style="display:flex;gap:.3rem">
+          <button class="sel-act-btn" id="sel-place" style="flex:1;border-color:var(--accent);color:var(--accent)">✓ Place</button>
+          <button class="sel-act-btn" id="sel-cancel" style="flex:1">✕ Cancel</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.35rem;margin-bottom:.35rem">
+        <button class="sel-act-btn" id="sel-copy">⧉ Copy</button>
+        <button class="sel-act-btn" id="sel-cut">✂ Cut</button>
+        <button class="sel-act-btn" id="sel-paste">📌 Paste</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.35rem">
+        <button class="sel-act-btn" id="sel-fill">🪣 Fill</button>
+        <button class="sel-act-btn" id="sel-erase">◻ Erase</button>
+        <button class="sel-act-btn" id="sel-invert">⇄ Invert</button>
+        <button class="sel-act-btn" id="sel-expand">⊕ Expand</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin-top:.35rem">
+        <button class="sel-act-btn" id="sel-contract">⊖ Contract</button>
+        <button class="sel-act-btn" id="sel-outline" title="Keep only the border ring of the selection">◌ Outline</button>
+      </div>
+      <button class="sel-act-btn" id="sel-deselect" style="width:100%;margin-top:.35rem">✕ Deselect</button>
+      <div class="td-group-label" style="margin-top:.55rem">Transform</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.35rem;margin-top:.3rem">
+        <button class="sel-act-btn" id="sel-rot-cw" title="Rotate 90° clockwise">↻</button>
+        <button class="sel-act-btn" id="sel-rot-ccw" title="Rotate 90° anti-clockwise">↺</button>
+        <button class="sel-act-btn" id="sel-flip-h" title="Flip horizontally">⇋</button>
+        <button class="sel-act-btn" id="sel-flip-v" title="Flip vertically">⇅</button>
+      </div>
+      <p style="font-size:.62rem;color:var(--muted);line-height:1.4;margin:.3rem 0 0">Transforms lift the selection automatically — move it if you like, then Place.</p>
+      <p style="font-size:.64rem;color:var(--muted);line-height:1.45;margin:.55rem 0 0">Drag <b>inside</b> a selection to move its stitches. Copy / Cut / Paste work across layers — cut here, switch layer, paste there. Fill uses the active palette colour.</p>
+    </div>
 
   </div>
 </div>
@@ -6409,6 +6777,10 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
         <svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v12M4 4c2-1 4-1 6 0s4 1 6 0v12c-2 1-4 1-6 0s-4-1-6 0"/><line x1="10" y1="4" x2="10" y2="16"/></svg>
         Thread Library
       </button>
+      <button class="rp-tab" data-rp-tab="layers">
+        <svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l7 4-7 4-7-4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 14.5l7 4 7-4"/></svg>
+        Layers
+      </button>
       <button class="rp-tab" data-rp-tab="check">
         <svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><polyline points="7,10 9,12 13,8"/></svg>
         Check
@@ -6420,7 +6792,10 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
       <div style="padding:.65rem .85rem .5rem;border-bottom:1px solid #f8ecee;flex-shrink:0">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.3rem">
           <span style="font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)">Working Palette</span>
-          <span id="wp-count" style="font-size:.82rem;font-weight:700;color:var(--accent)">0 colours</span>
+          <div style="display:flex;align-items:center;gap:.45rem">
+            <button class="wp-hl-btn" id="wp-highlight-btn" title="Highlight colours on the canvas" onclick="wpToggleHighlightMode()">🔦</button>
+            <span id="wp-count" style="font-size:.82rem;font-weight:700;color:var(--accent)">0 colours</span>
+          </div>
         </div>
         <p style="font-size:.75rem;color:var(--ink);font-weight:500;line-height:1.4;margin-bottom:.55rem">Add colours from the Thread Library. Click a swatch to draw with it.</p>
         <!-- View + Sort controls -->
@@ -6435,7 +6810,6 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
             <button class="wp-view-btn" data-wp-view="compact" title="List view (compact)">
               <svg viewBox="0 0 14 14" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="3" height="3" rx=".5"/><line x1="6" y1="2.5" x2="13" y2="2.5"/><rect x="1" y="5.5" width="3" height="3" rx=".5"/><line x1="6" y1="7" x2="13" y2="7"/><rect x="1" y="10" width="3" height="3" rx=".5"/><line x1="6" y1="11.5" x2="13" y2="11.5"/></svg>
             </button>
-            <button class="wp-hl-btn" id="wp-highlight-btn" title="Highlight colours on the canvas" onclick="wpToggleHighlightMode()">🔦</button>
           </div>
           <div style="display:flex;align-items:center;gap:.3rem">
             <span style="font-size:.68rem;color:var(--muted);font-weight:600">Sort:</span>
@@ -6468,6 +6842,8 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
             <option value="lucas">Luca-S</option>
             <option value="dmc">DMC</option>
             <option value="anchor">Anchor</option>
+            <option value="cosmo">Cosmo</option>
+            <option value="madeira">Madeira</option>
           </select>
         </div>
         <p style="font-size:.65rem;color:var(--muted);line-height:1.4">One brand per pattern — switching clears canvas.</p>
@@ -6546,6 +6922,29 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
     </div>
 
     <!-- ── CHECK PANE ── -->
+    <!-- ── LAYERS PANE ── -->
+    <div class="rp-pane" id="rp-pane-layers" style="overflow-y:auto">
+      <div style="padding:.65rem .85rem .5rem;border-bottom:1px solid #f8ecee;flex-shrink:0;display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)">Layers</span>
+        <button id="ly-add" title="Add a new empty layer on top" onclick="lyAddLayer()"
+          style="width:28px;height:28px;border-radius:7px;border:1.5px solid #efe0e2;background:#fafafa;font-size:1rem;font-weight:700;color:var(--accent);cursor:pointer;line-height:1">＋</button>
+      </div>
+      <div id="ly-list" style="padding:.5rem .6rem"></div>
+      <div style="display:flex;gap:.3rem;padding:0 .6rem .45rem">
+        <button class="ly-act" onclick="lyMoveActive(1)" title="Move active layer up">▲</button>
+        <button class="ly-act" onclick="lyMoveActive(-1)" title="Move active layer down">▼</button>
+        <button class="ly-act" onclick="lyRenameActive()" title="Rename active layer">✎</button>
+        <button class="ly-act" onclick="lyDuplicateActive()" title="Duplicate active layer">⧉</button>
+        <button class="ly-act ly-danger" onclick="lyDeleteActive()" title="Delete active layer">🗑</button>
+      </div>
+      <div style="display:flex;gap:.3rem;padding:0 .6rem .45rem">
+        <button class="ly-act" onclick="lyMergeDown()" title="Merge the active layer into the one below" style="font-size:.7rem;font-weight:700">⇩ Merge down</button>
+        <button class="ly-act" onclick="lyFlattenAll()" title="Combine all visible layers into one" style="font-size:.7rem;font-weight:700">▤ Flatten all</button>
+      </div>
+      <p style="font-size:.68rem;color:var(--muted);line-height:1.5;padding:0 .85rem .4rem">Tap a layer to draw on it · 👁 shows/hides it · 🔒 protects it from edits. The canvas shows all visible layers combined — the topmost colour wins.</p>
+      <div style="padding:.3rem .85rem .8rem;font-size:.7rem;color:var(--muted);font-weight:600" id="ly-count">1/10 layers</div>
+    </div>
+
     <div class="rp-pane" id="rp-pane-check" style="overflow-y:auto">
       <div style="padding:.8rem .9rem">
 
@@ -6595,6 +6994,7 @@ body:not(.app-mode) #qb-left-btn,body:not(.app-mode) #qb-right-btn{display:none!
             <div class="flow-metric-bar"><div id="fb-work" class="flow-bar" style="width:0%"></div></div>
           </div>
           <div id="flow-general-tip" class="flow-tip" style="margin-top:.55rem"></div>
+          <button id="flow-confetti-btn" style="width:100%;margin-top:.55rem;padding:.5rem;border-radius:8px;border:none;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit">✨ Confetti CleanUp</button>
         </div>
 
       </div>
@@ -6819,6 +7219,8 @@ function dmcSkuFor(code){
 // UNIFIED PALETTE LAYER
 // Each palette entry: {r,g,b, label, sku, variant}
 // ─────────────────────────────────────────────────────────────
+const COSMO_RAW=[{c:'351',r:248,g:223,b:216},{c:'352',r:249,g:209,b:223},{c:'353',r:244,g:157,b:199},{c:'354',r:242,g:135,b:188},{c:'480A',r:244,g:214,b:227},{c:'2111',r:245,g:194,b:218},{c:'112',r:242,g:165,b:204},{c:'113',r:238,g:138,b:191},{c:'114',r:235,g:96,b:167},{c:'2114',r:233,g:63,b:130},{c:'115A',r:230,g:50,b:112},{c:'2115',r:217,g:34,b:93},{c:'3115',r:200,g:27,b:69},{c:'203',r:238,g:104,b:164},{c:'204',r:237,g:87,b:158},{c:'205A',r:232,g:66,b:122},{c:'240',r:207,g:36,b:72},{c:'241A',r:176,g:32,b:47},{c:'1241',r:170,g:22,b:60},{c:'242',r:146,g:27,b:54},{c:'2241',r:137,g:33,b:43},{c:'245',r:97,g:25,b:33},{c:'2245',r:113,g:19,b:49},{c:'246',r:107,g:24,b:40},{c:'247',r:53,g:29,b:33},{c:'499',r:241,g:168,b:208},{c:'501',r:237,g:139,b:196},{c:'502',r:228,g:91,b:171},{c:'503',r:211,g:59,b:146},{c:'504',r:215,g:51,b:134},{c:'505A',r:205,g:44,b:113},{c:'506',r:185,g:29,b:88},{c:'2480',r:239,g:183,b:217},{c:'481A',r:237,g:179,b:215},{c:'482',r:214,g:119,b:185},{c:'483',r:188,g:74,b:155},{c:'484A',r:166,g:60,b:138},{c:'485A',r:158,g:38,b:121},{c:'486',r:128,g:32,b:100},{c:'220',r:247,g:219,b:226},{c:'221',r:244,g:193,b:217},{c:'2221',r:231,g:157,b:185},{c:'222',r:220,g:128,b:172},{c:'2222',r:201,g:104,b:153},{c:'223',r:170,g:66,b:123},{c:'2223',r:158,g:48,b:97},{c:'224',r:145,g:55,b:91},{c:'2224',r:132,g:31,b:74},{c:'225',r:90,g:21,b:38},{c:'226',r:79,g:20,b:38},{c:'811',r:232,g:172,b:190},{c:'812',r:221,g:144,b:165},{c:'813',r:206,g:107,b:139},{c:'814',r:187,g:65,b:112},{c:'815',r:164,g:47,b:91},{c:'816A',r:156,g:43,b:84},{c:'431',r:218,g:165,b:183},{c:'432A',r:214,g:159,b:183},{c:'433',r:177,g:109,b:138},{c:'434',r:142,g:78,b:97},{c:'435',r:113,g:59,b:72},{c:'437',r:101,g:26,b:40},{c:'232',r:218,g:182,b:183},{c:'233',r:206,g:167,b:174},{c:'234',r:176,g:130,b:148},{c:'235',r:143,g:102,b:114},{c:'236',r:124,g:71,b:79},{c:'3651',r:235,g:199,b:199},{c:'652',r:210,g:150,b:163},{c:'2652',r:204,g:127,b:145},{c:'653',r:170,g:96,b:116},{c:'654',r:153,g:70,b:90},{c:'655',r:117,g:38,b:47},{c:'656',r:82,g:32,b:34},{c:'101',r:249,g:233,b:222},{c:'102',r:248,g:223,b:215},{c:'103A',r:244,g:199,b:201},{c:'104',r:239,g:163,b:175},{c:'105',r:229,g:127,b:149},{c:'1105',r:224,g:96,b:128},{c:'2105',r:219,g:79,b:110},{c:'106',r:190,g:55,b:76},{c:'107',r:179,g:43,b:65},{c:'2242',r:182,g:45,b:83},{c:'108',r:168,g:34,b:49},{c:'4300',r:113,g:32,b:43},{c:'111',r:249,g:229,b:233},{c:'832',r:248,g:210,b:221},{c:'833',r:244,g:165,b:188},{c:'834A',r:219,g:102,b:132},{c:'2835',r:211,g:70,b:104},{c:'206',r:224,g:44,b:79},{c:'836',r:233,g:83,b:89},{c:'838',r:226,g:44,b:51},{c:'341',r:246,g:204,b:167},{c:'2341',r:236,g:145,b:111},{c:'342',r:230,g:106,b:90},{c:'343',r:226,g:73,b:69},{c:'2343',r:221,g:59,b:60},{c:'344',r:202,g:45,b:50},{c:'345',r:182,g:35,b:42},{c:'346',r:174,g:34,b:41},{c:'798',r:221,g:31,b:44},{c:'800',r:192,g:33,b:41},{c:'851',r:240,g:180,b:171},{c:'852',r:250,g:151,b:143},{c:'853',r:223,g:114,b:106},{c:'854',r:214,g:86,b:80},{c:'855',r:190,g:59,b:57},{c:'857',r:184,g:41,b:49},{c:'858',r:164,g:35,b:42},{c:'461',r:225,g:162,b:154},{c:'462',r:210,g:137,b:132},{c:'463',r:191,g:112,b:107},{c:'464',r:174,g:83,b:79},{c:'465',r:158,g:63,b:61},{c:'466',r:143,g:50,b:52},{c:'467',r:121,g:34,b:36},{c:'2001',r:232,g:38,b:112},{c:'2002',r:179,g:35,b:112},{c:'2003',r:123,g:35,b:95},{c:'185A',r:245,g:189,b:153},{c:'2185',r:236,g:161,b:137},{c:'3185',r:232,g:143,b:117},{c:'186',r:218,g:103,b:70},{c:'2186',r:203,g:84,b:53},{c:'187',r:195,g:63,b:44},{c:'188',r:164,g:51,b:40},{c:'402',r:246,g:194,b:139},{c:'1402',r:245,g:169,b:102},{c:'2402',r:242,g:149,b:97},{c:'403',r:239,g:116,b:71},{c:'404',r:230,g:83,b:45},{c:'405',r:218,g:65,b:37},{c:'406',r:192,g:54,b:39},{c:'440',r:246,g:166,b:161},{c:'441',r:242,g:137,b:129},{c:'443',r:240,g:96,b:81},{c:'444A',r:240,g:81,b:68},{c:'445A',r:236,g:63,b:53},{c:'340',r:245,g:189,b:154},{c:'750A',r:246,g:172,b:137},{c:'752',r:245,g:160,b:128},{c:'753',r:241,g:115,b:77},{c:'754',r:237,g:80,b:49},{c:'757',r:236,g:57,b:43},{c:'758',r:232,g:45,b:42},{c:'140',r:250,g:243,b:213},{c:'141',r:251,g:246,b:199},{c:'142',r:251,g:237,b:154},{c:'143',r:250,g:227,b:118},{c:'144A',r:248,g:195,b:84},{c:'145',r:246,g:167,b:58},{c:'146',r:242,g:126,b:54},{c:'147',r:238,g:107,b:47},{c:'297',r:250,g:245,b:176},{c:'2297',r:250,g:245,b:133},{c:'300',r:250,g:236,b:77},{c:'301',r:251,g:227,b:57},{c:'2301',r:251,g:216,b:33},{c:'302',r:250,g:213,b:50},{c:'3297',r:251,g:248,b:164},{c:'298',r:251,g:241,b:131},{c:'299',r:246,g:239,b:114},{c:'2299',r:246,g:240,b:84},{c:'3299',r:248,g:229,b:36},{c:'700',r:246,g:228,b:123},{c:'701',r:244,g:217,b:106},{c:'702',r:235,g:197,b:70},{c:'2702',r:216,g:155,b:49},{c:'703',r:198,g:128,b:48},{c:'704',r:193,g:120,b:43},{c:'705A',r:174,g:111,b:41},{c:'706',r:154,g:93,b:38},{c:'572',r:231,g:203,b:152},{c:'573',r:205,g:170,b:109},{c:'2573',r:213,g:163,b:84},{c:'574',r:197,g:152,b:75},{c:'575A',r:178,g:128,b:52},{c:'576',r:139,g:97,b:41},{c:'577A',r:133,g:91,b:42},{c:'578',r:113,g:67,b:36},{c:'771',r:200,g:176,b:96},{c:'772',r:184,g:155,b:70},{c:'773',r:163,g:139,b:53},{c:'774',r:135,g:108,b:43},{c:'775A',r:114,g:87,b:39},{c:'776',r:99,g:80,b:37},{c:'2004',r:218,g:198,b:84},{c:'2005',r:198,g:178,b:68},{c:'2006',r:197,g:170,b:51},{c:'2007',r:216,g:226,b:102},{c:'2008',r:227,g:231,b:63},{c:'2009',r:180,g:174,b:63},{c:'820',r:215,g:210,b:127},{c:'821',r:192,g:182,b:91},{c:'822',r:165,g:154,b:62},{c:'823',r:136,g:129,b:51},{c:'825',r:111,g:107,b:44},{c:'826',r:83,g:82,b:39},{c:'671',r:178,g:175,b:80},{c:'673',r:133,g:143,b:55},{c:'674',r:102,g:109,b:45},{c:'675A',r:91,g:95,b:42},{c:'676',r:74,g:79,b:43},{c:'681',r:222,g:224,b:185},{c:'682',r:210,g:213,b:161},{c:'683',r:171,g:174,b:113},{c:'684',r:129,g:135,b:81},{c:'685',r:94,g:98,b:51},{c:'686',r:74,g:76,b:38},{c:'687',r:54,g:56,b:30},{c:'921',r:185,g:200,b:163},{c:'922',r:167,g:184,b:142},{c:'923',r:133,g:153,b:108},{c:'924',r:105,g:126,b:82},{c:'2924',r:89,g:112,b:55},{c:'925',r:72,g:89,b:48},{c:'926',r:52,g:66,b:35},{c:'927',r:45,g:48,b:27},{c:'629',r:206,g:215,b:142},{c:'630A',r:184,g:204,b:120},{c:'631',r:142,g:170,b:75},{c:'2631',r:122,g:159,b:61},{c:'632',r:104,g:142,b:56},{c:'633',r:81,g:119,b:52},{c:'634',r:67,g:94,b:46},{c:'635A',r:57,g:80,b:41},{c:'636',r:50,g:67,b:36},{c:'637',r:47,g:63,b:35},{c:'116',r:209,g:221,b:140},{c:'117',r:170,g:190,b:105},{c:'2117',r:153,g:176,b:96},{c:'118',r:118,g:158,b:69},{c:'2118',r:107,g:143,b:66},{c:'119',r:85,g:117,b:53},{c:'120',r:65,g:110,b:54},{c:'2120',r:50,g:89,b:48},{c:'121',r:37,g:70,b:40},{c:'122',r:28,g:44,b:27},{c:'323',r:204,g:224,b:139},{c:'2323',r:191,g:215,b:113},{c:'324',r:156,g:196,b:72},{c:'325A',r:125,g:172,b:62},{c:'326',r:96,g:156,b:55},{c:'327',r:76,g:135,b:56},{c:'328',r:59,g:108,b:54},{c:'329',r:50,g:97,b:50},{c:'269',r:194,g:222,b:112},{c:'270',r:175,g:215,b:98},{c:'271',r:141,g:198,b:78},{c:'272',r:99,g:170,b:68},{c:'273',r:77,g:152,b:62},{c:'274',r:64,g:135,b:61},{c:'275',r:55,g:126,b:62},{c:'276',r:49,g:116,b:61},{c:'4905',r:40,g:77,b:44},{c:'316A',r:169,g:203,b:168},{c:'317',r:143,g:185,b:142},{c:'2317',r:121,g:171,b:127},{c:'318',r:101,g:153,b:113},{c:'319',r:69,g:117,b:74},{c:'2319',r:55,g:101,b:65},{c:'320',r:45,g:83,b:51},{c:'533A',r:166,g:196,b:158},{c:'534A',r:137,g:169,b:140},{c:'535',r:96,g:140,b:119},{c:'2535',r:88,g:136,b:115},{c:'536A',r:70,g:100,b:87},{c:'2536A',r:47,g:90,b:68},{c:'537',r:33,g:67,b:49},{c:'538',r:38,g:54,b:44},{c:'333',r:179,g:221,b:179},{c:'334',r:139,g:200,b:149},{c:'335',r:94,g:173,b:109},{c:'336',r:86,g:162,b:101},{c:'337',r:65,g:135,b:81},{c:'338',r:42,g:99,b:55},{c:'842',r:157,g:213,b:183},{c:'843',r:115,g:190,b:156},{c:'844',r:84,g:161,b:129},{c:'845',r:60,g:126,b:97},{c:'846',r:48,g:103,b:83},{c:'896',r:169,g:219,b:208},{c:'897',r:139,g:205,b:189},{c:'898',r:97,g:173,b:156},{c:'899',r:77,g:157,b:139},{c:'900',r:54,g:123,b:110},{c:'902',r:44,g:103,b:93},{c:'2010',r:204,g:222,b:82},{c:'2011',r:169,g:209,b:80},{c:'2012',r:117,g:120,b:77},{c:'2013',r:99,g:109,b:52},{c:'2014',r:80,g:92,b:46},{c:'2015',r:97,g:110,b:83},{c:'2016',r:50,g:66,b:39},{c:'2211',r:216,g:233,b:223},{c:'561',r:190,g:229,b:208},{c:'562',r:163,g:209,b:194},{c:'563',r:132,g:185,b:179},{c:'2563',r:113,g:173,b:168},{c:'564',r:92,g:148,b:148},{c:'566',r:69,g:122,b:136},{c:'980',r:167,g:191,b:192},{c:'981A',r:129,g:159,b:162},{c:'2981',r:117,g:152,b:157},{c:'982',r:89,g:126,b:137},{c:'983',r:60,g:94,b:106},{c:'984',r:43,g:74,b:83},{c:'371',r:156,g:200,b:199},{c:'372',r:144,g:198,b:207},{c:'373',r:119,g:184,b:190},{c:'374',r:90,g:153,b:166},{c:'375',r:61,g:116,b:140},{c:'376',r:47,g:92,b:131},{c:'211',r:233,g:241,b:239},{c:'2251',r:185,g:220,b:221},{c:'252',r:146,g:194,b:207},{c:'253',r:89,g:143,b:176},{c:'2253',r:82,g:129,b:169},{c:'254',r:53,g:88,b:143},{c:'730',r:192,g:213,b:222},{c:'731',r:152,g:179,b:200},{c:'732',r:129,g:157,b:187},{c:'733',r:94,g:126,b:157},{c:'734',r:70,g:95,b:128},{c:'735',r:51,g:71,b:104},{c:'162A',r:175,g:198,b:212},{c:'163',r:148,g:185,b:215},{c:'164',r:107,g:147,b:191},{c:'165A',r:87,g:116,b:161},{c:'166',r:54,g:81,b:134},{c:'167',r:46,g:66,b:119},{c:'2167',r:54,g:61,b:100},{c:'168',r:40,g:43,b:84},{c:'169',r:31,g:32,b:59},{c:'602',r:21,g:25,b:46},{c:'410A',r:218,g:239,b:246},{c:'411',r:189,g:228,b:242},{c:'412',r:155,g:210,b:238},{c:'2412',r:108,g:175,b:224},{c:'413',r:79,g:139,b:205},{c:'414A',r:62,g:121,b:193},{c:'415A',r:51,g:101,b:177},{c:'520',r:217,g:225,b:229},{c:'521A',r:205,g:224,b:226},{c:'522',r:177,g:201,b:222},{c:'523',r:150,g:182,b:218},{c:'2212',r:123,g:162,b:210},{c:'214',r:79,g:112,b:179},{c:'525',r:82,g:114,b:183},{c:'526',r:73,g:102,b:177},{c:'2214',r:59,g:84,b:161},{c:'216',r:45,g:56,b:128},{c:'218',r:45,g:47,b:94},{c:'4792',r:49,g:51,b:109},{c:'662',r:146,g:158,b:197},{c:'2662',r:122,g:133,b:183},{c:'663',r:100,g:111,b:175},{c:'664A',r:79,g:86,b:156},{c:'2664',r:60,g:67,b:138},{c:'665',r:53,g:58,b:125},{c:'667A',r:42,g:42,b:83},{c:'668',r:46,g:47,b:82},{c:'669A',r:25,g:25,b:44},{c:'2017',r:146,g:183,b:184},{c:'2018',r:128,g:155,b:165},{c:'2019',r:62,g:99,b:126},{c:'2020',r:83,g:86,b:86},{c:'2021',r:174,g:226,b:233},{c:'2022',r:116,g:202,b:230},{c:'2023',r:70,g:159,b:198},{c:'2024',r:50,g:102,b:131},{c:'2025',r:125,g:171,b:203},{c:'2026',r:80,g:135,b:176},{c:'2027',r:58,g:103,b:180},{c:'171A',r:193,g:188,b:219},{c:'172A',r:166,g:157,b:206},{c:'2172',r:142,g:135,b:194},{c:'173',r:124,g:115,b:183},{c:'174',r:101,g:90,b:169},{c:'175',r:95,g:80,b:163},{c:'176',r:84,g:71,b:153},{c:'551',r:201,g:188,b:216},{c:'552',r:168,g:156,b:203},{c:'553',r:142,g:131,b:184},{c:'554',r:120,g:104,b:162},{c:'555',r:86,g:78,b:136},{c:'556',r:64,g:59,b:113},{c:'557',r:53,g:46,b:86},{c:'761',r:192,g:169,b:188},{c:'762',r:156,g:132,b:157},{c:'2762',r:142,g:113,b:147},{c:'763',r:136,g:105,b:138},{c:'764',r:108,g:77,b:113},{c:'765',r:79,g:53,b:86},{c:'766',r:66,g:45,b:71},{c:'261',r:198,g:162,b:203},{c:'262',r:165,g:128,b:188},{c:'2262',r:137,g:97,b:168},{c:'263',r:109,g:76,b:147},{c:'264',r:98,g:66,b:131},{c:'265',r:103,g:60,b:132},{c:'266',r:85,g:50,b:115},{c:'281',r:211,g:178,b:213},{c:'2281',r:193,g:155,b:201},{c:'282',r:166,g:116,b:186},{c:'283',r:125,g:77,b:162},{c:'284',r:114,g:62,b:148},{c:'285',r:101,g:52,b:136},{c:'286',r:77,g:42,b:104},{c:'287A',r:72,g:42,b:103},{c:'2028',r:108,g:103,b:124},{c:'2029',r:62,g:58,b:78},{c:'2030',r:40,g:31,b:36},{c:'2031',r:174,g:107,b:166},{c:'2032',r:130,g:72,b:119},{c:'2033',r:111,g:57,b:97},{c:'2034',r:172,g:147,b:166},{c:'2035',r:94,g:72,b:90},{c:'380',r:201,g:181,b:172},{c:'382',r:182,g:155,b:145},{c:'383',r:146,g:124,b:109},{c:'384',r:118,g:91,b:81},{c:'386',r:97,g:72,b:61},{c:'423',r:223,g:181,b:160},{c:'424',r:211,g:157,b:135},{c:'2424',r:189,g:133,b:111},{c:'425',r:161,g:109,b:91},{c:'426',r:116,g:71,b:61},{c:'126A',r:224,g:165,b:129},{c:'127',r:218,g:135,b:101},{c:'128',r:190,g:95,b:66},{c:'129',r:154,g:65,b:43},{c:'2129',r:149,g:67,b:44},{c:'130',r:109,g:48,b:34},{c:'131',r:88,g:37,b:31},{c:'2311',r:64,g:39,b:30},{c:'305',r:226,g:200,b:163},{c:'306',r:212,g:181,b:146},{c:'307',r:188,g:151,b:105},{c:'2307',r:164,g:115,b:72},{c:'308',r:155,g:100,b:56},{c:'309',r:133,g:84,b:48},{c:'2310',r:118,g:66,b:43},{c:'310',r:87,g:62,b:47},{c:'311',r:79,g:64,b:54},{c:'3311',r:108,g:55,b:42},{c:'4311',r:66,g:37,b:32},{c:'312',r:43,g:35,b:32},{c:'2036',r:165,g:144,b:135},{c:'2037',r:124,g:104,b:95},{c:'2038',r:96,g:80,b:66},{c:'2039',r:109,g:93,b:67},{c:'2040',r:79,g:61,b:46},{c:'364',r:234,g:233,b:214},{c:'365',r:211,g:210,b:187},{c:'366',r:178,g:177,b:148},{c:'367',r:137,g:129,b:107},{c:'368',r:108,g:100,b:84},{c:'369',r:71,g:67,b:51},{c:'370',r:74,g:62,b:36},{c:'711',r:216,g:208,b:191},{c:'712',r:197,g:191,b:178},{c:'713',r:170,g:162,b:144},{c:'714',r:144,g:135,b:115},{c:'715',r:120,g:110,b:91},{c:'716',r:100,g:91,b:70},{c:'717',r:97,g:87,b:64},{c:'718',r:68,g:62,b:43},{c:'151',r:203,g:196,b:179},{c:'890',r:172,g:169,b:156},{c:'891',r:151,g:146,b:131},{c:'892',r:133,g:129,b:119},{c:'893',r:108,g:108,b:102},{c:'894',r:88,g:85,b:80},{c:'895',r:56,g:54,b:51},{c:'472',r:193,g:174,b:174},{c:'473',r:177,g:159,b:162},{c:'474',r:155,g:136,b:141},{c:'475',r:120,g:100,b:108},{c:'476',r:97,g:75,b:88},{c:'477',r:59,g:46,b:55},{c:'478',r:54,g:49,b:60},{c:'603',r:32,g:24,b:35},{c:'2151',r:178,g:173,b:163},{c:'152A',r:147,g:145,b:138},{c:'153A',r:122,g:122,b:120},{c:'154',r:105,g:103,b:103},{c:'2154',r:84,g:83,b:88},{c:'155',r:69,g:69,b:75},{c:'156',r:50,g:49,b:51},{c:'601',r:46,g:42,b:49},{c:'600',r:16,g:17,b:19},{c:'2500',r:245,g:245,b:245},{c:'500',r:247,g:247,b:247},{c:'100',r:244,g:244,b:244},{c:'110',r:252,g:252,b:242},{c:'1000',r:231,g:214,b:182},{c:'2041',r:71,g:70,b:57}];
+const MADEIRA_RAW=[{c:'2400',r:0,g:0,b:0,n:'Black'},{c:'0101',r:255,g:255,b:217,n:'Lemon Very Light'},{c:'0102',r:253,g:251,b:173,n:'Lemon Light'},{c:'0103',r:248,g:239,b:125,n:'Lemon Medium'},{c:'0104',r:251,g:214,b:40,n:'Lemon Dark'},{c:'0105',r:245,g:201,b:0,n:'Lemon Very Dark'},{c:'0106',r:250,g:190,b:32,n:'Canary Yellow Bright'},{c:'0107',r:236,g:165,b:0,n:'Topaz Medium'},{c:'0108',r:244,g:208,b:7,n:'Topaz Light'},{c:'0109',r:246,g:218,b:62,n:'Topaz Very Light'},{c:'0110',r:246,g:227,b:123,n:'Topaz Ultra Very Light'},{c:'0111',r:248,g:241,b:204,n:'Yellow Very Light'},{c:'0112',r:249,g:235,b:140,n:'Yellow Light'},{c:'0113',r:249,g:195,b:69,n:'Yellow Medium'},{c:'0114',r:243,g:166,b:24,n:'Yellow Dark'},{c:'0201',r:250,g:141,b:82,n:'Tangerine Light'},{c:'0202',r:255,g:128,b:61,n:'Tangerine'},{c:'0203',r:251,g:122,b:52,n:'Tangerine Medium'},{c:'0204',r:247,g:114,b:42,n:'Tangerine Dark'},{c:'0205',r:243,g:99,b:30,n:'Tangerine Very Dark'},{c:'0206',r:219,g:83,b:19,n:'Orange Red'},{c:'0207',r:224,g:78,b:8,n:'Orange'},{c:'0208',r:189,g:58,b:3,n:'Orange Dark'},{c:'0209',r:196,g:27,b:53,n:'Orange Very Dark'},{c:'0210',r:172,g:23,b:45,n:'Christmas Red Light'},{c:'0211',r:153,g:22,b:41,n:'Christmas Red Bright'},{c:'0212',r:165,g:1,b:13,n:'Christmas Red Dark'},{c:'0213',r:192,g:35,b:46,n:'Coral Dark'},{c:'0214',r:239,g:78,b:90,n:'Coral Medium'},{c:'0301',r:234,g:121,b:92,n:'Peach Medium'},{c:'0302',r:252,g:146,b:121,n:'Peach Light'},{c:'0303',r:232,g:126,b:111,n:'Coral'},{c:'0304',r:255,g:164,b:151,n:'Coral Light'},{c:'0305',r:255,g:190,b:181,n:'Coral Very Light'},{c:'0306',r:253,g:209,b:202,n:'Coral Ultra Very Light'},{c:'0307',r:255,g:132,b:87,n:'Copper Ultra Very Light'},{c:'0308',r:243,g:119,b:71,n:'Copper Very Light'},{c:'0309',r:216,g:98,b:54,n:'Copper Light'},{c:'0310',r:194,g:91,b:52,n:'Copper Medium Light'},{c:'0311',r:174,g:71,b:31,n:'Copper Medium'},{c:'0312',r:151,g:57,b:21,n:'Copper Medium Dark'},{c:'0313',r:133,g:49,b:19,n:'Copper Dark'},{c:'0314',r:112,g:42,b:15,n:'Copper Very Dark'},{c:'0401',r:117,g:46,b:44,n:'Terracotta'},{c:'0402',r:156,g:78,b:64,n:'Terracotta Medium Light'},{c:'0403',r:217,g:144,b:130,n:'Terracotta Light'},{c:'0404',r:244,g:165,b:173,n:'Salmon Light'},{c:'0405',r:219,g:119,b:129,n:'Salmon Medium'},{c:'0406',r:191,g:78,b:89,n:'Salmon Dark'},{c:'0407',r:151,g:25,b:41,n:'Salmon Very Dark'},{c:'0408',r:253,g:133,b:160,n:'Rose'},{c:'0409',r:243,g:92,b:126,n:'Rose Medium'},{c:'0410',r:221,g:51,b:89,n:'Rose Dark'},{c:'0411',r:221,g:66,b:100,n:'Pink Very Dark'},{c:'0412',r:232,g:75,b:110,n:'Pink Dark'},{c:'0413',r:236,g:102,b:132,n:'Pink Medium'},{c:'0414',r:238,g:133,b:157,n:'Pink'},{c:'0501',r:245,g:212,b:216,n:'Baby Pink Very Light'},{c:'0502',r:255,g:196,b:206,n:'Baby Pink Light'},{c:'0503',r:255,g:175,b:187,n:'Baby Pink Medium Light'},{c:'0504',r:241,g:138,b:161,n:'Baby Pink Medium'},{c:'0505',r:201,g:87,b:112,n:'Baby Pink Dark'},{c:'0506',r:184,g:64,b:91,n:'Baby Pink Very Dark'},{c:'0507',r:163,g:37,b:65,n:'Red'},{c:'0508',r:145,g:23,b:51,n:'Red Medium Dark'},{c:'0509',r:131,g:12,b:52,n:'Red Dark'},{c:'0510',r:146,g:0,b:46,n:'Christmas Red'},{c:'0511',r:130,g:0,b:35,n:'Garnet'},{c:'0512',r:120,g:20,b:30,n:'Garnet Medium'},{c:'0513',r:107,g:23,b:31,n:'Garnet Dark'},{c:'0514',r:96,g:21,b:28,n:'Garnet Very Dark'},{c:'0601',r:88,g:8,b:44,n:'Plum Very Dark'},{c:'0602',r:112,g:15,b:59,n:'Plum Dark'},{c:'0603',r:136,g:20,b:72,n:'Plum Medium'},{c:'0604',r:162,g:28,b:88,n:'Plum'},{c:'0605',r:210,g:109,b:157,n:'Plum Light'},{c:'0606',r:239,g:144,b:189,n:'Plum Very Light'},{c:'0607',r:255,g:171,b:210,n:'Plum Ultra Very Light'},{c:'0608',r:255,g:195,b:223,n:'Plum Very Pale'},{c:'0609',r:211,g:104,b:155,n:'Dusty Rose Dark'},{c:'0610',r:200,g:79,b:137,n:'Dusty Rose Very Dark'},{c:'0611',r:242,g:73,b:153,n:'Rose Medium Dark'},{c:'0612',r:252,g:134,b:191,n:'Rose Medium Light'},{c:'0613',r:255,g:164,b:215,n:'Rose Light'},{c:'0614',r:253,g:148,b:209,n:'Rose Very Light'},{c:'0701',r:225,g:21,b:127,n:'Cerise Light'},{c:'0702',r:193,g:0,b:100,n:'Cerise'},{c:'0703',r:163,g:1,b:86,n:'Cerise Dark'},{c:'0704',r:142,g:1,b:74,n:'Cerise Very Dark'},{c:'0705',r:88,g:5,b:42,n:'Mauve Very Dark'},{c:'0706',r:123,g:35,b:88,n:'Mauve Dark'},{c:'0707',r:165,g:54,b:117,n:'Mauve Medium Dark'},{c:'0708',r:198,g:66,b:151,n:'Mauve Medium'},{c:'0709',r:208,g:100,b:170,n:'Mauve Light'},{c:'0710',r:226,g:140,b:201,n:'Mauve Very Light'},{c:'0711',r:194,g:109,b:171,n:'Violet Light'},{c:'0712',r:149,g:68,b:126,n:'Violet Medium'},{c:'0713',r:116,g:52,b:98,n:'Violet Dark'},{c:'0714',r:66,g:19,b:53,n:'Violet Very Dark'},{c:'0801',r:238,g:195,b:252,n:'Lavender Very Light'},{c:'0802',r:195,g:153,b:210,n:'Lavender Light'},{c:'0803',r:173,g:125,b:189,n:'Lavender Dark'},{c:'0804',r:130,g:83,b:146,n:'Lavender Very Dark'},{c:'0805',r:82,g:3,b:74,n:'Purple'},{c:'0806',r:81,g:56,b:66,n:'Antique Violet Dark'},{c:'0807',r:113,g:87,b:97,n:'Antique Violet Light'},{c:'0808',r:222,g:187,b:198,n:'Antique Mauve Light'},{c:'0809',r:138,g:93,b:102,n:'Antique Mauve Medium'},{c:'0810',r:91,g:48,b:57,n:'Antique Mauve Dark'},{c:'0811',r:97,g:0,b:19,n:'Shell Pink Medium Dark'},{c:'0812',r:157,g:88,b:100,n:'Shell Pink Medium'},{c:'0813',r:202,g:133,b:145,n:'Shell Pink'},{c:'0814',r:252,g:196,b:206,n:'Shell Pink Light'},{c:'0901',r:207,g:204,b:252,n:'Blue Violet Very Light'},{c:'0902',r:92,g:88,b:142,n:'Blue Violet Light'},{c:'0903',r:52,g:14,b:83,n:'Blue Violet Medium'},{c:'0904',r:17,g:32,b:64,n:'Cornflower Blue Very Dark'},{c:'0905',r:35,g:53,b:91,n:'Cornflower Blue Dark'},{c:'0906',r:54,g:71,b:108,n:'Cornflower Blue Medium'},{c:'0907',r:132,g:153,b:194,n:'Cornflower Blue Light'},{c:'0908',r:156,g:193,b:195,n:'Blue Ultra Very Light'},{c:'0909',r:142,g:178,b:219,n:'Delft'},{c:'0910',r:97,g:134,b:175,n:'Delft Medium'},{c:'0911',r:66,g:100,b:138,n:'Delft Dark'},{c:'0912',r:47,g:76,b:107,n:'Royal Blue Medium'},{c:'0913',r:0,g:1,b:83,n:'Royal Blue Dark'},{c:'0914',r:0,g:1,b:74,n:'Royal Blue Very Dark'},{c:'1001',r:164,g:198,b:216,n:'Antique Blue Very Light'},{c:'1002',r:126,g:165,b:187,n:'Antique Blue Light'},{c:'1003',r:72,g:111,b:132,n:'Antique Blue'},{c:'1004',r:60,g:92,b:110,n:'Antique Blue Medium'},{c:'1005',r:44,g:69,b:82,n:'Antique Blue Dark'},{c:'1006',r:11,g:40,b:56,n:'Antique Blue Very Dark'},{c:'1007',r:0,g:30,b:48,n:'Navy Blue Medium Dark'},{c:'1008',r:1,g:26,b:41,n:'Navy Blue Dark'},{c:'1009',r:0,g:21,b:32,n:'Navy Blue Very Dark'},{c:'1010',r:11,g:55,b:64,n:'Blue Very Dark'},{c:'1011',r:27,g:76,b:87,n:'Blue Dark'},{c:'1012',r:58,g:115,b:128,n:'Blue Medium'},{c:'1013',r:81,g:148,b:163,n:'Blue'},{c:'1014',r:155,g:195,b:204,n:'Blue Light'},{c:'1101',r:202,g:232,b:235,n:'Blue Very Light'},{c:'1102',r:0,g:98,b:190,n:'Electric Blue Dark'},{c:'1103',r:78,g:167,b:242,n:'Electric Blue Medium'},{c:'1104',r:177,g:240,b:224,n:'Wedgewood Ultra Very Light'},{c:'1105',r:104,g:159,b:170,n:'Wedgewood Light'},{c:'1106',r:78,g:117,b:125,n:'Wedgewood Medium'},{c:'1107',r:29,g:65,b:73,n:'Wedgewood Dark'},{c:'1108',r:28,g:99,b:95,n:'Misty Blue Dark'},{c:'1109',r:28,g:122,b:119,n:'Misty Blue Medium'},{c:'1110',r:31,g:138,b:134,n:'Misty Blue Medium Light'},{c:'1111',r:97,g:167,b:165,n:'Misty Blue Light'},{c:'1112',r:143,g:233,b:208,n:'Turquoise Very Light'},{c:'1113',r:106,g:212,b:182,n:'Turquoise Light'},{c:'1114',r:41,g:133,b:108,n:'Turquoise Medium Dark'},{c:'1201',r:90,g:153,b:126,n:'Turquoise Medium'},{c:'1202',r:58,g:128,b:98,n:'Turquoise Dark'},{c:'1203',r:30,g:96,b:69,n:'Turquoise Very Dark'},{c:'1204',r:22,g:69,b:48,n:'Turquoise Ultra Very Dark'},{c:'1205',r:28,g:55,b:38,n:'Blue Green'},{c:'1206',r:45,g:100,b:68,n:'Jade Dark'},{c:'1207',r:76,g:154,b:107,n:'Jade Medium'},{c:'1208',r:163,g:255,b:199,n:'Jade Light'},{c:'1209',r:137,g:223,b:164,n:'Yellow Green Ultra Very Light'},{c:'1210',r:157,g:246,b:193,n:'Leaf Green Very Light'},{c:'1211',r:108,g:198,b:144,n:'Leaf Green Light'},{c:'1212',r:89,g:182,b:126,n:'Leaf Green Medium'},{c:'1213',r:63,g:164,b:104,n:'Leaf Green Dark'},{c:'1214',r:48,g:134,b:82,n:'Leaf Green Very Dark'},{c:'1301',r:6,g:102,b:61,n:'Emerald Green'},{c:'1302',r:6,g:91,b:55,n:'Emerald Green Dark'},{c:'1303',r:5,g:76,b:45,n:'Christmas Green Dark'},{c:'1304',r:4,g:63,b:38,n:'Christmas Green Bright'},{c:'1305',r:11,g:111,b:69,n:'Christmas Green Medium'},{c:'1306',r:24,g:164,b:73,n:'Chartreuse'},{c:'1307',r:29,g:196,b:88,n:'Chartreuse Light'},{c:'1308',r:137,g:185,b:46,n:'Yellow Green'},{c:'1309',r:208,g:250,b:182,n:'Pistachio Green Very Light'},{c:'1310',r:116,g:148,b:97,n:'Pistachio Green Light'},{c:'1311',r:95,g:127,b:77,n:'Pistachio Green Medium'},{c:'1312',r:62,g:85,b:49,n:'Pistachio Green Dark'},{c:'1313',r:29,g:49,b:18,n:'Pistachio Green Very Dark'},{c:'1314',r:7,g:37,b:0,n:'Pistachio Green Ultra Very Dark'},{c:'1401',r:136,g:171,b:104,n:'Green Very Light'},{c:'1402',r:110,g:145,b:79,n:'Green Light'},{c:'1403',r:80,g:112,b:52,n:'Green'},{c:'1404',r:49,g:70,b:31,n:'Hunter Green Very Dark'},{c:'1405',r:35,g:49,b:23,n:'Hunter Green Dark'},{c:'1406',r:51,g:66,b:27,n:'Hunter Green Medium'},{c:'1407',r:81,g:106,b:45,n:'Hunter Green'},{c:'1408',r:115,g:147,b:69,n:'Hunter Green Light'},{c:'1409',r:162,g:192,b:120,n:'Forest Green Very Light'},{c:'1410',r:132,g:158,b:17,n:'Forest Green Light'},{c:'1411',r:89,g:108,b:3,n:'Forest Green Medium'},{c:'1412',r:66,g:81,b:2,n:'Forest Green Dark'},{c:'1413',r:49,g:74,b:0,n:'Forest Green Very Dark'},{c:'1414',r:189,g:185,b:89,n:'Avocado Green Pale'},{c:'1501',r:146,g:159,b:75,n:'Avocado Green Very Light'},{c:'1502',r:95,g:107,b:29,n:'Avocado Green Light'},{c:'1503',r:77,g:88,b:21,n:'Avocado Green Medium Light'},{c:'1504',r:63,g:74,b:9,n:'Avocado Green Medium'},{c:'1505',r:23,g:31,b:6,n:'Fern Green Ultra Very Dark'},{c:'1506',r:21,g:27,b:8,n:'Fern Green Very Dark'},{c:'1507',r:41,g:41,b:11,n:'Fern Green Dark'},{c:'1508',r:46,g:46,b:23,n:'Fern Green Medium'},{c:'1509',r:94,g:96,b:64,n:'Fern Green Light'},{c:'1510',r:115,g:117,b:81,n:'Fern Green Very Light'},{c:'1511',r:163,g:180,b:155,n:'Grey Green Very Light'},{c:'1512',r:120,g:133,b:112,n:'Grey Green Light'},{c:'1513',r:77,g:88,b:72,n:'Grey Green Medium'},{c:'1514',r:18,g:54,b:0,n:'Grey Green Dark'},{c:'1601',r:48,g:58,b:40,n:'Laurel Green Dark'},{c:'1602',r:60,g:75,b:46,n:'Laurel Green Medium'},{c:'1603',r:103,g:127,b:79,n:'Laurel Green Light'},{c:'1604',r:170,g:211,b:129,n:'Laurel Green Very Light'},{c:'1605',r:190,g:177,b:110,n:'Khaki Green Light'},{c:'1606',r:138,g:124,b:48,n:'Khaki Green Medium'},{c:'1607',r:95,g:88,b:51,n:'Khaki Green Dark'},{c:'1608',r:71,g:69,b:0,n:'Green Dark'},{c:'1609',r:111,g:108,b:14,n:'Green Medium'},{c:'1610',r:178,g:175,b:61,n:'Sage Green Very Light'},{c:'1611',r:140,g:137,b:35,n:'Sage Green Light'},{c:'1612',r:89,g:83,b:23,n:'Sage Green'},{c:'1613',r:75,g:70,b:13,n:'Sage Green Medium'},{c:'1614',r:66,g:61,b:17,n:'Sage Green Dark'},{c:'1701',r:188,g:217,b:198,n:'Sea Foam Green Light'},{c:'1702',r:119,g:151,b:131,n:'Sea Foam Green'},{c:'1703',r:73,g:109,b:87,n:'Sea Foam Green Medium'},{c:'1704',r:54,g:83,b:65,n:'Sea Foam Green Dark'},{c:'1705',r:20,g:48,b:31,n:'Sea Foam Green Ultra Very Dark'},{c:'1706',r:22,g:59,b:55,n:'Blue Grey Dark'},{c:'1707',r:70,g:86,b:83,n:'Blue Grey Medium'},{c:'1708',r:128,g:139,b:138,n:'Blue Grey Light'},{c:'1709',r:160,g:161,b:159,n:'Blue Grey Very Light'},{c:'1710',r:133,g:154,b:159,n:'Dusty Blue Light'},{c:'1711',r:85,g:102,b:106,n:'Dusty Blue Medium'},{c:'1712',r:47,g:60,b:63,n:'Dusty Blue Dark'},{c:'1713',r:19,g:24,b:25,n:'Blue Black'},{c:'1714',r:63,g:63,b:65,n:'Steel Grey Dark'},{c:'1801',r:85,g:82,b:82,n:'Steel Grey Medium'},{c:'1802',r:112,g:109,b:108,n:'Steel Grey Light'},{c:'1803',r:164,g:159,b:158,n:'Steel Grey Very Light'},{c:'1804',r:209,g:205,b:204,n:'Pearl Grey Very Light'},{c:'1805',r:174,g:179,b:175,n:'Grey Green Ultra Very Light'},{c:'1806',r:194,g:174,b:172,n:'Shell Grey Light'},{c:'1807',r:140,g:123,b:121,n:'Shell Grey Medium'},{c:'1808',r:109,g:96,b:93,n:'Shell Grey Dark'},{c:'1809',r:56,g:48,b:46,n:'Shell Grey Very Dark'},{c:'1810',r:40,g:34,b:32,n:'Shell Grey Ultra Very Dark'},{c:'1811',r:41,g:47,b:39,n:'Beaver Grey Dark'},{c:'1812',r:54,g:62,b:54,n:'Beaver Grey Medium'},{c:'1813',r:82,g:90,b:81,n:'Beaver Grey Light'},{c:'1814',r:153,g:161,b:151,n:'Beaver Grey Very Light'},{c:'1901',r:172,g:161,b:148,n:'Beige Grey Light'},{c:'1902',r:126,g:116,b:107,n:'Beige Grey Medium'},{c:'1903',r:90,g:79,b:68,n:'Beige Grey Dark'},{c:'1904',r:37,g:30,b:22,n:'Beige Grey Ultra Very Dark'},{c:'1905',r:54,g:45,b:37,n:'Beige Grey Very Dark'},{c:'1906',r:130,g:110,b:93,n:'Beige Grey'},{c:'1907',r:201,g:175,b:154,n:'Beige Grey Medium Light'},{c:'1908',r:233,g:224,b:204,n:'Beige Brown Ultra Very Light'},{c:'1909',r:224,g:197,b:183,n:'Beige Brown Very Light'},{c:'1910',r:187,g:151,b:132,n:'Beige Brown Light'},{c:'1911',r:141,g:105,b:87,n:'Beige Brown Medium'},{c:'1912',r:112,g:82,b:66,n:'Beige Brown Dark'},{c:'1913',r:78,g:52,b:38,n:'Beige Brown Very Dark'},{c:'1914',r:61,g:37,b:24,n:'Beige Brown Ultra Very Dark'},{c:'2001',r:205,g:184,b:161,n:'Mocha Brown Light'},{c:'2002',r:117,g:100,b:80,n:'Mocha Brown Medium'},{c:'2003',r:32,g:27,b:22,n:'Brown Dark'},{c:'2004',r:0,g:0,b:0,n:'Black Brown'},{c:'2005',r:51,g:29,b:4,n:'Chocolate'},{c:'2006',r:47,g:28,b:5,n:'Tan Ultra Very Dark'},{c:'2007',r:74,g:44,b:9,n:'Tan Very Dark'},{c:'2008',r:99,g:61,b:14,n:'Tan Dark'},{c:'2009',r:122,g:75,b:18,n:'Tan Medium Dark'},{c:'2010',r:147,g:93,b:35,n:'Tan Medium'},{c:'2011',r:177,g:115,b:41,n:'Tan'},{c:'2012',r:212,g:155,b:86,n:'Tan Light'},{c:'2013',r:226,g:173,b:114,n:'Tan Very Light'},{c:'2014',r:244,g:201,b:156,n:'Tan Ultra Very Light'},{c:'2101',r:255,g:244,b:224,n:'Cream'},{c:'2102',r:172,g:132,b:94,n:'Hazelnut Brown Very Light'},{c:'2103',r:154,g:113,b:74,n:'Hazelnut Brown Light'},{c:'2104',r:127,g:91,b:55,n:'Hazelnut Brown Medium'},{c:'2105',r:106,g:75,b:44,n:'Hazelnut Brown Dark'},{c:'2106',r:85,g:56,b:28,n:'Drab Brown Very Dark'},{c:'2107',r:108,g:79,b:52,n:'Drab Brown Dark'},{c:'2108',r:140,g:111,b:82,n:'Drab Brown Medium'},{c:'2109',r:166,g:142,b:117,n:'Drab Brown Light'},{c:'2110',r:129,g:105,b:66,n:'Avocado Light'},{c:'2111',r:113,g:92,b:56,n:'Avocado Medium'},{c:'2112',r:95,g:75,b:41,n:'Avocado Dark'},{c:'2113',r:87,g:55,b:11,n:'Hazelnut Brown Very Dark'},{c:'2114',r:93,g:60,b:15,n:'Avocado Very Dark'},{c:'2201',r:110,g:85,b:34,n:'Old Gold Dark'},{c:'2202',r:137,g:103,b:35,n:'Old Gold Medium'},{c:'2203',r:181,g:138,b:46,n:'Old Gold'},{c:'2204',r:197,g:156,b:71,n:'Old Gold Light'},{c:'2205',r:246,g:222,b:159,n:'Old Gold Very Light'},{c:'2206',r:206,g:180,b:113,n:'Avocado Very Light'},{c:'2207',r:255,g:226,b:160,n:'Gold Very Light'},{c:'2208',r:232,g:191,b:95,n:'Gold Light'},{c:'2209',r:196,g:146,b:31,n:'Gold Medium'},{c:'2210',r:164,g:115,b:2,n:'Gold Dark'},{c:'2211',r:175,g:114,b:13,n:'Topaz Medium Dark'},{c:'2212',r:181,g:117,b:13,n:'Topaz Dark'},{c:'2213',r:144,g:92,b:5,n:'Topaz Very Dark'},{c:'2214',r:128,g:81,b:4,n:'Topaz Ultra Very Dark'},{c:'2301',r:241,g:164,b:108,n:'Golden Brown Very Light'},{c:'2302',r:192,g:117,b:62,n:'Golden Brown Light'},{c:'2303',r:112,g:61,b:24,n:'Golden Brown Medium'},{c:'2304',r:97,g:53,b:20,n:'Mahogany Dark'},{c:'2305',r:110,g:53,b:15,n:'Mahogany Medium'},{c:'2306',r:165,g:96,b:51,n:'Mahogany Light'},{c:'2307',r:252,g:165,b:108,n:'Mahogany Very Light'},{c:'2308',r:255,g:201,b:174,n:'Flesh Light'},{c:'2309',r:244,g:174,b:137,n:'Flesh Medium'},{c:'2310',r:162,g:98,b:77,n:'Flesh Dark'},{c:'2311',r:107,g:53,b:35,n:'Peach Flesh Very Dark'},{c:'2312',r:170,g:111,b:80,n:'Peach Flesh Medium'},{c:'2313',r:229,g:171,b:140,n:'Peach Flesh'},{c:'2501',r:153,g:42,b:32,n:'Bright Terracotta Dark'},{c:'2502',r:195,g:70,b:59,n:'Bright Terracotta Medium'},{c:'2503',r:255,g:167,b:146,n:'Bright Terracotta Light'},{c:'2504',r:205,g:215,b:217,n:'Wedgewood Very Light'},{c:'2505',r:44,g:103,b:121,n:'Wedgewood Very Dark'},{c:'2506',r:75,g:136,b:149,n:'Misty Green Bright'},{c:'2507',r:52,g:122,b:114,n:'Misty Green Dark'},{c:'2508',r:110,g:168,b:158,n:'Misty Green Medium'},{c:'2509',r:253,g:184,b:92,n:'Golden Yellow Bright'},{c:'2510',r:223,g:180,b:103,n:'Golden Yellow Dark'},{c:'2511',r:255,g:241,b:180,n:'Golden Yellow Light'},{c:'2512',r:255,g:221,b:164,n:'Golden Brown Light 2512'},{c:'2513',r:253,g:167,b:97,n:'Golden Brown Bright'},{c:'2514',r:234,g:141,b:48,n:'Golden Brown Medium 2514'},{c:'2601',r:206,g:141,b:120,n:'Coffee Brown Very Light'},{c:'2602',r:163,g:81,b:55,n:'Coffee Brown Light'},{c:'2603',r:97,g:104,b:58,n:'Nile Green Light'},{c:'2604',r:192,g:191,b:158,n:'Nile Green Dark'},{c:'2605',r:255,g:173,b:153,n:'Peach Very Light'},{c:'2606',r:143,g:34,b:42,n:'Peach Ultra Very Dark'},{c:'2607',r:104,g:24,b:28,n:'Antique Plum Very Dark'},{c:'2608',r:137,g:38,b:62,n:'Antique Plum Dark'},{c:'2609',r:171,g:56,b:81,n:'Antique Plum Medium'},{c:'2610',r:232,g:154,b:167,n:'Antique Plum Light'},{c:'2611',r:228,g:191,b:201,n:'Dusty Violet Light'},{c:'2612',r:204,g:161,b:182,n:'Dusty Violet Medium'},{c:'2613',r:162,g:114,b:138,n:'Dusty Violet Dark'},{c:'2614',r:113,g:54,b:83,n:'Dusty Violet Very Dark'},{c:'2701',r:20,g:22,b:53,n:'Blue Violet Dark'},{c:'2702',r:136,g:139,b:184,n:'Blue Violet Very Dark'},{c:'2703',r:222,g:215,b:109,n:'Yellow Green Light'},{c:'2704',r:10,g:109,b:49,n:'Christmas Green Dark 2704'},{c:'2705',r:1,g:100,b:75,n:'Misty Turquoise Medium'},{c:'2706',r:14,g:148,b:114,n:'Misty Turquoise Dark'},{c:'2707',r:252,g:128,b:144,n:'Bright Pink Light'},{c:'2708',r:253,g:71,b:94,n:'Bright Pink Medium'},{c:'2709',r:99,g:51,b:109,n:'Antique Lavender Light'},{c:'2710',r:124,g:69,b:134,n:'Antique Lavender Medium'},{c:'2711',r:180,g:143,b:188,n:'Antique Lavender Dark'},{c:'2712',r:255,g:191,b:217,n:'Pink Purple Light'},{c:'2713',r:224,g:136,b:173,n:'Pink Purple Medium'},{c:'2714',r:157,g:60,b:113,n:'Pink Purple Dark'},{c:'9998',r:255,g:255,b:255,n:'White'},{c:'9999',r:244,g:230,b:202,n:'Ecru'},{c:'2314',r:253,g:232,b:212},{c:'2401',r:255,g:255,b:255},{c:'2402',r:255,g:254,b:246},{c:'2403',r:255,g:254,b:245},{c:'2404',r:254,g:234,b:203},{c:'2405',r:186,g:209,b:170},{c:'2406',r:215,g:111,b:122},{c:'2407',r:222,g:179,b:98},{c:'2408',r:83,g:148,b:199},{c:'2409',r:119,g:173,b:129},{c:'2410',r:213,g:141,b:111},{c:'2411',r:233,g:182,b:65},{c:'2412',r:215,g:103,b:81},{c:'2413',r:211,g:94,b:122},{c:'2414',r:134,g:135,b:121}];
 const PALETTES = {
   lucas: {
     name: 'Luca-S',
@@ -6845,6 +7247,24 @@ const PALETTES = {
       label: 'Anchor '+c.c,
       sku: 'Anchor-'+c.c,
       variantSource: 'anchor'
+    }))
+  },
+  cosmo: {
+    name: 'Cosmo',
+    colours: COSMO_RAW.map(c=>({
+      r:c.r, g:c.g, b:c.b,
+      label: 'Cosmo '+c.c,
+      sku: 'Cosmo-'+c.c,
+      variantSource: 'cosmo'
+    }))
+  },
+  madeira: {
+    name: 'Madeira',
+    colours: MADEIRA_RAW.map(c=>({
+      r:c.r, g:c.g, b:c.b,
+      label: 'Madeira '+c.c + (c.n?' · '+c.n:''),
+      sku: 'Madeira-'+c.c,
+      variantSource: 'madeira'
     }))
   }
 };
@@ -6922,7 +7342,7 @@ function colourSku(i){ return activePalette()[i].sku; }
 // is still available via the swatch's title tooltip.
 function colourShortCode(i){
   const sku=colourSku(i);
-  const m=sku.match(/^(?:Luca-S|DMC|Anchor)-(.+)$/i);
+  const m=sku.match(/^(?:Luca-S|DMC|Anchor|Cosmo|Madeira)-(.+)$/i);
   return m ? m[1] : sku;
 }
 function variantIdFor(i){
@@ -6946,6 +7366,248 @@ let grid = [];
 let knots = [];      // [{x,y,ci}] free-floating French knots, x/y in cell-fraction coords
 let lines = [];      // backstitch/contour segments: {x1,y1,x2,y2,ci} in grid-intersection coords
 let undoStack = [], redoStack = [];
+
+// ── LAYERS (Stage A) ─────────────────────────────────────────
+// The active layer IS the working globals: grid/stitchGrid/lines/knots always
+// point at the active layer's arrays, so every existing tool works on layers
+// without knowing they exist. lySyncActive() (called at render start) writes
+// the current references back, covering code paths that REASSIGN the globals
+// (undo, resize, imports). Compositing: topmost visible layer wins per cell.
+const LY_MAX=10;
+let layers=null, activeLayerIdx=0, _lyNextId=2;
+function lyEnsure(){
+  if(!layers){
+    layers=[{id:1,name:'Base Layer',visible:true,locked:false,grid,stitchGrid,lines,knots}];
+    activeLayerIdx=0;
+  }
+}
+function lySyncActive(){
+  lyEnsure();
+  const L=layers[activeLayerIdx];
+  L.grid=grid; L.stitchGrid=stitchGrid; L.lines=lines; L.knots=knots;
+}
+function lyMulti(){ return layers && layers.length>1; }
+function lyLockedNow(){ lyEnsure(); return layers[activeLayerIdx].locked; }
+// topmost visible cell → [colourIdx, rawStitchTypes] (defensive about dims)
+function lyCellAt(r,c){
+  if(!lyMulti()) return [grid[r][c], (stitchGrid[r]&&stitchGrid[r][c])||null];
+  for(let i=layers.length-1;i>=0;i--){
+    const L=layers[i];
+    if(!L.visible || !L.grid[r]) continue;
+    const v=L.grid[r][c];
+    if(v!==null && v!==undefined) return [v, (L.stitchGrid[r]&&L.stitchGrid[r][c])||null];
+  }
+  return [null,null];
+}
+// Flattened composite of all visible layers — what the stitcher will stitch.
+// Single-layer: returns the live globals (zero cost). Cached per render.
+let _lyFlatCache=null;
+function lyFlatten(){
+  lyEnsure(); lySyncActive();
+  if(!lyMulti()) return {grid, stitchGrid, lines, knots};
+  if(_lyFlatCache) return _lyFlatCache;
+  const g=Array.from({length:ROWS},()=>Array(COLS).fill(null));
+  const sg=Array.from({length:ROWS},()=>Array.from({length:COLS},()=>['full']));
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    const [ci,t]=lyCellAt(r,c);
+    g[r][c]=ci;
+    if(ci!==null && t) sg[r][c]=Array.isArray(t)?t:[t];
+  }
+  const vis=layers.filter(L=>L.visible);
+  return _lyFlatCache={
+    grid:g, stitchGrid:sg,
+    lines:[].concat(...vis.map(L=>L.lines)),
+    knots:[].concat(...vis.map(L=>L.knots))
+  };
+}
+function lySetActive(i){
+  lyEnsure();
+  if(i<0||i>=layers.length||i===activeLayerIdx){ buildLayersPanel(); return; }
+  lySyncActive();
+  activeLayerIdx=i;
+  const L=layers[i];
+  grid=L.grid; stitchGrid=L.stitchGrid; lines=L.lines; knots=L.knots;
+  // history snapshots belong to the previous layer — clear to stay safe
+  if(undoStack.length||redoStack.length){ undoStack.length=0; redoStack.length=0; }
+  buildLayersPanel();
+  render();
+}
+function lyAddLayer(){
+  lyEnsure();
+  if(layers.length>=LY_MAX){ toast(`Maximum ${LY_MAX} layers`); return; }
+  lySyncActive();
+  const g=Array.from({length:ROWS},()=>Array(COLS).fill(null));
+  const sg=Array.from({length:ROWS},()=>Array.from({length:COLS},()=>['full']));
+  layers.push({id:_lyNextId++, name:'Layer '+(_lyNextId-2), visible:true, locked:false, grid:g, stitchGrid:sg, lines:[], knots:[]});
+  lySetActive(layers.length-1);
+  toast('➕ New layer added — you\u2019re now drawing on it');
+}
+function lyToggleVisible(i){ lyEnsure(); layers[i].visible=!layers[i].visible; buildLayersPanel(); render(); }
+function _lyHasContent(L){
+  if(L.lines.length||L.knots.length) return true;
+  for(let r=0;r<L.grid.length;r++){ const row=L.grid[r]; for(let c=0;c<row.length;c++) if(row[c]!==null&&row[c]!==undefined) return true; }
+  return false;
+}
+function lyDeleteActive(){
+  lyEnsure();
+  if(layers.length<2){ toast('The last layer can\u2019t be deleted'); return; }
+  const L=layers[activeLayerIdx];
+  const doIt=()=>{
+    lySyncActive();
+    layers.splice(activeLayerIdx,1);
+    if(activeLayerIdx>=layers.length) activeLayerIdx=layers.length-1;
+    const A=layers[activeLayerIdx];
+    grid=A.grid; stitchGrid=A.stitchGrid; lines=A.lines; knots=A.knots;
+    undoStack.length=0; redoStack.length=0;
+    buildLayersPanel(); render();
+    toast(`🗑 "${L.name}" deleted`);
+  };
+  if(_lyHasContent(L)){
+    pjShowModal({
+      title:'Delete layer?',
+      body:`<b>${L.name.replace(/</g,'&lt;')}</b> contains stitches. Deleting it removes them permanently — this can't be undone.`,
+      confirmLabel:'Delete layer',
+      danger:true,
+      onConfirm:doIt
+    });
+  } else doIt();
+}
+function lyRenameActive(){
+  lyEnsure();
+  const L=layers[activeLayerIdx];
+  pjShowModal({
+    title:'Rename layer',
+    input:{placeholder:L.name, value:L.name},
+    confirmLabel:'Rename',
+    onConfirm(v){
+      const name=(v||'').trim();
+      if(!name) return;
+      L.name=name.slice(0,30);
+      buildLayersPanel();
+    }
+  });
+}
+function lyDuplicateActive(){
+  lyEnsure();
+  if(layers.length>=LY_MAX){ toast(`Maximum ${LY_MAX} layers`); return; }
+  lySyncActive();
+  const L=layers[activeLayerIdx];
+  const copy={
+    id:_lyNextId++,
+    name:('Copy of '+L.name).slice(0,30),
+    visible:true, locked:false,
+    grid:L.grid.map(r=>r.slice()),
+    stitchGrid:L.stitchGrid.map(r=>r.map(t=>Array.isArray(t)?t.slice():t)),
+    lines:L.lines.map(l=>Object.assign({},l)),
+    knots:L.knots.map(k=>Object.assign({},k))
+  };
+  layers.splice(activeLayerIdx+1,0,copy);
+  lySetActive(activeLayerIdx+1);
+  toast('⧉ Layer duplicated');
+}
+function lyMergeDown(){
+  lyEnsure();
+  if(activeLayerIdx===0){ toast('No layer below to merge into'); return; }
+  const below=layers[activeLayerIdx-1];
+  if(below.locked){ toast('🔒 The layer below is locked — unlock it first'); return; }
+  const topL=layers[activeLayerIdx];
+  pjShowModal({
+    title:'Merge layer down?',
+    body:`<b>${topL.name.replace(/</g,'&lt;')}</b> will be stamped into <b>${below.name.replace(/</g,'&lt;')}</b> — where they overlap, the top layer's stitches win. The two layers become one and this can't be undone.`,
+    confirmLabel:'⇩ Merge down',
+    danger:true,
+    onConfirm(){
+  lySyncActive();
+  const top=layers[activeLayerIdx];
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    const v=top.grid[r]&&top.grid[r][c];
+    if(v!==null&&v!==undefined){
+      below.grid[r][c]=v;
+      const t=top.stitchGrid[r]&&top.stitchGrid[r][c];
+      below.stitchGrid[r][c]=t?(Array.isArray(t)?t.slice():[t]):['full'];
+    }
+  }
+  below.lines.push(...top.lines);
+  below.knots.push(...top.knots);
+  layers.splice(activeLayerIdx,1);
+  activeLayerIdx--;
+  const A=layers[activeLayerIdx];
+  grid=A.grid; stitchGrid=A.stitchGrid; lines=A.lines; knots=A.knots;
+  undoStack.length=0; redoStack.length=0;
+  buildLayersPanel(); render();
+  toast(`⇩ "${top.name}" merged into "${below.name}"`);
+    }
+  });
+}
+function lyFlattenAll(){
+  lyEnsure();
+  if(layers.length<2){ toast('Only one layer — nothing to flatten'); return; }
+  pjShowModal({
+    title:'Flatten all layers?',
+    body:'All visible layers will be combined into a single Base Layer (topmost colour wins). Hidden layers are discarded. This can\u2019t be undone.',
+    confirmLabel:'Flatten',
+    danger:true,
+    onConfirm(){
+      const F=lyFlatten();
+      const g=F.grid===grid?F.grid.map(r=>r.slice()):F.grid;
+      const sg=F.stitchGrid===stitchGrid?F.stitchGrid.map(r=>r.map(t=>Array.isArray(t)?t.slice():t)):F.stitchGrid;
+      layers=[{id:1,name:'Base Layer',visible:true,locked:false,grid:g,stitchGrid:sg,lines:F.lines.slice(),knots:F.knots.slice()}];
+      activeLayerIdx=0; _lyNextId=2;
+      const A=layers[0];
+      grid=A.grid; stitchGrid=A.stitchGrid; lines=A.lines; knots=A.knots;
+      undoStack.length=0; redoStack.length=0;
+      _lyFlatCache=null;
+      buildLayersPanel(); render();
+      toast('▤ Flattened to a single layer');
+    }
+  });
+}
+function lyMoveActive(dir){ // +1 = toward the top of the stack
+  lyEnsure();
+  const j=activeLayerIdx+dir;
+  if(j<0||j>=layers.length) return;
+  lySyncActive();
+  const t=layers[activeLayerIdx]; layers[activeLayerIdx]=layers[j]; layers[j]=t;
+  activeLayerIdx=j;
+  buildLayersPanel(); render();
+}
+function lyToggleLocked(i){ lyEnsure(); layers[i].locked=!layers[i].locked; buildLayersPanel(); }
+function buildLayersPanel(){
+  const list=document.getElementById('ly-list');
+  if(!list) return;
+  lyEnsure();
+  list.innerHTML='';
+  // top layer first, Photoshop-style
+  for(let i=layers.length-1;i>=0;i--){
+    const L=layers[i];
+    const row=document.createElement('div');
+    row.className='ly-row'+(i===activeLayerIdx?' active':'');
+    const eye=document.createElement('button');
+    eye.className='ly-btn'; eye.title=L.visible?'Hide layer':'Show layer';
+    eye.textContent=L.visible?'👁':'—';
+    eye.style.opacity=L.visible?'1':'.45';
+    eye.addEventListener('click',e=>{ e.stopPropagation(); lyToggleVisible(i); });
+    const lock=document.createElement('button');
+    lock.className='ly-btn'; lock.title=L.locked?'Unlock layer':'Lock layer (blocks editing)';
+    lock.textContent=L.locked?'🔒':'🔓';
+    lock.style.opacity=L.locked?'1':'.4';
+    lock.addEventListener('click',e=>{ e.stopPropagation(); lyToggleLocked(i); });
+    const name=document.createElement('span');
+    name.className='ly-name'; name.textContent=L.name;
+    const mark=document.createElement('span');
+    mark.className='ly-mark'; mark.textContent=i===activeLayerIdx?'✓':'';
+    row.appendChild(eye); row.appendChild(lock); row.appendChild(name); row.appendChild(mark);
+    row.addEventListener('click',()=>lySetActive(i));
+    // Rename only on the NAME text — two quick eye/lock taps used to bubble a
+    // dblclick to the row and open the rename dialog by accident.
+    name.addEventListener('dblclick',e=>{ e.stopPropagation(); if(i===activeLayerIdx) lyRenameActive(); });
+    eye.addEventListener('dblclick',e=>e.stopPropagation());
+    lock.addEventListener('dblclick',e=>e.stopPropagation());
+    list.appendChild(row);
+  }
+  const cnt=document.getElementById('ly-count');
+  if(cnt) cnt.textContent=`${layers.length}/${LY_MAX} layers`;
+}
 let activeTool = 'draw';
 let stitchType = 'full';
 let fillStitchType = 'full'; // independent stitch type for fill tool
@@ -7022,6 +7684,102 @@ function rgbToHex({r,g,b}){ return '#'+[r,g,b].map(v=>Math.round(v).toString(16)
 // ─────────────────────────────────────────────────────────────
 // GRID INIT + RENDER
 // ─────────────────────────────────────────────────────────────
+// ── ADD PLAIN BORDER ─────────────────────────────────────────
+// Grows the canvas by n empty stitches on all four sides, shifting the
+// design (grid, stitch types, backstitch lines, knots) into the centre.
+// With a photo loaded it also bumps cvBorderStitches so any later
+// reconversion keeps the same plain edge.
+function addPlainBorder(n){
+  n=Math.max(1, Math.min(50, Math.round(+n||0)));
+  const nc=COLS+2*n, nr=ROWS+2*n;
+  if(nc>1000 || nr>1000){ toast('⚠️ Canvas would exceed 1000 stitches'); return; }
+  lyEnsure(); lySyncActive();
+  if(lyMulti()){ undoStack.length=0; redoStack.length=0; } else saveState('Add plain border');
+  layers.forEach(L=>{
+    const ng=Array.from({length:nr},()=>Array(nc).fill(null));
+    const ns=Array.from({length:nr},()=>Array.from({length:nc},()=>['full']));
+    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+      if(!L.grid[r]) continue;
+      ng[r+n][c+n]=L.grid[r][c];
+      const st=L.stitchGrid[r]&&L.stitchGrid[r][c];
+      if(st) ns[r+n][c+n]=Array.isArray(st)?st:[st];
+    }
+    L.grid=ng; L.stitchGrid=ns;
+    L.lines.forEach(l=>{ l.x1+=n; l.y1+=n; l.x2+=n; l.y2+=n; });
+    L.knots.forEach(k=>{ k.x+=n; k.y+=n; });
+  });
+  const _A=layers[activeLayerIdx];
+  grid=_A.grid; stitchGrid=_A.stitchGrid; lines=_A.lines; knots=_A.knots;
+  COLS=nc; ROWS=nr;
+  canvas.width=COLS*CELL+1; canvas.height=ROWS*CELL+1;
+  if(typeof selClear==='function') selClear();
+  if(typeof uploadedImg!=='undefined' && uploadedImg && uploadedImg.naturalWidth){
+    window.cvBorderStitches=(window.cvBorderStitches|0)+n; // reconversions keep the edge
+  }
+  const cr=document.getElementById('cols-range'), rr=document.getElementById('rows-range');
+  if(cr){ if(nc>+cr.max) cr.max=nc; cr.value=nc; }
+  if(rr){ if(nr>+rr.max) rr.max=nr; rr.value=nr; }
+  document.getElementById('cols-val') && (document.getElementById('cols-val').textContent=nc);
+  document.getElementById('rows-val') && (document.getElementById('rows-val').textContent=nr);
+  render();
+  toast(`➕ ${n}-stitch plain border added — canvas now ${nc} × ${nr}`);
+}
+document.getElementById('pb-add')?.addEventListener('click',()=>{
+  addPlainBorder(document.getElementById('pb-n')?.value);
+});
+// Remove the WHOLE empty border: auto-detects how many fully-empty rings
+// surround the design (stitches, backstitch and knots all considered) and
+// trims exactly that — the number box only applies to Add.
+function removePlainBorder(){
+  // content bounding box across ALL layers (stitches, backstitch, knots)
+  lyEnsure(); lySyncActive();
+  let rmin=Infinity,rmax=-1,cmin=Infinity,cmax=-1;
+  layers.forEach(Ly=>{
+    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+      if(Ly.grid[r]&&Ly.grid[r][c]!==null&&Ly.grid[r][c]!==undefined){ if(r<rmin)rmin=r; if(r>rmax)rmax=r; if(c<cmin)cmin=c; if(c>cmax)cmax=c; }
+    }
+    Ly.lines.forEach(L=>{ // intersection coords → touched cells
+      cmin=Math.min(cmin, Math.floor(Math.min(L.x1,L.x2)));
+      cmax=Math.max(cmax, Math.ceil(Math.max(L.x1,L.x2))-1);
+      rmin=Math.min(rmin, Math.floor(Math.min(L.y1,L.y2)));
+      rmax=Math.max(rmax, Math.ceil(Math.max(L.y1,L.y2))-1);
+    });
+    Ly.knots.forEach(k=>{ // cell-fraction coords
+      cmin=Math.min(cmin, Math.floor(k.x)); cmax=Math.max(cmax, Math.floor(k.x));
+      rmin=Math.min(rmin, Math.floor(k.y)); rmax=Math.max(rmax, Math.floor(k.y));
+    });
+  });
+  if(rmax<0){ toast('The canvas is empty — nothing to trim around'); return; }
+  let n=Math.min(rmin, ROWS-1-rmax, cmin, COLS-1-cmax);
+  // keep a sane minimum canvas
+  n=Math.min(n, Math.floor((COLS-5)/2), Math.floor((ROWS-5)/2));
+  if(n<=0){ toast('No empty border to remove — the design reaches the edge'); return; }
+  const nc=COLS-2*n, nr=ROWS-2*n;
+  if(lyMulti()){ undoStack.length=0; redoStack.length=0; } else saveState('Remove plain border');
+  layers.forEach(L=>{
+    L.grid=Array.from({length:nr},(_,r)=>(L.grid[r+n]||[]).slice(n, n+nc));
+    L.stitchGrid=Array.from({length:nr},(_,r)=>(L.stitchGrid[r+n]||[]).slice(n, n+nc));
+    L.lines.forEach(l=>{ l.x1-=n; l.y1-=n; l.x2-=n; l.y2-=n; });
+    L.knots.forEach(k=>{ k.x-=n; k.y-=n; });
+  });
+  const _A=layers[activeLayerIdx];
+  grid=_A.grid; stitchGrid=_A.stitchGrid; lines=_A.lines; knots=_A.knots;
+  COLS=nc; ROWS=nr;
+  canvas.width=COLS*CELL+1; canvas.height=ROWS*CELL+1;
+  if(typeof selClear==='function') selClear();
+  if(typeof uploadedImg!=='undefined' && uploadedImg && uploadedImg.naturalWidth){
+    window.cvBorderStitches=Math.max(0,(window.cvBorderStitches|0)-n); // usually → 0
+  }
+  const cr=document.getElementById('cols-range'), rr=document.getElementById('rows-range');
+  if(cr) cr.value=nc;
+  if(rr) rr.value=nr;
+  document.getElementById('cols-val') && (document.getElementById('cols-val').textContent=nc);
+  document.getElementById('rows-val') && (document.getElementById('rows-val').textContent=nr);
+  render();
+  toast(`➖ ${n}-stitch border removed — canvas now ${nc} × ${nr}`);
+}
+document.getElementById('pb-remove')?.addEventListener('click',()=>removePlainBorder());
+
 function initGrid(cols, rows, preserve=false) {
   const old = grid;
   const oldSt = stitchGrid;
@@ -7031,7 +7789,35 @@ function initGrid(cols, rows, preserve=false) {
   COLS=cols; ROWS=rows;
   canvas.width = COLS*CELL+1;
   canvas.height = ROWS*CELL+1;
+  if(typeof selClear==='function') selClear(); // selection can't survive a resize
+  if(!preserve){
+    lyResetToSingle();          // new pattern / import → back to one Base Layer
+  } else {
+    lyConformAll();             // resize → every layer adopts the new dims
+  }
   render();
+}
+// Fresh start: forget the stack, Base Layer = current globals
+function lyResetToSingle(){
+  if(typeof layers==='undefined') return;
+  layers=null; activeLayerIdx=0; _lyNextId=2;
+  lyEnsure();
+  buildLayersPanel();
+}
+// Bring every non-active layer to the current COLS×ROWS (top-left anchored).
+// Undo snapshots can't describe other layers' old dims, so multi-layer
+// resizes clear the history rather than risk a mismatched restore.
+function lyConformAll(){
+  if(typeof layers==='undefined' || !layers || layers.length<2){ if(layers) lySyncActive(); return; }
+  lySyncActive();
+  layers.forEach((L,i)=>{
+    if(i===activeLayerIdx) return;
+    const og=L.grid, os=L.stitchGrid;
+    L.grid=Array.from({length:ROWS},(_,r)=>Array.from({length:COLS},(_,c)=>og[r]&&og[r][c]!==undefined?og[r][c]:null));
+    L.stitchGrid=Array.from({length:ROWS},(_,r)=>Array.from({length:COLS},(_,c)=>{ const o=os[r]&&os[r][c]; if(!o) return ['full']; return Array.isArray(o)?o:[o]; }));
+  });
+  undoStack.length=0; redoStack.length=0;
+  buildLayersPanel();
 }
 
 let viewMode = 'pattern'; // 'pattern' or 'realistic'
@@ -7040,6 +7826,8 @@ let viewMode = 'pattern'; // 'pattern' or 'realistic'
 let extViewMode = 'pattern';
 
 function render() {
+  _lyFlatCache=null; // any repaint may follow an edit — recompute composite lazily
+  lySyncActive();
   if(viewMode==='realistic') renderRealistic();
   else renderPattern();
   if(typeof extViewMode !== 'undefined'){
@@ -7056,6 +7844,8 @@ function render() {
   if(typeof confettiOn !== 'undefined' && confettiOn && typeof drawConfettiScope === 'function') drawConfettiScope();
   // Colour highlight ("night vision") overlay
   if(typeof wpHighlight !== 'undefined' && wpHighlight.size && typeof drawHighlightOverlay === 'function') drawHighlightOverlay();
+  // Selection marching ants
+  if(typeof drawSelectionOverlay === 'function') drawSelectionOverlay();
   // Live FLOW score (only when Check tab is open)
   if(typeof computeFlowScore === 'function' && document.getElementById('rp-pane-check')?.classList.contains('active')) computeFlowScore();
   // Center lines overlay
@@ -7207,10 +7997,10 @@ function renderPattern() {
   for(let r=0;r<ROWS;r++){
     for(let c=0;c<COLS;c++){
       const x=c*CELL,y=r*CELL;
-      const ci=grid[r][c];
+      const [ci,_sgRaw]=lyCellAt(r,c);
       if(ci!==null){
         const col=activePalette()[ci];
-        const cellStitches = (stitchGrid[r] && stitchGrid[r][c]) ? (Array.isArray(stitchGrid[r][c]) ? stitchGrid[r][c] : [stitchGrid[r][c]]) : ['full'];
+        const cellStitches = _sgRaw ? (Array.isArray(_sgRaw) ? _sgRaw : [_sgRaw]) : ['full'];
         const _ss = window.stitchStyle || 'flat';
         if(_ss === 'realistic'){
           cellStitches.forEach(st => drawRealisticStitch(x, y, CELL, col, st));
@@ -7322,7 +8112,9 @@ function renderPattern() {
 // Backstitch / contour lines along grid edges (and diagonals)
 function drawBackstitches(context, cellSize){
   context.lineCap='round';
-  for(const l of lines){
+  const _sets = lyMulti() ? layers.filter(L=>L.visible).map(L=>L.lines) : [lines];
+  for(const _set of _sets)
+  for(const l of _set){
     const col=activePalette()[l.ci];
     context.strokeStyle=`rgb(${col.r},${col.g},${col.b})`;
     if(l.type==='long'){
@@ -7366,7 +8158,9 @@ function drawBackstitches(context, cellSize){
 
 // French knots — free-floating, drawn at their stored cell-fraction coords
 function drawKnots(context, cellSize){
-  for(const k of knots){
+  const _ksets = lyMulti() ? layers.filter(L=>L.visible).map(L=>L.knots) : [knots];
+  for(const _kset of _ksets)
+  for(const k of _kset){
     const wraps = k.wraps || 1;
     const radius = cellSize * (0.14 + wraps * 0.08);
     const col=activePalette()[k.ci];
@@ -7397,11 +8191,10 @@ function renderLines() {
   ctx.fillRect(0, 0, COLS*sz, ROWS*sz);
   for(let r=0;r<ROWS;r++){
     for(let c=0;c<COLS;c++){
-      const ci=grid[r][c]; if(ci===null) continue;
+      const [ci,_sgRaw]=lyCellAt(r,c); if(ci===null) continue;
       const col=activePalette()[ci];
       const x=c*sz, y=r*sz, p=sz*0.18, lw=Math.max(1.2, sz*0.12);
-      const cellStitches=(stitchGrid[r]&&stitchGrid[r][c])
-        ?(Array.isArray(stitchGrid[r][c])?stitchGrid[r][c]:[stitchGrid[r][c]]):['full'];
+      const cellStitches=_sgRaw?(Array.isArray(_sgRaw)?_sgRaw:[_sgRaw]):['full'];
       ctx.strokeStyle=`rgb(${col.r},${col.g},${col.b})`;
       ctx.lineWidth=lw;
       ctx.lineCap='round';
@@ -7581,11 +8374,10 @@ function renderRealistic() {
 
   // ── STITCHES ─────────────────────────────────────────────────
   for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
-    const ci=grid[r][c]; if(ci===null) continue;
+    const [ci,_sgRaw]=lyCellAt(r,c); if(ci===null) continue;
     const col=activePalette()[ci];
     const _x=c*CELL, _y=r*CELL;
-    const cellStitches=(stitchGrid[r]&&stitchGrid[r][c])
-      ?(Array.isArray(stitchGrid[r][c])?stitchGrid[r][c]:[stitchGrid[r][c]]):['full'];
+    const cellStitches=_sgRaw?(Array.isArray(_sgRaw)?_sgRaw:[_sgRaw]):['full'];
     const _ss=window.stitchStyle||'flat';
     if(_ss==='flat'){
       cellStitches.forEach(st=>drawStitch(ctx,_x,_y,CELL,st,col));
@@ -7979,6 +8771,7 @@ async function switchBrand(brand){
   document.getElementById('add-cart-btn').disabled=true;
   document.getElementById('brand-label').textContent=PALETTES[brand].name;
   const sel=document.getElementById('brand-select'); if(sel) sel.value=brand;
+  const ib=document.getElementById('img-brand-select'); if(ib) ib.value=brand;
   buildPalette();
   render();
   toast(`Switched to ${PALETTES[brand].name} — pattern cleared`);
@@ -8223,11 +9016,26 @@ function saveState(label){
   if(undoStack.length>60)undoStack.shift();
   redoStack=[];
 }
+function _adoptGridDims(){
+  // Snapshots carry their own dimensions — adopt them so size-changing edits
+  // (e.g. Add plain border) undo/redo cleanly. No-op when dims are unchanged.
+  const nr=grid.length, nc=grid[0]?grid[0].length:COLS;
+  if(nr===ROWS && nc===COLS) return;
+  ROWS=nr; COLS=nc;
+  if(typeof selClear==='function') selClear();
+  canvas.width=COLS*CELL+1; canvas.height=ROWS*CELL+1;
+  const cr=document.getElementById('cols-range'), rr=document.getElementById('rows-range');
+  if(cr){ if(nc>+cr.max) cr.max=nc; cr.value=nc; }
+  if(rr){ if(nr>+rr.max) rr.max=nr; rr.value=nr; }
+  document.getElementById('cols-val') && (document.getElementById('cols-val').textContent=nc);
+  document.getElementById('rows-val') && (document.getElementById('rows-val').textContent=nr);
+}
 function doUndo(){
   if(!undoStack.length) return false;
   const s=undoStack.pop();
   redoStack.push(Object.assign(_histSnap(s.label), {label:s.label}));
   grid=s.grid; if(s.stitchGrid) stitchGrid=s.stitchGrid; knots=s.knots; lines=s.lines;
+  _adoptGridDims();
   return true;
 }
 function doRedo(){
@@ -8235,6 +9043,7 @@ function doRedo(){
   const s=redoStack.pop();
   undoStack.push(Object.assign(_histSnap(s.label), {label:s.label}));
   grid=s.grid; if(s.stitchGrid) stitchGrid=s.stitchGrid; knots=s.knots; lines=s.lines;
+  _adoptGridDims();
   return true;
 }
 
@@ -8249,6 +9058,7 @@ function startInteraction(e){
   if(activeTool==='pan') return;
   if(activeTool==='shape') return;
   if(activeTool==='text') return;
+  if(activeTool==='select') return; // handled by the dedicated selection listeners
   if(activeTool==='brush'){ saveState(); isDrawing=true; applyBrush(cellAt(e)?.r??0, cellAt(e)?.c??0, e); return; }
   if(activeTool==='confetti'){
     if(ccMode==='brush'){ saveState(); isDrawing=true; ccBrushClean(e); return; }
@@ -8364,11 +9174,19 @@ function endInteraction(e){
 let panState=null;
 const canvasArea=document.getElementById('canvas-area');
 
+function lyBlockIfLocked(){
+  if(typeof lyLockedNow==='function' && lyLockedNow() && activeTool!=='eyedrop'){
+    toast('🔒 This layer is locked — unlock it in the Layers tab to edit');
+    return true;
+  }
+  return false;
+}
 canvas.addEventListener('mousedown',e=>{
   if(activeTool==='pan'){
     panState={startX:e.clientX,startY:e.clientY,scrollLeft:canvasArea.scrollLeft,scrollTop:canvasArea.scrollTop};
     return;
   }
+  if(lyBlockIfLocked()) return;
   startInteraction(e);
 });
 canvas.addEventListener('mousemove',e=>{
@@ -8419,7 +9237,8 @@ document.querySelectorAll('.view-btn').forEach(btn=>{
 const TOOL_LABELS = {
   draw:'Draw', fill:'Fill', eyedrop:'Pick Colour', erase:'Erase', pan:'Pan',
   brush:'Brush', confetti:'Confetti Cleanup', halfback:'Backstitch', longstitch:'Long Stitch',
-  halfstitch_tl:'Half Stitch ↘', halfstitch_tr:'Half Stitch ↙', knot:'French Knot'
+  halfstitch_tl:'Half Stitch ↘', halfstitch_tr:'Half Stitch ↙', knot:'French Knot',
+  select:'Selection'
 };
 
 function setActiveTool(tool){
@@ -8439,13 +9258,13 @@ function setActiveTool(tool){
   updateCursor();
   if(typeof qbSyncActive === 'function') qbSyncActive(tool);
   // Tools that need the side menu
-  const toolsWithMenu = ['draw', 'fill', 'shape', 'text', 'confetti'];
+  const toolsWithMenu = ['draw', 'fill', 'shape', 'text', 'confetti', 'select'];
   const needsMenu = toolsWithMenu.includes(tool);
   const drawer = document.getElementById('tools-drawer');
   const toolList = document.getElementById('td-tool-list');
   const drawerTitle = document.getElementById('tools-drawer-title');
   // Tools that show focused side menu (no tool list, just options)
-  const focusedMenuTools = ['draw', 'fill', 'shape', 'text', 'confetti'];
+  const focusedMenuTools = ['draw', 'fill', 'shape', 'text', 'confetti', 'select'];
   const isFocused = focusedMenuTools.includes(tool);
   if(drawer){
     if(needsMenu){ if(typeof closeEditorPanels==='function') closeEditorPanels('tools-drawer'); drawer.classList.add('open'); }
@@ -8464,6 +9283,8 @@ function setActiveTool(tool){
   if(textPanelInner){ textPanelInner.style.display = tool==='text' ? 'block' : 'none'; if(tool==='text'){ updateTextPreview(); updateTpColorSwatch(); } }
   const confettiPanel = document.getElementById('confetti-panel');
   if(confettiPanel) confettiPanel.style.display = tool==='confetti' ? 'block' : 'none';
+  const selectPanel = document.getElementById('select-panel');
+  if(selectPanel){ selectPanel.style.display = tool==='select' ? 'block' : 'none'; if(tool==='select' && typeof selStatus==='function') selStatus(); }
   // Auto-open Check tab when confetti tool is selected
   if(tool==='confetti'){
     if(typeof ccSetMode==='function') ccSetMode(ccMode); // sync panel visibility (strength/extras) to current mode
@@ -8871,6 +9692,10 @@ function ccSyncSwitch(chkId, swId){
   paint();
 }
 ccSyncSwitch('cc-draw-mask','cc-draw-mask-sw');
+// Flow Score shortcut → open the Confetti tool
+document.getElementById('flow-confetti-btn')?.addEventListener('click',()=>{
+  document.querySelector('.ct-btn[data-tool="confetti"]')?.click();
+});
 ccSyncSwitch('cc-show-mask','cc-show-mask-sw');
 // Draw mask is the master switch: off = mask ignored and its controls hidden
 function ccSyncMaskExtras(){
@@ -8916,6 +9741,477 @@ document.addEventListener('keydown', e=>{
     document.getElementById('cc-brush-size-val').textContent=sl.value;
   }
 });
+// ── SELECTION TOOL (Stage 1: region select + operations) ────
+// selMask is a Uint8Array of ROWS*COLS (1 = selected). The overlay draws
+// "marching ants" along the boundary between selected and unselected cells.
+let selMask=null, selMode='rect', selDrag=null;
+// Floating selection: stitches lifted off the layer, movable until placed.
+// {cells:[{dr,dc,ci,st}], w, h, offR, offC, origin:{offR,offC}, pushed:bool}
+let selFloat=null, _selClipboard=null, _selFloatDrag=null;
+function selClear(){
+  if(selFloat && typeof selFloatCancel==='function') selFloatCancel();
+  selMask=null; selDrag=null;
+  if(typeof selStatus==='function') selStatus();
+}
+function selFloatBarSync(){
+  const bar=document.getElementById('sel-float-bar');
+  if(bar) bar.style.display=selFloat?'block':'none';
+}
+function selMaskFromFloat(){
+  const m=new Uint8Array(ROWS*COLS);
+  if(selFloat) selFloat.cells.forEach(cl=>{
+    const r=selFloat.offR+cl.dr, c=selFloat.offC+cl.dc;
+    if(r>=0&&r<ROWS&&c>=0&&c<COLS) m[r*COLS+c]=1;
+  });
+  return m;
+}
+// capture the selected stitches (relative to the selection's bounding box)
+function selCapture(){
+  if(!selMask) return null;
+  let r0=Infinity,c0=Infinity,r1=-1,c1=-1;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++) if(selMask[r*COLS+c]){
+    if(r<r0)r0=r; if(r>r1)r1=r; if(c<c0)c0=c; if(c>c1)c1=c;
+  }
+  if(r1<0) return null;
+  const cells=[];
+  for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){
+    if(selMask[r*COLS+c] && grid[r][c]!==null){
+      const st=stitchGrid[r]&&stitchGrid[r][c];
+      cells.push({dr:r-r0, dc:c-c0, ci:grid[r][c], st:st?(Array.isArray(st)?st.slice():[st]):['full']});
+    }
+  }
+  if(!cells.length) return null;
+  return {cells, w:c1-c0+1, h:r1-r0+1, offR:r0, offC:c0};
+}
+// lift the current selection into a float (cut from the active layer)
+function selLift(){
+  if(typeof lyLockedNow==='function' && lyLockedNow()){ toast('🔒 This layer is locked'); return false; }
+  const cap=selCapture();
+  if(!cap){ toast('The selection is empty — nothing to move'); return false; }
+  saveState('Move selection');
+  cap.cells.forEach(cl=>{
+    grid[cap.offR+cl.dr][cap.offC+cl.dc]=null;
+    stitchGrid[cap.offR+cl.dr][cap.offC+cl.dc]=['full'];
+  });
+  selFloat={...cap, origin:{offR:cap.offR, offC:cap.offC}, pushed:true};
+  selMask=null;
+  selFloatBarSync();
+  return true;
+}
+function selFloatCommit(){
+  if(!selFloat) return;
+  if(typeof lyLockedNow==='function' && lyLockedNow()){ toast('🔒 This layer is locked — unlock it or switch layer to place here'); return; }
+  if(!selFloat.pushed) saveState('Paste');   // pasted floats snapshot on placement
+  selFloat.cells.forEach(cl=>{
+    const r=selFloat.offR+cl.dr, c=selFloat.offC+cl.dc;
+    if(r>=0&&r<ROWS&&c>=0&&c<COLS){ grid[r][c]=cl.ci; stitchGrid[r][c]=cl.st.slice(); }
+  });
+  selMask=selMaskFromFloat();
+  selFloat=null; _selFloatDrag=null;
+  selFloatBarSync(); selStatus(); render();
+  toast('✓ Placed');
+}
+function selFloatCancel(){
+  if(!selFloat) return;
+  if(selFloat.pushed){
+    // a lifted move: put the stitches back where they came from
+    selFloat.offR=selFloat.origin.offR; selFloat.offC=selFloat.origin.offC;
+    selFloat.cells.forEach(cl=>{
+      const r=selFloat.offR+cl.dr, c=selFloat.offC+cl.dc;
+      grid[r][c]=cl.ci; stitchGrid[r][c]=cl.st.slice();
+    });
+    undoStack.pop();  // the lift snapshot now equals reality — drop it
+    selMask=selMaskFromFloat();
+  }
+  selFloat=null; _selFloatDrag=null;
+  selFloatBarSync(); selStatus(); render();
+}
+function selOpCopy(){
+  if(!selRequire()) return;
+  const cap=selCapture();
+  if(!cap){ toast('The selection is empty — nothing to copy'); return; }
+  _selClipboard={cells:cap.cells.map(c=>({...c, st:c.st.slice()})), w:cap.w, h:cap.h};
+  toast(`⧉ Copied ${cap.cells.length} stitch${cap.cells.length!==1?'es':''}`);
+}
+function selOpCut(){
+  if(!selRequire()) return;
+  if(typeof lyLockedNow==='function' && lyLockedNow()){ toast('🔒 This layer is locked'); return; }
+  const cap=selCapture();
+  if(!cap){ toast('The selection is empty — nothing to cut'); return; }
+  _selClipboard={cells:cap.cells.map(c=>({...c, st:c.st.slice()})), w:cap.w, h:cap.h};
+  saveState('Cut selection');
+  cap.cells.forEach(cl=>{
+    grid[cap.offR+cl.dr][cap.offC+cl.dc]=null;
+    stitchGrid[cap.offR+cl.dr][cap.offC+cl.dc]=['full'];
+  });
+  render();
+  toast(`✂ Cut ${cap.cells.length} stitch${cap.cells.length!==1?'es':''}`);
+}
+function selOpPaste(){
+  if(!_selClipboard){ toast('Clipboard is empty — Copy or Cut a selection first'); return; }
+  if(selFloat) selFloatCommit();               // place any pending float first
+  if(activeTool!=='select' && typeof setActiveTool==='function') setActiveTool('select');
+  // aim for the centre of what the user can currently see
+  let atR=Math.floor(ROWS/2), atC=Math.floor(COLS/2);
+  try{
+    const area=document.getElementById('canvas-area');
+    const ar=area.getBoundingClientRect();
+    const f=selCellFloatAt({clientX:ar.left+ar.width/2, clientY:ar.top+ar.height/2});
+    atR=Math.round(f.r); atC=Math.round(f.c);
+  }catch(e){}
+  const offR=Math.max(0, Math.min(ROWS-_selClipboard.h, atR-Math.floor(_selClipboard.h/2)));
+  const offC=Math.max(0, Math.min(COLS-_selClipboard.w, atC-Math.floor(_selClipboard.w/2)));
+  selFloat={cells:_selClipboard.cells.map(c=>({...c, st:c.st.slice()})), w:_selClipboard.w, h:_selClipboard.h,
+            offR, offC, origin:{offR, offC}, pushed:false};
+  selMask=null;
+  selFloatBarSync(); render();
+  toast('📌 Pasted — drag to position, then Place');
+}
+function selCount(){
+  if(!selMask) return 0;
+  let n=0; for(let i=0;i<selMask.length;i++) n+=selMask[i];
+  return n;
+}
+function selStatus(){
+  const el=document.getElementById('sel-count');
+  if(!el) return;
+  const n=selCount();
+  el.textContent=n?`${n.toLocaleString()} stitch${n!==1?'es':''} selected`:'Nothing selected';
+}
+// pixel position → fractional cell coords (for the lasso path)
+function selCellFloatAt(e){
+  const rect=canvas.getBoundingClientRect();
+  const sx=canvas.width/rect.width, sy=canvas.height/rect.height;
+  const pt=e.touches&&e.touches[0]?e.touches[0]:e;
+  return { c:(pt.clientX-rect.left)*sx/CELL, r:(pt.clientY-rect.top)*sy/CELL };
+}
+function selCellAt(e){
+  const f=selCellFloatAt(e);
+  const c=Math.floor(f.c), r=Math.floor(f.r);
+  return { r:Math.max(0,Math.min(ROWS-1,r)), c:Math.max(0,Math.min(COLS-1,c)) };
+}
+function selCommitRect(a,b,ellipse){
+  const m=new Uint8Array(ROWS*COLS);
+  const r0=Math.min(a.r,b.r), r1=Math.max(a.r,b.r);
+  const c0=Math.min(a.c,b.c), c1=Math.max(a.c,b.c);
+  if(ellipse){
+    const cy=(r0+r1+1)/2, cx=(c0+c1+1)/2;
+    const ry=Math.max(0.5,(r1-r0+1)/2), rx=Math.max(0.5,(c1-c0+1)/2);
+    for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){
+      const dy=(r+0.5-cy)/ry, dx=(c+0.5-cx)/rx;
+      if(dx*dx+dy*dy<=1) m[r*COLS+c]=1;
+    }
+  }else{
+    for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++) m[r*COLS+c]=1;
+  }
+  selMask=m;
+}
+// lasso path (fractional cell coords) → mask via offscreen rasterisation
+function selCommitLasso(path){
+  if(!path || path.length<3){ return; }
+  const cv=document.createElement('canvas'); cv.width=COLS; cv.height=ROWS;
+  const cx=cv.getContext('2d');
+  cx.fillStyle='#fff';
+  cx.beginPath();
+  cx.moveTo(path[0].c, path[0].r);
+  for(let i=1;i<path.length;i++) cx.lineTo(path[i].c, path[i].r);
+  cx.closePath(); cx.fill();
+  const d=cx.getImageData(0,0,COLS,ROWS).data;
+  const m=new Uint8Array(ROWS*COLS);
+  let any=0;
+  for(let i=0;i<ROWS*COLS;i++){ if(d[i*4+3]>127){ m[i]=1; any=1; } }
+  if(any) selMask=m;
+}
+// ── input (dedicated listeners, active only for the select tool) ──
+let _selPointerDown=false, _selLastCell=null;
+function selFloatHit(cell){
+  if(!selFloat) return false;
+  return selFloat.cells.some(cl=>selFloat.offR+cl.dr===cell.r && selFloat.offC+cl.dc===cell.c);
+}
+function selPointerDown(e){
+  if(activeTool!=='select') return;
+  e.preventDefault();
+  const cell=selCellAt(e);
+  // floating selection: drag it, or click elsewhere to place it
+  if(selFloat){
+    if(selFloatHit(cell)){
+      _selPointerDown=true;
+      _selFloatDrag={grabR:cell.r-selFloat.offR, grabC:cell.c-selFloat.offC};
+      return;
+    }
+    selFloatCommit();
+    return;
+  }
+  // drag INSIDE an existing selection lifts it into a float
+  if(selMask && selMask[cell.r*COLS+cell.c]){
+    if(selLift()){
+      _selPointerDown=true;
+      _selFloatDrag={grabR:cell.r-selFloat.offR, grabC:cell.c-selFloat.offC};
+      render();
+    }
+    return;
+  }
+  _selPointerDown=true;
+  if(selMode==='lasso'){
+    selDrag={ lasso:[selCellFloatAt(e)] };
+  }else{
+    selDrag={ a:cell, b:cell };
+    _selLastCell=cell.r+'_'+cell.c;
+  }
+  render();
+}
+function selPointerMove(e){
+  if(activeTool!=='select' || !_selPointerDown) return;
+  e.preventDefault();
+  if(_selFloatDrag && selFloat){
+    const cell=selCellAt(e);
+    const nr=cell.r-_selFloatDrag.grabR, nc=cell.c-_selFloatDrag.grabC;
+    if(nr!==selFloat.offR || nc!==selFloat.offC){ selFloat.offR=nr; selFloat.offC=nc; render(); }
+    return;
+  }
+  if(!selDrag) return;
+  if(selDrag.lasso){
+    const f=selCellFloatAt(e);
+    const last=selDrag.lasso[selDrag.lasso.length-1];
+    if(Math.abs(f.c-last.c)>0.25 || Math.abs(f.r-last.r)>0.25){
+      selDrag.lasso.push(f);
+      render();
+    }
+  }else{
+    const cell=selCellAt(e);
+    const key=cell.r+'_'+cell.c;
+    if(key!==_selLastCell){ _selLastCell=key; selDrag.b=cell; render(); }
+  }
+}
+function selPointerUp(e){
+  if(activeTool!=='select' || !_selPointerDown) return;
+  _selPointerDown=false;
+  if(_selFloatDrag){ _selFloatDrag=null; return; }  // float stays until placed
+  if(!selDrag) return;
+  if(selDrag.lasso){
+    selCommitLasso(selDrag.lasso);
+  }else{
+    selCommitRect(selDrag.a, selDrag.b, selMode==='ellipse');
+  }
+  selDrag=null;
+  selStatus();
+  render();
+}
+canvas.addEventListener('mousedown', selPointerDown);
+canvas.addEventListener('mousemove', selPointerMove);
+document.addEventListener('mouseup', selPointerUp);
+canvas.addEventListener('touchstart', selPointerDown, {passive:false});
+canvas.addEventListener('touchmove', selPointerMove, {passive:false});
+document.addEventListener('touchend', selPointerUp);
+// ── overlay ──
+function drawSelectionOverlay(){
+  if(activeTool!=='select' && !selFloat) return; // a float stays visible on any tool
+  ctx.save();
+  // floating stitches ride above everything, with a soft shadow
+  if(selFloat){
+    ctx.save();
+    ctx.shadowColor='rgba(0,0,0,.35)'; ctx.shadowBlur=6; ctx.shadowOffsetY=2;
+    selFloat.cells.forEach(cl=>{
+      const r=selFloat.offR+cl.dr, c=selFloat.offC+cl.dc;
+      if(r<0||r>=ROWS||c<0||c>=COLS) return;
+      const col=activePalette()[cl.ci];
+      if(!col) return;
+      cl.st.forEach(st=>drawStitch(ctx, c*CELL, r*CELL, CELL, st, col));
+    });
+    ctx.restore();
+    // ants around the float footprint
+    const fm=selMaskFromFloat();
+    const seg=[];
+    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+      if(!fm[r*COLS+c]) continue;
+      const x=c*CELL, y=r*CELL;
+      if(r===0      || !fm[(r-1)*COLS+c]) seg.push([x,y,x+CELL,y]);
+      if(r===ROWS-1 || !fm[(r+1)*COLS+c]) seg.push([x,y+CELL,x+CELL,y+CELL]);
+      if(c===0      || !fm[r*COLS+c-1])   seg.push([x,y,x,y+CELL]);
+      if(c===COLS-1 || !fm[r*COLS+c+1])   seg.push([x+CELL,y,x+CELL,y+CELL]);
+    }
+    ctx.lineWidth=1.6;
+    ctx.strokeStyle='rgba(255,255,255,.95)'; ctx.setLineDash([]);
+    ctx.beginPath(); seg.forEach(([x1,y1,x2,y2])=>{ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);}); ctx.stroke();
+    ctx.strokeStyle='rgba(200,60,30,.95)'; ctx.setLineDash([5,5]);
+    ctx.beginPath(); seg.forEach(([x1,y1,x2,y2])=>{ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);}); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  // committed mask boundary — white base + dark dashes ("marching ants")
+  if(selMask){
+    const seg=[];
+    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+      if(!selMask[r*COLS+c]) continue;
+      const x=c*CELL, y=r*CELL;
+      if(r===0      || !selMask[(r-1)*COLS+c]) seg.push([x,y,x+CELL,y]);
+      if(r===ROWS-1 || !selMask[(r+1)*COLS+c]) seg.push([x,y+CELL,x+CELL,y+CELL]);
+      if(c===0      || !selMask[r*COLS+c-1])   seg.push([x,y,x,y+CELL]);
+      if(c===COLS-1 || !selMask[r*COLS+c+1])   seg.push([x+CELL,y,x+CELL,y+CELL]);
+    }
+    const draw=(colour,dash,off)=>{
+      ctx.strokeStyle=colour; ctx.lineWidth=1.6;
+      ctx.setLineDash(dash); ctx.lineDashOffset=off;
+      ctx.beginPath();
+      seg.forEach(([x1,y1,x2,y2])=>{ ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); });
+      ctx.stroke();
+    };
+    draw('rgba(255,255,255,.95)',[],0);
+    draw('rgba(30,90,200,.95)',[5,5],0);
+  }
+  // in-progress drag preview
+  if(selDrag){
+    ctx.strokeStyle='rgba(30,90,200,.9)'; ctx.lineWidth=1.4; ctx.setLineDash([5,4]);
+    if(selDrag.lasso){
+      const p=selDrag.lasso;
+      if(p.length>1){
+        ctx.beginPath();
+        ctx.moveTo(p[0].c*CELL, p[0].r*CELL);
+        for(let i=1;i<p.length;i++) ctx.lineTo(p[i].c*CELL, p[i].r*CELL);
+        ctx.stroke();
+      }
+    }else{
+      const r0=Math.min(selDrag.a.r,selDrag.b.r), r1=Math.max(selDrag.a.r,selDrag.b.r);
+      const c0=Math.min(selDrag.a.c,selDrag.b.c), c1=Math.max(selDrag.a.c,selDrag.b.c);
+      const x=c0*CELL, y=r0*CELL, w=(c1-c0+1)*CELL, h=(r1-r0+1)*CELL;
+      ctx.beginPath();
+      if(selMode==='ellipse') ctx.ellipse(x+w/2, y+h/2, w/2, h/2, 0, 0, Math.PI*2);
+      else ctx.rect(x,y,w,h);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+// ── operations ──
+function selRequire(){
+  if(!selMask || !selCount()){ toast('Nothing selected — drag on the canvas first'); return false; }
+  return true;
+}
+function selOpFill(){
+  if(!selRequire()) return;
+  if(typeof lyBlockIfLocked==='function' && lyLockedNow()){ toast('🔒 This layer is locked'); return; }
+  if(activeColor===null || activeColor===undefined){ toast('Pick a colour first'); return; }
+  saveState('Fill selection');
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    if(selMask[r*COLS+c]){ grid[r][c]=activeColor; stitchGrid[r][c]=['full']; }
+  }
+  render(); selStatus();
+  toast('🪣 Selection filled');
+}
+function selOpErase(){
+  if(!selRequire()) return;
+  if(typeof lyBlockIfLocked==='function' && lyLockedNow()){ toast('🔒 This layer is locked'); return; }
+  saveState('Erase selection');
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    if(selMask[r*COLS+c]){ grid[r][c]=null; stitchGrid[r][c]=['full']; }
+  }
+  render(); selStatus();
+  toast('◻ Selection erased');
+}
+function selOpInvert(){
+  if(!selMask){ selMask=new Uint8Array(ROWS*COLS).fill(1); }
+  else for(let i=0;i<selMask.length;i++) selMask[i]=selMask[i]?0:1;
+  render(); selStatus();
+}
+function selOpExpand(){
+  if(!selRequire()) return;
+  const m=new Uint8Array(selMask);
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    if(selMask[r*COLS+c]){
+      if(r>0) m[(r-1)*COLS+c]=1;
+      if(r<ROWS-1) m[(r+1)*COLS+c]=1;
+      if(c>0) m[r*COLS+c-1]=1;
+      if(c<COLS-1) m[r*COLS+c+1]=1;
+    }
+  }
+  selMask=m; render(); selStatus();
+}
+function selOpContract(){
+  if(!selRequire()) return;
+  const m=new Uint8Array(selMask);
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    if(selMask[r*COLS+c]){
+      const edge = r===0||r===ROWS-1||c===0||c===COLS-1
+        || !selMask[(r-1)*COLS+c] || !selMask[(r+1)*COLS+c]
+        || !selMask[r*COLS+c-1]  || !selMask[r*COLS+c+1];
+      if(edge) m[r*COLS+c]=0;
+    }
+  }
+  selMask=m; render(); selStatus();
+}
+// 90° rotations and flips are lossless on a stitch grid; the corner suffix
+// of half/quarter/three-quarter/petite stitches is permuted to match.
+function selTransform(kind){
+  if(!selFloat){
+    if(!selMask || !selCount()){ toast('Select something first'); return; }
+    if(!selLift()) return;
+  }
+  const F=selFloat, w=F.w, h=F.h;
+  const CW={tl:'tr',tr:'br',br:'bl',bl:'tl'}, CCW={tl:'bl',bl:'br',br:'tr',tr:'tl'},
+        FH={tl:'tr',tr:'tl',bl:'br',br:'bl'}, FV={tl:'bl',bl:'tl',tr:'br',br:'tr'};
+  const M=kind==='cw'?CW:kind==='ccw'?CCW:kind==='fliph'?FH:FV;
+  const mapType=t=>{
+    const m=t.match(/^(half|quarter|three_quarter|petite)_(tl|tr|bl|br)$/);
+    return m ? m[1]+'_'+M[m[2]] : t;
+  };
+  F.cells.forEach(cl=>{
+    let {dr,dc}=cl;
+    if(kind==='cw'){ const t=dr; dr=dc; dc=h-1-t; }
+    else if(kind==='ccw'){ const t=dr; dr=w-1-dc; dc=t; }
+    else if(kind==='fliph'){ dc=w-1-dc; }
+    else { dr=h-1-dr; }
+    cl.dr=dr; cl.dc=dc;
+    cl.st=cl.st.map(mapType);
+  });
+  if(kind==='cw'||kind==='ccw'){ F.w=h; F.h=w; }
+  F.offR=Math.max(0, Math.min(ROWS-F.h, F.offR));
+  F.offC=Math.max(0, Math.min(COLS-F.w, F.offC));
+  selFloatBarSync();
+  render();
+}
+function selOpOutline(){
+  if(selFloat){ toast('Place the floating selection first'); return; }
+  if(!selRequire()) return;
+  const m=new Uint8Array(selMask);
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    if(selMask[r*COLS+c]){
+      const inner = r>0 && r<ROWS-1 && c>0 && c<COLS-1
+        && selMask[(r-1)*COLS+c] && selMask[(r+1)*COLS+c]
+        && selMask[r*COLS+c-1]  && selMask[r*COLS+c+1];
+      if(inner) m[r*COLS+c]=0;
+    }
+  }
+  selMask=m; render(); selStatus();
+}
+// ── panel wiring ──
+(function(){
+  document.querySelectorAll('.sel-mode-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      selMode=b.dataset.selmode;
+      document.querySelectorAll('.sel-mode-btn').forEach(x=>x.classList.toggle('active', x===b));
+      const hint=document.getElementById('sel-hint');
+      if(hint) hint.textContent = selMode==='lasso'
+        ? 'Draw freely around the stitches you want — the shape closes automatically when you let go.'
+        : 'Drag on the canvas to select a region of stitches.';
+    });
+  });
+  const wire=(id,fn)=>document.getElementById(id)?.addEventListener('click',fn);
+  wire('sel-copy', selOpCopy);
+  wire('sel-cut', selOpCut);
+  wire('sel-paste', selOpPaste);
+  wire('sel-place', selFloatCommit);
+  wire('sel-cancel', selFloatCancel);
+  wire('sel-outline', selOpOutline);
+  wire('sel-rot-cw', ()=>selTransform('cw'));
+  wire('sel-rot-ccw', ()=>selTransform('ccw'));
+  wire('sel-flip-h', ()=>selTransform('fliph'));
+  wire('sel-flip-v', ()=>selTransform('flipv'));
+  wire('sel-fill', selOpFill);
+  wire('sel-erase', selOpErase);
+  wire('sel-invert', selOpInvert);
+  wire('sel-expand', selOpExpand);
+  wire('sel-contract', selOpContract);
+  wire('sel-deselect', ()=>{ selClear(); render(); });
+})();
 const eyedropTooltip = document.getElementById('eyedrop-tooltip');
 canvas.addEventListener('mousemove', e=>{
   if(activeTool !== 'eyedrop'){ eyedropTooltip.style.display='none'; return; }
@@ -9518,17 +10814,22 @@ function cvOpen(fname){
   document.getElementById('cv-rec-hint').textContent='★ Recommended for this photo: '+rec+' stitches — tap to use';
   document.getElementById('cv-rec-hint').onclick=()=>{ cvW=rec; wr.value=rec; document.getElementById('cv-w-val').textContent=rec; cvQueue(); };
   const br=document.getElementById('cv-brands'); br.innerHTML='';
-  [['lucas','Luca-S'],['dmc','DMC'],['anchor','Anchor']].forEach(([k,nm])=>{
-    const b=document.createElement('button'); b.textContent=nm;
-    b.onclick=()=>{ cvBrand=k; cvSel(); cvQueue(); }; b.dataset.k=k; br.appendChild(b);
+  const bsel=document.createElement('select');
+  bsel.id='cv-brand-select';
+  bsel.style.cssText='width:100%;padding:.45rem .55rem;border:1.5px solid #eadde1;border-radius:9px;font-size:.8rem;font-weight:700;font-family:inherit;background:#fafafa;color:var(--ink);cursor:pointer';
+  Object.keys(PALETTES).forEach(k=>{
+    const o=document.createElement('option'); o.value=k; o.textContent=PALETTES[k].name; bsel.appendChild(o);
   });
+  bsel.addEventListener('change',()=>{ cvBrand=bsel.value; cvQueue(); });
+  br.appendChild(bsel);
   cvSel();
   document.getElementById('cv-modal').classList.add('open');
   document.body.classList.add('cv-open');
   cvRender();
 }
 function cvSel(){
-  [...document.querySelectorAll('#cv-brands button')].forEach(b=>b.classList.toggle('active',b.dataset.k===cvBrand));
+  const bs=document.getElementById('cv-brand-select');
+  if(bs) bs.value=cvBrand;
 }
 document.getElementById('cv-w-range').addEventListener('input',function(){ cvW=+this.value; document.getElementById('cv-w-val').textContent=cvW; cvQueue(); });
 document.getElementById('cv-col-range').addEventListener('input',function(){ cvColors=+this.value; document.getElementById('cv-col-val').textContent=cvColors; cvQueue(); });
@@ -9671,8 +10972,7 @@ document.getElementById('cv-apply').addEventListener('click', async ()=>{
     cvAdj={br:0,ct:0,sa:0,wa:0,hue:0,bw:0,style:'balanced'};
   }
   // brand via the existing switcher (rebuilds palettes properly)
-  const bbtn=document.querySelector(`[data-img-brand="${cvBrand}"]`);
-  if(bbtn && cvBrand!==currentBrand) bbtn.click();
+  if(cvBrand!==currentBrand) imgBrandSwitch(cvBrand);
   colorLimitEl.value=cvColors;
   if(colorLimitEl.value!=String(cvColors)) colorLimitEl.dataset.customValue=cvColors; else delete colorLimitEl.dataset.customValue;
   window.cvBorderStitches = cvBorder|0; // plain-fabric edge kept on every reconversion
@@ -9727,25 +11027,24 @@ document.getElementById('bg-toggle').addEventListener('change',e=>{
 });
 
 // ── IMAGE BRAND SWITCHER (convert image section) ──
-document.querySelectorAll('[data-img-brand]').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const brand = btn.dataset.imgBrand;
-    if(brand === currentBrand){ return; }
-    // Switch brand without the confirm dialog — just switch palette and reconvert
-    currentBrand = brand;
-    const sel = document.getElementById('brand-select');
-    if(sel) sel.value = brand;
-    document.getElementById('brand-label').textContent = PALETTES[brand].name;
-    workingPalette.clear();
-    libSelection.clear();
-    updateLibAddBar();
-    buildWorkingPalette();
-    buildPalette();
-    document.querySelectorAll('[data-img-brand]').forEach(b=>b.classList.toggle('active', b===btn));
-    if(uploadedImg) liveReconvert();
-    else toast('Brand switched to '+PALETTES[brand].name);
-  });
-});
+function imgBrandSwitch(brand){
+  if(!PALETTES[brand] || brand === currentBrand) return;
+  // Switch brand without the confirm dialog — just switch palette and reconvert
+  currentBrand = brand;
+  const sel = document.getElementById('brand-select');
+  if(sel) sel.value = brand;
+  const ib = document.getElementById('img-brand-select');
+  if(ib) ib.value = brand;
+  document.getElementById('brand-label').textContent = PALETTES[brand].name;
+  workingPalette.clear();
+  libSelection.clear();
+  updateLibAddBar();
+  buildWorkingPalette();
+  buildPalette();
+  if(uploadedImg) liveReconvert();
+  else toast('Brand switched to '+PALETTES[brand].name);
+}
+document.getElementById('img-brand-select')?.addEventListener('change', function(){ imgBrandSwitch(this.value); });
 
 function clearAll(){
   saveState();
@@ -9908,6 +11207,7 @@ function convertImage(){
 // COLOUR COUNT
 // ─────────────────────────────────────────────────────────────
 function updateColourCount(){
+  const {grid,stitchGrid,lines,knots}=lyFlatten(); // layers → flattened view
   const used=new Set();
   grid.forEach(row=>row.forEach(c=>{if(c!==null)used.add(c);}));
   document.getElementById('colour-count').textContent=used.size?`${used.size} ${PALETTES[currentBrand].name} colour${used.size>1?'s':''} in use`:'No colours yet';
@@ -10037,7 +11337,12 @@ function pjCollectSettings(){
 
 function saveToBrowser(){
   const name=document.getElementById('pattern-name').value||'pattern';
+  if(typeof lySyncActive==='function') lySyncActive();
   const payload={name,brand:currentBrand,cols:COLS,rows:ROWS,grid,stitchGrid,knots,lines,workingPalette:[...workingPalette],settings:pjCollectSettings(),version:3,savedAt:Date.now()};
+  if(typeof layers!=='undefined' && layers && layers.length>1){
+    payload.layers=layers.map(L=>({name:L.name, visible:L.visible, locked:L.locked, grid:L.grid, stitchGrid:L.stitchGrid, lines:L.lines, knots:L.knots}));
+    payload.activeLayer=activeLayerIdx;
+  }
   const srcImg=pjCaptureSource();
   if(srcImg) payload.sourceImage=srcImg;
   try{
@@ -10186,6 +11491,7 @@ function expCloseRestore(){
 
 // Colours actually used, in first-appearance order — symbols bind to this order
 function expUsedColours(){
+  const {grid,stitchGrid,lines,knots}=lyFlatten(); // layers → flattened view
   const order=[], seen=new Set();
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
     const ci=grid[r][c];
@@ -10194,6 +11500,7 @@ function expUsedColours(){
   return order;
 }
 function expCounts(){
+  const {grid,stitchGrid,lines,knots}=lyFlatten(); // layers → flattened view
   const m={};
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){ const ci=grid[r][c]; if(ci!==null) m[ci]=(m[ci]||0)+1; }
   return m;
@@ -10238,6 +11545,7 @@ function expLayout(){
 
 // ── Render one chart tile to a canvas (also used for the PNG export) ──
 function expRenderTile(c0,r0,nc,nr,uPalette,opts){
+  const {grid,stitchGrid,lines,knots}=lyFlatten(); // layers → flattened view
   const px=opts.px||26, band=opts.band!==false ? Math.round(px*1.15) : 0;
   const cv=document.createElement('canvas');
   cv.width=band+nc*px; cv.height=band+nr*px;
@@ -10289,6 +11597,7 @@ function expRenderTile(c0,r0,nc,nr,uPalette,opts){
 // ── Draw one chart tile as TRUE VECTOR (rects/lines/text), geometry mirrors
 // expRenderTile exactly. Makes the PDF machine-readable (Pattern Keeper etc.). ──
 function expDrawTileVector(pdf, c0, r0, nc, nr, uPalette, L, opts){
+  const {grid,stitchGrid,lines,knots}=lyFlatten(); // layers → flattened view
   const cell=L.cellMM, band=1.15*cell;
   const gx=L.m+band, gy=L.m+L.headH+band;           // grid top-left (mm)
   const colour = EXP.style!=='bw', showSym = EXP.style!=='nosym';
@@ -10434,6 +11743,7 @@ function expDrawKeyPageVector(pdf, rows, pageIdx, perPage, L, fontOk){
 // array, then the whole payload is gzipped + base64'd into the PDF metadata.
 function expRgbHex(col){ const h=n=>('0'+((n|0)&255).toString(16)).slice(-2); return '#'+h(col.r)+h(col.g)+h(col.b); }
 function expPatternPayload(){
+  const {grid,stitchGrid,lines,knots}=lyFlatten(); // layers → flattened view
   const uPalette=expUsedColours();               // used palette indices, in symbol order
   const slotOf=new Map(); uPalette.forEach((ci,i)=>slotOf.set(ci,i));
   const pal=uPalette.map((ci,i)=>{
@@ -10615,6 +11925,7 @@ function expBlobDownload(blob, filename){
 
 // ── OXS (Open Cross Stitch XML) ──
 function expBuildOxs(){
+  const {grid,stitchGrid,lines,knots}=lyFlatten(); // layers → flattened view
   const uPalette=expUsedColours();
   const name=(document.getElementById('pattern-name')?.value||'My pattern').trim()||'My pattern';
   const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -11336,7 +12647,18 @@ document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA' || e.target.isContentEditable) return;
   if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();document.getElementById('undo-btn').click();}
   if((e.ctrlKey||e.metaKey)&&e.key==='y'){e.preventDefault();document.getElementById('redo-btn').click();}
-  const map={d:'draw',e:'erase',f:'fill',p:'eyedrop',k:'knot',b:'brush',g:'halfback',l:'longstitch',q:'halfstitch_tl',w:'halfstitch_tr',h:'pan'};
+  if((e.ctrlKey||e.metaKey) && activeTool==='select'){
+    const k=e.key.toLowerCase();
+    if(k==='c'){ e.preventDefault(); selOpCopy(); return; }
+    if(k==='x'){ e.preventDefault(); selOpCut(); return; }
+    if(k==='v'){ e.preventDefault(); selOpPaste(); return; }
+  }
+  if(typeof selFloat!=='undefined' && selFloat){
+    if(e.key==='Escape'){ selFloatCancel(); return; }
+    if(e.key==='Enter'){ selFloatCommit(); return; }
+  }
+  if(e.ctrlKey||e.metaKey||e.altKey) return; // plain-key tool shortcuts only
+  const map={d:'draw',e:'erase',f:'fill',p:'eyedrop',k:'knot',b:'brush',g:'halfback',l:'longstitch',q:'halfstitch_tl',w:'halfstitch_tr',h:'pan',v:'select'};
   if(map[e.key]){ setActiveTool(map[e.key]); }
 });
 
@@ -11392,6 +12714,7 @@ document.querySelectorAll('.rp-tab').forEach(tab=>{
     });
     document.querySelectorAll('.rp-pane').forEach(p=>p.classList.toggle('active',p.id==='rp-pane-'+tab.dataset.rpTab));
     if(tab.dataset.rpTab==='check') computeFlowScore();
+    if(tab.dataset.rpTab==='layers') buildLayersPanel();
   });
 });
 
@@ -11467,6 +12790,7 @@ function drawHighlightOverlay(){
 }
 
 function drawConfettiScope(){
+  const {grid,stitchGrid,lines,knots}=lyFlatten(); // layers → flattened view
   // Night-vision overlay: dim the whole pattern, then mark isolated single
   // stitches (confetti) in neon so they're visible at ANY zoom level.
   let confettiCount = 0, total = 0;
@@ -11502,6 +12826,7 @@ function drawConfettiScope(){
 
 // ── FLOW SCORE ──
 function computeFlowScore(){
+  const {grid,stitchGrid,lines,knots}=lyFlatten(); // layers → flattened view
   let filled=0, total=ROWS*COLS;
   let isolated=0, clusterScore=0;
   let hPairs=0, hTrans=0; // horizontal colour transitions = thread-change effort
@@ -12062,7 +13387,7 @@ function pjLoadIntoEditor(d){
   pjResetImageState();
   currentProjectId=d.id;
   document.getElementById('pattern-name').value=d.name||'pattern';
-  if(d.brand && PALETTES[d.brand]){ currentBrand=d.brand; const sel=document.getElementById('brand-select'); if(sel) sel.value=currentBrand; document.getElementById('brand-label').textContent=PALETTES[currentBrand].name; buildPalette(); }
+  if(d.brand && PALETTES[d.brand]){ currentBrand=d.brand; const sel=document.getElementById('brand-select'); if(sel) sel.value=currentBrand; const ib=document.getElementById('img-brand-select'); if(ib) ib.value=currentBrand; document.getElementById('brand-label').textContent=PALETTES[currentBrand].name; buildPalette(); }
   COLS=d.cols||50; ROWS=d.rows||50;
   grid=d.grid||[];
   stitchGrid=(d.stitchGrid&&d.stitchGrid.length===ROWS)
@@ -12070,15 +13395,40 @@ function pjLoadIntoEditor(d){
     : Array.from({length:ROWS},()=>Array.from({length:COLS},()=>['full']));
   knots=d.knots||[];
   lines=d.lines||[];
+  // ── Layers: restore a saved stack, or treat a legacy save as one Base Layer ──
+  if(Array.isArray(d.layers) && d.layers.length){
+    layers=d.layers.map((L,i)=>({
+      id:i+1,
+      name:(L.name||('Layer '+i)).slice(0,30),
+      visible:L.visible!==false,
+      locked:!!L.locked,
+      grid:L.grid||Array.from({length:ROWS},()=>Array(COLS).fill(null)),
+      stitchGrid:(L.stitchGrid&&L.stitchGrid.length)
+        ? L.stitchGrid.map(row=>row.map(cell=>Array.isArray(cell)?cell:['full']))
+        : Array.from({length:ROWS},()=>Array.from({length:COLS},()=>['full'])),
+      lines:L.lines||[],
+      knots:L.knots||[]
+    }));
+    _lyNextId=layers.length+1;
+    activeLayerIdx=Math.min(Math.max(0, d.activeLayer|0), layers.length-1);
+    const A=layers[activeLayerIdx];
+    grid=A.grid; stitchGrid=A.stitchGrid; lines=A.lines; knots=A.knots;
+    undoStack.length=0; redoStack.length=0;
+    buildLayersPanel();
+  } else {
+    lyResetToSingle();
+  }
   // Rebuild the working palette — Adjust Colors and the Palette panel depend on it.
   // Saved list if available, otherwise derive from the colours actually used.
   if(Array.isArray(d.workingPalette) && d.workingPalette.length){
     workingPalette=new Set(d.workingPalette);
   }else{
     workingPalette=new Set();
-    grid.forEach(row=>row&&row.forEach(ci=>{ if(ci!==null&&ci!==undefined) workingPalette.add(ci); }));
-    lines.forEach(l=>{ if(l&&l.ci!==undefined) workingPalette.add(l.ci); });
-    knots.forEach(k=>{ if(k&&k.ci!==undefined) workingPalette.add(k.ci); });
+    (layers||[{grid,lines,knots}]).forEach(Ly=>{
+      Ly.grid.forEach(row=>row&&row.forEach(ci=>{ if(ci!==null&&ci!==undefined) workingPalette.add(ci); }));
+      Ly.lines.forEach(l=>{ if(l&&l.ci!==undefined) workingPalette.add(l.ci); });
+      Ly.knots.forEach(k=>{ if(k&&k.ci!==undefined) workingPalette.add(k.ci); });
+    });
   }
   buildWorkingPalette();
   canvas.width=COLS*CELL+1; canvas.height=ROWS*CELL+1;
@@ -12624,6 +13974,7 @@ let shapeDragOriginCell = null; // where drag started for initial draw
 
 canvas.addEventListener('mousedown', function(e){
   if(activeTool!=='shape') return;
+  if(lyBlockIfLocked()) return;
   if(activeColor===null){ toast('Pick a colour first'); return; }
   e.stopPropagation(); e.preventDefault();
 
@@ -13447,6 +14798,7 @@ document.getElementById('text-spacing-num').addEventListener('input', e=>{
 // Canvas events for text tool
 canvas.addEventListener('mousedown', function(e){
   if(activeTool!=='text') return;
+  if(lyBlockIfLocked()) return;
   if(activeColor===null){ toast('Pick a colour first'); return; }
   if(!document.getElementById('text-input').value.trim()){ toast('Enter some text first'); return; }
   e.stopPropagation(); e.preventDefault();
@@ -13981,6 +15333,7 @@ function setExtViewMode(mode){
 // Symbol/BW overlays are applied via the render() call chain — see applySymbolOverlay below
 
 function applySymbolOverlay(bwMode){
+  const {grid,stitchGrid,lines,knots}=lyFlatten(); // layers → flattened view
   // Collect unique palette indices used
   const used = new Set();
   for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++) if(grid[r][c]!==null) used.add(grid[r][c]);
@@ -14214,9 +15567,9 @@ document.querySelectorAll('.ct-btn[data-tool]').forEach(btn=>{
     const canvasW = rect.width;
     const canvasH = rect.height;
     const dpr = window.devicePixelRatio || 1;
-    const RH = 28; // horizontal ruler height
-    const RW = 32; // vertical ruler width
-    const FONT_B = 'bold 10.5px system-ui,sans-serif';
+    const RH = 32; // horizontal ruler height
+    const RW = 38; // vertical ruler width
+    const FONT_B = 'bold 14px system-ui,sans-serif';
 
     // ── Horizontal ruler ──
     rulerH.width  = Math.round(canvasW * dpr);
@@ -14232,7 +15585,7 @@ document.querySelectorAll('.ct-btn[data-tool]').forEach(btn=>{
     const pxPerUnitH = (canvasW / COLS) * stPerUnit;
     const totalUnitsH = COLS / stPerUnit;
     hCtx.strokeStyle = color; hCtx.fillStyle = color;
-    hCtx.font = 'bold 9px system-ui,sans-serif';
+    hCtx.font = 'bold 11px system-ui,sans-serif';
     hCtx.textAlign='left'; hCtx.textBaseline='top';
     hCtx.fillText(unit, 2, 2);
     hCtx.font = FONT_B;
@@ -14262,7 +15615,7 @@ document.querySelectorAll('.ct-btn[data-tool]').forEach(btn=>{
     const pxPerUnitV = (canvasH / ROWS) * stPerUnit;
     const totalUnitsV = ROWS / stPerUnit;
     vCtx.strokeStyle = color; vCtx.fillStyle = color;
-    vCtx.font = 'bold 9px system-ui,sans-serif';
+    vCtx.font = 'bold 11px system-ui,sans-serif';
     vCtx.textAlign='center'; vCtx.textBaseline='top';
     vCtx.fillText(unit, RW/2, 2);
     vCtx.font = FONT_B;
@@ -14271,7 +15624,7 @@ document.querySelectorAll('.ct-btn[data-tool]').forEach(btn=>{
       if(pos > canvasH + 2) break;
       vCtx.beginPath(); vCtx.moveTo(RW-9, pos); vCtx.lineTo(RW-1, pos); vCtx.lineWidth=1; vCtx.stroke();
       vCtx.textAlign='right'; vCtx.textBaseline='middle';
-      vCtx.fillText(u, RW-11, pos);
+      vCtx.fillText(u, RW-12, pos);
       const posH = Math.round((u-0.5)*pxPerUnitV);
       if(posH>0 && posH<canvasH){
         vCtx.beginPath(); vCtx.moveTo(RW-5, posH); vCtx.lineTo(RW-1, posH); vCtx.lineWidth=0.7; vCtx.stroke();
@@ -14423,7 +15776,7 @@ document.querySelectorAll('.ct-btn[data-tool]').forEach(btn=>{
 
 // "Open Editor" now leads to the My Patterns page first (like StitchMate)
 function openApp(){
-  document.body.classList.remove('app-mode','calc-mode','tracker-mode','cv-open');
+  document.body.classList.remove('app-mode','calc-mode','tracker-mode','threads-mode','cv-open');
   document.body.classList.add('projects-mode');
   pjSelectMode=false; pjSelected.clear();
   renderProjectsPage();
@@ -14431,7 +15784,7 @@ function openApp(){
   window.scrollTo(0,0);
 }
 function goHome(){
-  document.body.classList.remove('app-mode','projects-mode','calc-mode','tracker-mode','cv-open');
+  document.body.classList.remove('app-mode','projects-mode','calc-mode','tracker-mode','threads-mode','cv-open');
   window.scrollTo(0,0);
 }
 
@@ -14986,7 +16339,7 @@ function trackerNav(guarded){
   document.addEventListener('keydown', e=>{ if(e.key==='Escape') hideTrackerSoon(); });
 })();
 function openTracker(){
-  document.body.classList.remove('app-mode','projects-mode','calc-mode','tracker-mode');
+  document.body.classList.remove('app-mode','projects-mode','calc-mode','tracker-mode','threads-mode');
   document.body.classList.add('tracker-mode');
   window.scrollTo(0,0);
   trkShowHome();
@@ -17600,6 +18953,16 @@ function trkManualOpen(){
   };
 }
 
+// Any hard upload error → pop-up + auto-clear the slot (keeps the card tidy)
+function trkErrorPopup(kind, msg){
+  if(kind==='legend') trkClearLegend(); else trkClearChart();
+  pjShowModal({
+    title:'⚠️ Couldn\u2019t use this file',
+    body:String(msg||'Something went wrong while reading the file.').replace(/</g,'&lt;'),
+    confirmLabel:'OK',
+    onConfirm(){}
+  });
+}
 function trkClearChart(){
   trackerGrid=null; trackerStitched=null; trackerLastChartFile=null; trkManualWidth=null; trackerSprites={}; trackerChartBuf=null; window.trkExactGrid=false; window.trkPdfLegendParsed=false; window.trkPdfLegend=null; (function(){const b=document.getElementById('trk-exact-continue'); if(b) b.style.display='none';})();
   document.getElementById('trk-chart-card').classList.remove('done');
@@ -17739,7 +19102,7 @@ async function trkMergeLegendIntoExact(file, st, card){
     renderTracker(); updateTrackerProgressUI();
   }catch(err){
     console.error(err);
-    st.style.color='#b23b3b'; st.textContent='⚠ '+err.message;
+    trkErrorPopup('legend', err.message);
   }
 }
 // Core symbol merge — legend must already be parsed (trackerLegendBuf/Glyphs set).
@@ -17818,18 +19181,12 @@ async function trkHandleLegend(file){
     if(await trkIsRasterPdf(_buf)){
       st.style.color='#b25f10'; st.textContent='⚠ Scanned / non-vector PDF detected…';
       const go = await trkConfirmRasterPdf(file.name);
-      if(!go){
-        card.classList.remove('done');
-        st.textContent='⚠ Upload cancelled — scanned/non-vector PDF. Please use the original digital PDF.';
-        return;
-      }
+      if(!go){ trkClearLegend(); return; } // user declined — modal already explained
       st.style.color=''; st.textContent='Reading legend…';
     }
     const sniff = await trkSniffPdfKind(_buf);
     if(sniff==='chart'){
-      card.classList.remove('done');
-      st.style.color='#b23b3b';
-      st.textContent='⚠ This file looks like the CHART pages — please upload it in step 1, and put the legend (colour key) here.';
+      trkErrorPopup('legend','This file looks like the CHART pages — please upload it in step 1, and put the legend (colour key) here.');
       return;
     }
     trackerLegend = await parseLegendPdf(file);
@@ -17850,8 +19207,7 @@ async function trkHandleLegend(file){
     else tryBuildTracker();
   }catch(err){
     console.error(err);
-    trackerLegend=null; card.classList.remove('done');
-    st.style.color='#b23b3b'; st.textContent='⚠ '+err.message;
+    trkErrorPopup('legend', err.message);
   }
 }
 
@@ -17930,8 +19286,7 @@ async function trkHandleChartOxs(file, preText){
     await trkExactAfterLoad(preText?'Patternly':'OXS');
   }catch(err){
     console.error(err);
-    card.classList.remove('done');
-    st.style.color='#b23b3b'; st.textContent='⚠ '+err.message;
+    trkErrorPopup('chart', err.message);
   }
 }
 
@@ -18147,8 +19502,7 @@ async function trkHandleChartPatternly(file){
     throw new Error('Not a valid .Ptly file.');
   }catch(err){
     console.error(err);
-    card.classList.remove('done');
-    st.style.color='#b23b3b'; st.textContent='⚠ '+err.message;
+    trkErrorPopup('chart', err.message);
   }
 }
 
@@ -18210,8 +19564,7 @@ async function trkHandleChartPat(file, preBuf){
     await trkExactAfterLoad(preBuf?'Patternly':'PCStitch');
   }catch(err){
     console.error(err);
-    card.classList.remove('done');
-    st.style.color='#b23b3b'; st.textContent='⚠ '+err.message;
+    trkErrorPopup('chart', err.message);
   }
 }
 
@@ -18380,21 +19733,23 @@ async function trkHandleChart(file){
     if(await trkIsRasterPdf(_buf)){
       st.style.color='#b25f10'; st.textContent='⚠ Scanned / non-vector PDF detected…';
       const go = await trkConfirmRasterPdf(file.name);
-      if(!go){
-        card.classList.remove('done');
-        st.textContent='⚠ Upload cancelled — scanned/non-vector PDF. Please use the original digital PDF.';
-        return;
-      }
+      if(!go){ trkClearChart(); return; } // user declined — modal already explained
       st.style.color=''; st.textContent='Reading chart…';
     }
     const sniff = await trkSniffPdfKind(_buf);
     if(sniff==='legend'){
-      card.classList.remove('done');
-      st.style.color='#b23b3b';
-      st.textContent='⚠ This file looks like the LEGEND (colour key) — please upload it in step 2, and put the chart pages here.';
+      trkErrorPopup('chart','This file looks like the LEGEND (colour key) — please upload it in step 2, and put the chart pages here.');
       return;
     }
     trackerGrid = await parseChartPdf(file, expectedWidth);
+    // Plausibility gate: a real chart is at least a few hundred cells. Random
+    // documents (statements, invoices…) survive the vector check and "parse"
+    // into a degenerate 1×2-style grid — catch that and say so plainly.
+    if(!trackerGrid || trackerGrid.cols<8 || trackerGrid.rows<8 || trackerGrid.cols*trackerGrid.rows<100){
+      const dims=trackerGrid?`only ${trackerGrid.cols}\u00d7${trackerGrid.rows} stitches found`:'no stitch grid found';
+      trkErrorPopup('chart', `This doesn't look like a cross-stitch chart (${dims}). Please upload the chart pages from your kit's PDF — other documents can't be tracked.`);
+      return;
+    }
     // Backstitch overlay from the vector layer — strictly additive: any failure
     // here leaves the parsed symbols exactly as they are.
     try{
@@ -18413,8 +19768,7 @@ async function trkHandleChart(file){
     tryBuildTracker();
   }catch(err){
     console.error(err);
-    card.classList.remove('done');
-    st.style.color='#b23b3b'; st.textContent='⚠ '+err.message;
+    trkErrorPopup('chart', err.message);
   }
 }
 
@@ -18553,8 +19907,438 @@ function trkConfirmRasterPdf(fileName){
 });
 
 // ─── CALCULATORS PAGE ───
+// ── THREAD COLOUR HUB ────────────────────────────────────────
+// Shared colour maths: sRGB → CIELAB (D65) and Delta E (CIE76), the same
+// approach xstitchify documents. Quality tiers: <3 Excellent, <6 Good,
+// <10 Fair, otherwise Approximate.
+function thRgbToLab(r,g,b){
+  let[R,G,B]=[r,g,b].map(v=>{ v/=255; return v>0.04045?Math.pow((v+0.055)/1.055,2.4):v/12.92; });
+  const x=(R*0.4124+G*0.3576+B*0.1805)/0.95047,
+        y=(R*0.2126+G*0.7152+B*0.0722),
+        z=(R*0.0193+G*0.1192+B*0.9505)/1.08883;
+  const f=t=>t>0.008856?Math.cbrt(t):(7.787*t+16/116);
+  const fx=f(x),fy=f(y),fz=f(z);
+  return [116*fy-16, 500*(fx-fy), 200*(fy-fz)];
+}
+function thDeltaE(l1,l2){ return Math.hypot(l1[0]-l2[0], l1[1]-l2[1], l1[2]-l2[2]); }
+function thQuality(dE){
+  if(dE<3)  return {cls:'b-exc',  icon:'✓', name:'Excellent'};
+  if(dE<6)  return {cls:'b-good', icon:'✓', name:'Good'};
+  if(dE<10) return {cls:'b-fair', icon:'≈', name:'Fair'};
+  return {cls:'b-appr', icon:'~', name:'Approx'};
+}
+function thPal(brand){ return PALETTES[brand]; }
+const TH_BRANDS=[['lucas','Luca·S'],['dmc','DMC'],['anchor','Anchor'],['cosmo','Cosmo'],['madeira','Madeira']];
+function thBrandCode(brand,c){ // display code from a palette entry
+  if(c.sku){ const m=c.sku.match(/^(?:Luca-S|DMC|Anchor|Cosmo|Madeira)[ -](.+)$/i); if(m) return m[1]; }
+  return c.label||'?';
+}
+function thNearest(brand, lab){
+  const cols=thPal(brand).colours;
+  let best=null, bestD=1e9;
+  for(let i=0;i<cols.length;i++){
+    const d=thDeltaE(lab, thRgbToLab(cols[i].r,cols[i].g,cols[i].b));
+    if(d<bestD){ bestD=d; best=cols[i]; }
+  }
+  return {c:best, dE:bestD};
+}
+function thFindMatches(){
+  const hexEl=document.getElementById('th-hex');
+  let hex=(hexEl.value||'').trim();
+  if(!hex.startsWith('#')) hex='#'+hex;
+  if(!/^#[0-9a-fA-F]{6}$/.test(hex)){ hexEl.style.borderColor='#c0392b'; return; }
+  hexEl.style.borderColor='#eadde1';
+  hexEl.value=hex.toUpperCase();
+  document.getElementById('th-colour').value=hex.toLowerCase();
+  const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
+  const lab=thRgbToLab(r,g,b);
+  const out=document.getElementById('th-match-results');
+  out.innerHTML='';
+  TH_BRANDS.forEach(([brand,name])=>{
+    const {c,dE}=thNearest(brand, lab);
+    if(!c) return;
+    const q=thQuality(dE);
+    const card=document.createElement('div');
+    card.className='th-mcard';
+    card.innerHTML=`<div class="th-mcard-sw" style="background:rgb(${c.r},${c.g},${c.b})"></div>
+      <div class="th-mcard-info">
+        <div class="th-mcard-brand">${name}</div>
+        <div class="th-mcard-code">${name} ${thBrandCode(brand,c)}</div>
+        <span class="th-badge ${q.cls}">${q.icon} ${q.name} · ΔE ${dE.toFixed(1)}</span>
+      </div>`;
+    out.appendChild(card);
+  });
+}
+// ── Match from a Photo: dominant shades via k-means in Lab space ──
+let _thPhotoPix=null; // cached [[L,a,b,r,g,b],...] from the last upload
+function thPhotoExtract(k){
+  const px=_thPhotoPix;
+  if(!px || !px.length) return [];
+  // init centroids spread across the pixel list, then a few Lloyd iterations
+  let cents=[]; for(let i=0;i<k;i++) cents.push(px[Math.floor(i*px.length/k)].slice(0,3));
+  let assign=new Array(px.length).fill(0);
+  for(let it=0; it<8; it++){
+    for(let i=0;i<px.length;i++){
+      let bd=1e9,bj=0;
+      for(let j=0;j<k;j++){
+        const d=(px[i][0]-cents[j][0])**2+(px[i][1]-cents[j][1])**2+(px[i][2]-cents[j][2])**2;
+        if(d<bd){bd=d;bj=j;}
+      }
+      assign[i]=bj;
+    }
+    const sum=Array.from({length:k},()=>[0,0,0,0]);
+    for(let i=0;i<px.length;i++){ const a=sum[assign[i]]; a[0]+=px[i][0]; a[1]+=px[i][1]; a[2]+=px[i][2]; a[3]++; }
+    for(let j=0;j<k;j++) if(sum[j][3]) cents[j]=[sum[j][0]/sum[j][3], sum[j][1]/sum[j][3], sum[j][2]/sum[j][3]];
+  }
+  // average true RGB per cluster + weight, drop empties, sort by dominance
+  const agg=Array.from({length:k},()=>[0,0,0,0]);
+  for(let i=0;i<px.length;i++){ const a=agg[assign[i]]; a[0]+=px[i][3]; a[1]+=px[i][4]; a[2]+=px[i][5]; a[3]++; }
+  return agg.filter(a=>a[3]>0)
+    .map(a=>({r:Math.round(a[0]/a[3]), g:Math.round(a[1]/a[3]), b:Math.round(a[2]/a[3]), w:a[3]}))
+    .sort((a,b)=>b.w-a.w);
+}
+let _thPhotoMatches=[]; // [{r,g,b, brand, code, cIdx}] for the add button
+function thPhotoRender(){
+  const out=document.getElementById('th-photo-results');
+  const addBtn=document.getElementById('th-photo-add');
+  out.innerHTML=''; _thPhotoMatches=[];
+  if(!_thPhotoPix){ addBtn.style.display='none'; return; }
+  const brand=document.getElementById('th-photo-brand').value;
+  const bName=(TH_BRANDS.find(b=>b[0]===brand)||['','?'])[1];
+  const k=+document.getElementById('th-photo-count').value||5;
+  const shades=thPhotoExtract(k);
+  const seen=new Set();
+  shades.forEach(sh=>{
+    const {c,dE}=thNearest(brand, thRgbToLab(sh.r,sh.g,sh.b));
+    if(!c) return;
+    const code=thBrandCode(brand,c);
+    if(seen.has(code)) return; // two shades → same thread: show once
+    seen.add(code);
+    const cIdx=thPal(brand).colours.indexOf(c);
+    _thPhotoMatches.push({brand, code, cIdx});
+    const q=thQuality(dE);
+    const row=document.createElement('div');
+    row.className='th-prow';
+    row.innerHTML=`<div class="th-prow-src" style="background:rgb(${sh.r},${sh.g},${sh.b})"></div>
+      <span class="th-prow-arrow">→</span>
+      <div class="th-prow-sw" style="background:rgb(${c.r},${c.g},${c.b})"></div>
+      <div style="min-width:0;flex:1">
+        <div class="th-prow-code">${bName} ${code}</div>
+        <span class="th-badge ${q.cls}" style="margin-top:.1rem">${q.icon} ${q.name} · ΔE ${dE.toFixed(1)}</span>
+      </div>`;
+    out.appendChild(row);
+  });
+  addBtn.style.display=_thPhotoMatches.length?'block':'none';
+}
+function thPhotoMsg(html){ document.getElementById('th-photo-results').innerHTML=`<p class="th-muted" style="margin:.2rem 0">${html}</p>`; }
+function thPhotoLoad(file){
+  if(!file){ thPhotoMsg('No file received — please try again.'); return; }
+  // Accept by MIME OR extension: drags from other apps and some phone photos
+  // arrive with an empty type, which used to fail silently.
+  const okType=(file.type||'').startsWith('image/');
+  const okExt=/\.(jpe?g|png|gif|webp|bmp|avif|heic|heif)$/i.test(file.name||'');
+  if(!okType && !okExt){ thPhotoMsg('⚠️ That doesn\u2019t look like an image — please choose a JPG or PNG.'); return; }
+  thPhotoMsg('⏳ Analysing photo\u2026');
+  document.getElementById('th-photo-add').style.display='none';
+  // FileReader → data: URL, same as the editor's photo upload — blob: object
+  // URLs are blocked by some embedding sites' Content-Security-Policy
+  // (evidence: a plain JPG hit img.onerror inside the live iframe).
+  const reader=new FileReader();
+  reader.onerror=()=>thPhotoMsg('⚠️ Couldn\u2019t read the file from disk — please try again.');
+  reader.onload=()=>{
+  const url=reader.result;
+  const img=new Image();
+  img.onerror=()=>{
+    // Browsers outside Safari can't decode HEIC/HEIF (default iPhone format)
+    thPhotoMsg('⚠️ Your browser couldn\u2019t read this image'+(/\.hei[cf]$/i.test(file.name||'')?' \u2014 iPhone HEIC photos aren\u2019t supported here. Convert it to JPG (or change the iPhone camera setting to \u201cMost Compatible\u201d) and try again.':'. Please try a JPG or PNG.'));
+  };
+  img.onload=()=>{
+    try{
+      const thumb=document.getElementById('th-photo-thumb');
+      thumb.src=url; thumb.style.display='block';
+      // downscale for speed; skip transparent + collect Lab+RGB per pixel
+      const MAX=72, sc=Math.min(1, MAX/Math.max(img.naturalWidth,img.naturalHeight));
+      const w=Math.max(1,Math.round(img.naturalWidth*sc)), h=Math.max(1,Math.round(img.naturalHeight*sc));
+      const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+      const cx=cv.getContext('2d'); cx.drawImage(img,0,0,w,h);
+      const d=cx.getImageData(0,0,w,h).data;
+      const px=[];
+      for(let i=0;i<d.length;i+=4){
+        if(d[i+3]<128) continue;
+        const lab=thRgbToLab(d[i],d[i+1],d[i+2]);
+        px.push([lab[0],lab[1],lab[2], d[i],d[i+1],d[i+2]]);
+      }
+      if(!px.length){ thPhotoMsg('⚠️ The image appears to be fully transparent.'); return; }
+      _thPhotoPix=px;
+      thPhotoRender();
+    }catch(err){
+      thPhotoMsg('⚠️ Couldn\u2019t analyse this image ('+ (err&&err.message||'unknown error') +'). Please try a JPG or PNG.');
+    }
+  };
+  img.src=url;
+  };
+  reader.readAsDataURL(file);
+}
+function thPhotoAddToEditor(){
+  if(!_thPhotoMatches.length) return;
+  // Add nearest threads in the editor's CURRENT brand so codes stay valid —
+  // if the hub brand differs, re-match each thread colour into that brand.
+  let added=0;
+  _thPhotoMatches.forEach(m=>{
+    let idx=m.cIdx, brand=m.brand;
+    if(brand!==currentBrand){
+      const src=thPal(brand).colours[m.cIdx];
+      const {c}=thNearest(currentBrand, thRgbToLab(src.r,src.g,src.b));
+      idx=PALETTES[currentBrand].colours.indexOf(c);
+    }
+    if(idx>=0 && !workingPalette.has(idx)){ workingPalette.add(idx); added++; }
+  });
+  if(typeof buildWorkingPalette==='function') buildWorkingPalette();
+  toast(added
+    ? `➕ Added ${added} ${PALETTES[currentBrand].name} thread${added!==1?'s':''} to your working palette — open the editor to stitch with them`
+    : 'These threads are already in your working palette');
+}
+
+// ── Conversion charts: every source colour → nearest in target brand ──
+const _thLabCache={};
+function thBrandLabs(brand){
+  if(_thLabCache[brand]) return _thLabCache[brand];
+  return _thLabCache[brand]=thPal(brand).colours.map(c=>thRgbToLab(c.r,c.g,c.b));
+}
+const _thChartCache={};
+function thBuildChart(src,dst){
+  const key=src+'_'+dst;
+  if(_thChartCache[key]) return _thChartCache[key];
+  const S=thPal(src).colours, D=thPal(dst).colours;
+  const sl=thBrandLabs(src), dl=thBrandLabs(dst);
+  const rows=S.map((sc,i)=>{
+    let bd=1e9,bj=0;
+    for(let j=0;j<D.length;j++){ const d=thDeltaE(sl[i],dl[j]); if(d<bd){bd=d;bj=j;} }
+    return {s:sc, d:D[bj], dE:bd, sCode:thBrandCode(src,sc), dCode:thBrandCode(dst,D[bj])};
+  });
+  // numeric-aware source-code order
+  rows.sort((a,b)=>a.sCode.localeCompare(b.sCode,undefined,{numeric:true}));
+  return _thChartCache[key]=rows;
+}
+// Colour family classification (HSL buckets, greys handled first)
+function thFamily(c){
+  const r=c.r/255,g=c.g/255,b=c.b/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2;
+  const sat=mx===mn?0:(mx-mn)/(1-Math.abs(2*l-1));
+  if(sat<0.13){
+    if(l>0.86) return 'white';
+    if(l<0.16) return 'black';
+    return 'gray';
+  }
+  let h=mx===r?((g-b)/(mx-mn))%6:mx===g?( (b-r)/(mx-mn))+2:((r-g)/(mx-mn))+4;
+  h=(h*60+360)%360;
+  if(h>=15&&h<45&&l<0.42) return 'brown';
+  if(h<15||h>=345) return 'red';
+  if(h<45)  return 'orange';
+  if(h<70)  return 'yellow';
+  if(h<165) return 'green';
+  if(h<255) return 'blue';
+  if(h<300) return 'purple';
+  return 'pink';
+}
+function thHue(c){
+  const r=c.r/255,g=c.g/255,b=c.b/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b);
+  if(mx===mn) return -1; // greys first in colour sort
+  let h=mx===r?((g-b)/(mx-mn))%6:mx===g?((b-r)/(mx-mn))+2:((r-g)/(mx-mn))+4;
+  return (h*60+360)%360;
+}
+// Chart page state
+let _thcRows=[], _thcSrc='', _thcDst='';
+let _thcSort='code', _thcQual='all', _thcFam='all';
+function thcRender(){
+  const box=document.getElementById('thc-rows');
+  const f=(document.getElementById('thc-search').value||'').trim().toLowerCase();
+  let rows=_thcRows.filter(r=>{
+    if(f && !r.sCode.toLowerCase().includes(f) && !r.dCode.toLowerCase().includes(f)) return false;
+    if(_thcQual!=='all' && thQuality(r.dE).cls!==_thcQual) return false;
+    if(_thcFam!=='all' && thFamily(r.s)!==_thcFam) return false;
+    return true;
+  });
+  if(_thcSort==='colour') rows=rows.slice().sort((a,b)=>thHue(a.s)-thHue(b.s));
+  document.getElementById('thc-count').textContent=`${rows.length} of ${_thcRows.length} matches shown`;
+  box.innerHTML='';
+  const frag=document.createDocumentFragment();
+  rows.forEach(r=>{
+    const q=thQuality(r.dE);
+    const card=document.createElement('div');
+    card.className='thcv-card';
+    card.innerHTML=`<div class="thcv-half">
+        <div class="thcv-sw" style="background:rgb(${r.s.r},${r.s.g},${r.s.b})"></div>
+        <div class="thcv-code">${r.sCode}</div>
+      </div>
+      <span class="thcv-arrow">→</span>
+      <div class="thcv-half">
+        <div class="thcv-sw" style="background:rgb(${r.d.r},${r.d.g},${r.d.b})"></div>
+        <div class="thcv-code">${r.dCode}</div>
+      </div>
+      <div class="thcv-badge ${q.cls}"><span style="font-size:.85rem">${q.icon}</span>${q.name}<span style="font-weight:600;opacity:.8">ΔE ${r.dE.toFixed(1)}</span></div>`;
+    frag.appendChild(card);
+  });
+  box.appendChild(frag);
+  if(!rows.length) box.innerHTML='<div style="font-size:.8rem;opacity:.7;padding:.5rem 0;grid-column:1/-1">No colours match these filters.</div>';
+}
+function thcSetChips(groupId, val){
+  document.querySelectorAll('#'+groupId+' .thc-chip').forEach(ch=>ch.classList.toggle('active', ch.dataset.v===val));
+}
+function thOpenChart(src,dst,keepFilters){
+  const name=b=>(TH_BRANDS.find(x=>x[0]===b)||['','?'])[1];
+  _thcSrc=src; _thcDst=dst;
+  _thcRows=thBuildChart(src,dst);
+  if(!keepFilters){
+    _thcSort='code'; _thcQual='all'; _thcFam='all';
+    thcSetChips('thc-sort-chips','code'); thcSetChips('thc-qual-chips','all'); thcSetChips('thc-fam-chips','all');
+    document.getElementById('thc-search').value='';
+  }
+  // One page per brand PAIR; the direction chips flip source/target in place
+  // (filters survive the flip so "blues, Good quality" stays applied).
+  document.getElementById('thc-title').textContent=`${name(src)} & ${name(dst)} Conversion Chart`;
+  document.getElementById('thc-crumb').textContent=`${name(src)} & ${name(dst)}`;
+  document.getElementById('thc-sub').textContent=`${_thcRows.length} ${name(src)} colours matched to their closest ${name(dst)} thread — Delta E colour distance (CIE76).`;
+  document.getElementById('thc-head-src').textContent=name(src);
+  document.getElementById('thc-head-dst').textContent=name(dst);
+  const dir=document.getElementById('thc-dir-chips');
+  dir.innerHTML='';
+  [[src,dst,true],[dst,src,false]].forEach(([a,b,active])=>{
+    const btn=document.createElement('button');
+    btn.className='thc-chip'+(active?' active':'');
+    btn.textContent=`${name(a)} → ${name(b)}`;
+    if(!active) btn.addEventListener('click',()=>thOpenChart(a,b,true));
+    dir.appendChild(btn);
+  });
+  thcRender();
+  document.getElementById('th-hub').style.display='none';
+  document.getElementById('th-chart-view').style.display='block';
+  if(!keepFilters) window.scrollTo(0,0);
+}
+function thxOpen(){
+  const a=document.getElementById('thx-a').value, b=document.getElementById('thx-b').value;
+  if(a===b){ toast('Pick two different brands'); return; }
+  thOpenChart(a,b);
+}
+function thcBack(){
+  document.getElementById('th-chart-view').style.display='none';
+  document.getElementById('th-hub').style.display='block';
+  window.scrollTo(0,0);
+}
+(function(){
+  if(!document.getElementById('thc-search')) return;
+  document.getElementById('thc-search').addEventListener('input', thcRender);
+  const wire=(groupId, setter)=>{
+    document.querySelectorAll('#'+groupId+' .thc-chip').forEach(ch=>{
+      ch.addEventListener('click',()=>{ setter(ch.dataset.v); thcSetChips(groupId, ch.dataset.v); thcRender(); });
+    });
+  };
+  wire('thc-sort-chips', v=>_thcSort=v);
+  wire('thc-qual-chips', v=>_thcQual=v);
+  wire('thc-fam-chips',  v=>_thcFam=v);
+})();
+
+// ── Browse by brand ──
+let _thbBrand='lucas', _thbSort='code', _thbFam='all';
+function thbRender(){
+  const grid=document.getElementById('thb-grid');
+  const f=(document.getElementById('thb-search').value||'').trim().toLowerCase();
+  const cols=thPal(_thbBrand).colours;
+  let list=cols.map((c,i)=>({c, code:thBrandCode(_thbBrand,c)}))
+    .filter(x=>!f || x.code.toLowerCase().includes(f));
+  if(_thbFam!=='all') list=list.filter(x=>thFamily(x.c)===_thbFam);
+  if(_thbSort==='code') list.sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));
+  else list.sort((a,b)=>thHue(a.c)-thHue(b.c));
+  document.getElementById('thb-count').textContent=`${list.length} of ${cols.length} colours shown`;
+  grid.innerHTML='';
+  const frag=document.createDocumentFragment();
+  list.forEach(x=>{
+    const card=document.createElement('div');
+    card.className='thbv-card';
+    card.title=`${x.code}${x.c.name?' · '+x.c.name:''} — tap to match in other brands`;
+    card.innerHTML=`<div class="thbv-sw" style="background:rgb(${x.c.r},${x.c.g},${x.c.b})"></div><div class="thbv-code">${x.code}</div>`;
+    card.addEventListener('click',()=>{
+      // hand the colour to the matcher and jump back to the hub
+      const hex='#'+[x.c.r,x.c.g,x.c.b].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+      document.getElementById('th-hex').value=hex;
+      thFindMatches();
+      thbBack();
+      document.getElementById('th-match-card').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+    frag.appendChild(card);
+  });
+  grid.appendChild(frag);
+  if(!list.length) grid.innerHTML='<div style="font-size:.8rem;opacity:.7;padding:.5rem 0;grid-column:1/-1">No colours match these filters.</div>';
+}
+function thOpenBrowse(brand){
+  const name=b=>(TH_BRANDS.find(x=>x[0]===b)||['','?'])[1];
+  _thbBrand=brand; _thbSort='code'; _thbFam='all';
+  thcSetChips('thb-sort-chips','code'); thcSetChips('thb-fam-chips','all');
+  document.getElementById('thb-search').value='';
+  document.getElementById('thb-title').textContent=`${name(brand)} Colours`;
+  document.getElementById('thb-crumb').textContent=`${name(brand)} Colours`;
+  thbRender();
+  document.getElementById('th-hub').style.display='none';
+  document.getElementById('th-chart-view').style.display='none';
+  document.getElementById('th-browse-view').style.display='block';
+  window.scrollTo(0,0);
+}
+function thbBack(){
+  document.getElementById('th-browse-view').style.display='none';
+  document.getElementById('th-hub').style.display='block';
+  window.scrollTo(0,0);
+}
+(function(){
+  if(!document.getElementById('thb-search')) return;
+  document.getElementById('thb-search').addEventListener('input', thbRender);
+  const wire=(groupId, setter)=>{
+    document.querySelectorAll('#'+groupId+' .thc-chip').forEach(ch=>{
+      ch.addEventListener('click',()=>{ setter(ch.dataset.v); thcSetChips(groupId, ch.dataset.v); thbRender(); });
+    });
+  };
+  wire('thb-sort-chips', v=>_thbSort=v);
+  wire('thb-fam-chips',  v=>_thbFam=v);
+  // brand card counts
+  TH_BRANDS.forEach(([b])=>{
+    const el=document.getElementById('th-bc-'+b);
+    if(el && thPal(b)) el.textContent=`${thPal(b).colours.length} colours`;
+  });
+})();
+
+let _thWired=false;
+function thInit(){
+  if(_thWired) return;
+  _thWired=true;
+  document.getElementById('th-find').addEventListener('click', thFindMatches);
+  document.getElementById('th-colour').addEventListener('input', function(){
+    document.getElementById('th-hex').value=this.value.toUpperCase();
+    thFindMatches();
+  });
+  document.getElementById('th-hex').addEventListener('keydown', e=>{ if(e.key==='Enter') thFindMatches(); });
+  document.getElementById('th-photo-input').addEventListener('change', function(){ thPhotoLoad(this.files[0]); this.value=''; });
+  document.getElementById('th-photo-brand').addEventListener('change', thPhotoRender);
+  document.getElementById('th-photo-count').addEventListener('change', thPhotoRender);
+  document.getElementById('th-photo-add').addEventListener('click', thPhotoAddToEditor);
+  const drop=document.getElementById('th-photo-drop');
+  drop.addEventListener('dragover', e=>{ e.preventDefault(); drop.style.borderColor='var(--accent,#8B1A2B)'; });
+  drop.addEventListener('dragleave', ()=>{ drop.style.borderColor='#e2cdd3'; });
+  drop.addEventListener('drop', e=>{ e.preventDefault(); drop.style.borderColor='#e2cdd3'; thPhotoLoad(e.dataTransfer.files[0]); });
+  thFindMatches(); // initial demo colour
+}
+
+function openThreads(){
+  document.body.classList.remove('app-mode','projects-mode','calc-mode','tracker-mode');
+  document.body.classList.add('threads-mode');
+  const cv=document.getElementById('th-chart-view'), bv=document.getElementById('th-browse-view'), hub=document.getElementById('th-hub');
+  if(cv&&hub){ cv.style.display='none'; if(bv) bv.style.display='none'; hub.style.display='block'; } // always land on the hub
+  window.scrollTo(0,0);
+  const img=document.getElementById('threads-logo-img'), src=document.getElementById('lp-logo-img');
+  if(img&&src&&!img.src) img.src=src.src;
+  if(typeof thInit==='function') thInit();
+}
 function openCalculators(tab){
-  document.body.classList.remove('app-mode','projects-mode','tracker-mode');
+  document.body.classList.remove('app-mode','projects-mode','tracker-mode','threads-mode');
   document.body.classList.add('calc-mode');
   calcShowTab(tab||'fabric');
   window.scrollTo(0,0);
@@ -18815,6 +20599,7 @@ function lpMmAction(what){
   else if(what==='tracker'){ trackerNav(inApp); }
   else if(what==='ptlyconv'){ ptlyOpenConverter(); }
   else if(what==='fabric'||what==='time'||what==='thread'){ inApp ? edNav(what) : openCalculators(what); }
+  else if(what==='threads'){ inApp ? pjGuardedLeave(()=>openThreads()) : openThreads(); }
 }
 function lpMmNav(hash){
   lpCloseMenu();
@@ -19002,9 +20787,35 @@ function pjMakeQrPattern(url){
   document.getElementById('pj-oxs-input').addEventListener('change',function(){
     const f=this.files[0]; this.value='';
     if(!f) return;
-    if(/\.pat$/i.test(f.name)) pjImportPatFile(f); else pjImportOxsFile(f);
+    if(/\.(ptly|patternly)$/i.test(f.name)) pjImportPtlyFile(f);
+    else if(/\.pat$/i.test(f.name)) pjImportPatFile(f);
+    else pjImportOxsFile(f);
   });
 })();
+// ── Patternly .Ptly import: unwrap, then route to the inner format ──
+function pjImportPtlyFile(f){
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const un=ptnlyUnwrap(rd.result);
+      if(un){
+        if(un.format===PTNLY_FMT_PAT){ pjLoadPatIntoEditor(pjParsePatData(un.data), f.name); return; }
+        if(un.format===PTNLY_FMT_OXS){
+          const oxs=new File([un.data], f.name.replace(/\.\w+$/,'')+'.oxs', {type:'application/xml'});
+          pjImportOxsFile(oxs); return;
+        }
+        throw new Error('Unknown Patternly inner format.');
+      }
+      // transition courtesy: a renamed plain .pat / OXS still opens
+      if(ptnlyLooksLikeRawPat(rd.result)){ pjLoadPatIntoEditor(pjParsePatData(rd.result), f.name); return; }
+      const head=new TextDecoder().decode(new Uint8Array(rd.result,0,Math.min(200,rd.result.byteLength)));
+      if(/<\?xml|<chart/i.test(head)){ pjImportOxsFile(new File([rd.result], f.name.replace(/\.\w+$/,'')+'.oxs')); return; }
+      throw new Error('Not a Patternly file — it may be corrupt.');
+    }catch(err){ console.error(err); toast('⚠ '+err.message); }
+  };
+  rd.onerror=()=>toast('⚠ Could not read the file');
+  rd.readAsArrayBuffer(f);
+}
 // ── PCStitch .pat import (PCStitch 5 format) ──
 // Format layout reverse-engineered by the KXStitch project (documented in its
 // PCStitch reader); this is an independent implementation of that layout.
