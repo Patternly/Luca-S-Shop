@@ -1,9 +1,13 @@
 # Luca-S (or HobbyJobby) shopping app for iPhone. Runs on GitHub's Mac machines, so no Mac is needed.
-# Actions tab → "iOS app" → Run workflow. It builds the app, signs it with the App Store Connect API key
+# Runs by itself on every push to main that changes the app (Luca-S, uploads to TestFlight),
+# or by hand: Actions tab → "iOS app" → Run workflow. It builds the app, signs it with the App Store Connect API key
 # and uploads it to App Store Connect (TestFlight first, then it can be submitted for review).
 # Repository secrets (Settings → Secrets and variables → Actions): ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8.
 name: iOS app
 on:
+  push:
+    branches: [main]
+    paths: ["src/**", "assets/**", "app.config.ts", "package.json", "package-lock.json", "build/ExportOptions.plist", ".github/workflows/ios.yml"]
   workflow_dispatch:
     inputs:
       brand:
@@ -16,11 +20,12 @@ on:
         type: boolean
         default: true
 concurrency:
-  group: ios-${{ inputs.brand }}
+  group: ios-${{ inputs.brand || 'luca-s' }}
   cancel-in-progress: true
 env:
   APPLE_TEAM_ID: 466D5X6AYU
-  EXPO_PUBLIC_BRAND: ${{ inputs.brand }}
+  EXPO_PUBLIC_BRAND: ${{ inputs.brand || 'luca-s' }}
+  UPLOAD: ${{ github.event_name == 'push' || inputs.upload }}
 jobs:
   build:
     runs-on: macos-15
@@ -36,7 +41,7 @@ jobs:
           export BUILD_NUMBER=$(( 100 + ${{ github.run_number }} ))
           CI=1 npx expo prebuild -p ios --clean
       - name: Compile check (simulator, unsigned)
-        if: ${{ !inputs.upload }}
+        if: ${{ env.UPLOAD != 'true' }}
         working-directory: ios
         run: |
           set -o pipefail
@@ -45,7 +50,7 @@ jobs:
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build | tail -n 60
       - name: Archive and upload to App Store Connect
-        if: ${{ inputs.upload }}
+        if: ${{ env.UPLOAD == 'true' }}
         working-directory: ios
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
