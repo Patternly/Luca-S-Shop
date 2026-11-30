@@ -1,0 +1,64 @@
+# Android app (Play Store bundle). Actions tab → "Android app" → Run workflow.
+# Builds the .aab, signs it with the upload key (see android-key.yml) and attaches it to the run
+# as "android-bundle", ready to upload in Play Console.
+# Needs repository secret ANDROID_KEY_PASSWORD.
+name: Android app
+on:
+  workflow_dispatch:
+    inputs:
+      brand:
+        description: Which shop
+        type: choice
+        options: [luca-s, hobbyjobby]
+        default: luca-s
+      version_code:
+        description: Version code (must be higher than the last one on Play; empty = 1000 + run number)
+        type: string
+        default: ''
+concurrency:
+  group: android-${{ inputs.brand }}
+  cancel-in-progress: true
+env:
+  EXPO_PUBLIC_BRAND: ${{ inputs.brand }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm ci
+      - name: Generate the Android project
+        run: |
+          VC="${{ inputs.version_code }}"; [ -z "$VC" ] && VC=$(( 1000 + ${{ github.run_number }} ))
+          echo "ANDROID_VERSION_CODE=$VC" >> "$GITHUB_ENV"
+          echo "BUILD_NUMBER=$VC" >> "$GITHUB_ENV"
+          ANDROID_VERSION_CODE=$VC BUILD_NUMBER=$VC CI=1 npx expo prebuild -p android --clean
+      - name: Build bundle
+        working-directory: android
+        run: ./gradlew :app:bundleRelease --no-daemon
+      - name: Sign with the upload key
+        env:
+          PW: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          BRAND: ${{ inputs.brand }}
+        run: |
+          set -e
+          ENC="build/android/$BRAND-upload.keystore.enc"
+          [ -f "$ENC" ] || { echo "No upload key yet: run the 'Android upload key' workflow first"; exit 1; }
+          [ -n "$PW" ] || { echo "Missing repository secret ANDROID_KEY_PASSWORD"; exit 1; }
+          KS="$RUNNER_TEMP/upload.keystore"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in "$ENC" -out "$KS" -pass env:PW
+          OUT="$RUNNER_TEMP/$BRAND-$ANDROID_VERSION_CODE.aab"
+          cp android/app/build/outputs/bundle/release/app-release.aab "$OUT"
+          zip -q -d "$OUT" 'META-INF/*' || true
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore "$KS" -storepass "$PW" "$OUT" upload
+          jarsigner -verify "$OUT" | tail -n 2
+          rm -f "$KS"
+          echo "AAB=$OUT" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-bundle
+          path: ${{ env.AAB }}

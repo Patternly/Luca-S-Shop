@@ -29,3 +29,15 @@ One-time setup, done by the account holder:
 3. Never paste these into chat.
 
 Apple team 466D5X6AYU. Bundle IDs: `com.lucas.shop` (Luca-S), `com.hobbyjobby.shop` (HobbyJobby). Build numbers are 100 + the workflow run number.
+
+## Android build (Google Play)
+
+Luca-S updates its existing Play listing, package `co.shopney.lucasokwizapp` (first published with Shopney). Play App Signing is on ("Releases signed by Play"), so Google holds the app signing key and we only need our own upload key.
+
+One-time setup:
+
+1. Repository → Settings → Secrets and variables → Actions → New repository secret `ANDROID_KEY_PASSWORD`: a long password (at least 16 characters) from your password manager. Keep a copy in the password manager.
+2. Actions → **Android upload key** → Run workflow (luca-s). It creates the key on GitHub's machine, saves it in `build/android/` encrypted with that password, and saves the public certificate `build/android/luca-s-upload-certificate.pem`.
+3. Play Console → Test and release → App integrity → Play app signing → **Request upload key reset**, and upload that .pem file. Google takes a few days to approve.
+
+Each release: Actions → **Android app** → Run workflow. Download "android-bundle" from the run and upload the .aab in Play Console. The version code must be higher than the last one on Play.

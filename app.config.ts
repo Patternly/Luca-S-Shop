@@ -2,9 +2,11 @@ import type { ExpoConfig } from 'expo/config';
 
 // One codebase, one app per shop. Build with EXPO_PUBLIC_BRAND=hobbyjobby or EXPO_PUBLIC_BRAND=luca-s.
 const BRAND = process.env.EXPO_PUBLIC_BRAND ?? 'luca-s';
-const APPS: Record<string, { name: string; slug: string; id: string; bg: string }> = {
+// android: the Play Store package. Luca-S keeps the package of its existing Play listing (first made with Shopney),
+// so current users get this app as an update.
+const APPS: Record<string, { name: string; slug: string; id: string; android?: string; bg: string }> = {
   hobbyjobby: { name: 'HobbyJobby', slug: 'hobbyjobby', id: 'com.hobbyjobby.shop', bg: '#FFF8EA' },
-  'luca-s': { name: 'Luca-S', slug: 'luca-s', id: 'com.lucas.shop', bg: '#fbf8f3' },
+  'luca-s': { name: 'Luca-S', slug: 'luca-s', id: 'com.lucas.shop', android: 'co.shopney.lucasokwizapp', bg: '#fbf8f3' },
 };
 const a = APPS[BRAND] ?? APPS['luca-s'];
 
@@ -24,8 +26,9 @@ const config: ExpoConfig = {
     infoPlist: { ITSAppUsesNonExemptEncryption: false },
   },
   android: {
-    package: a.id.replace(/-/g, ''),
-    versionCode: Number(process.env.BUILD_NUMBER ?? 1),
+    package: a.android ?? a.id,
+    // Must be higher than any version already on Play; ANDROID_VERSION_CODE overrides it.
+    versionCode: Number(process.env.ANDROID_VERSION_CODE ?? process.env.BUILD_NUMBER ?? 1),
     adaptiveIcon: { backgroundColor: a.bg, foregroundImage: './assets/android-icon-foreground.png', backgroundImage: './assets/android-icon-background.png', monochromeImage: './assets/android-icon-monochrome.png' },
   },
   web: { favicon: './assets/favicon.png' },
