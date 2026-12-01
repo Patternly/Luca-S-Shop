@@ -21,7 +21,7 @@ GitHub → Actions → **iOS app** → Run workflow (choose the shop). It builds
 
 One-time setup, done by the account holder:
 
-1. App Store Connect → Users and Access → Integrations → App Store Connect API → Team Keys → **+**. Name "Shop App", access **App Manager**. Download the .p8 file (only downloadable once).
+1. App Store Connect → Users and Access → Integrations → App Store Connect API → Team Keys → **+**. Name "Shop App Admin", access **Admin** (App Manager can't create the cloud distribution certificate the build signs with). Download the .p8 file (only downloadable once).
 2. This repository → Settings → Secrets and variables → Actions → New repository secret, three times:
    - `ASC_KEY_ID`: the Key ID shown next to the key
    - `ASC_ISSUER_ID`: the Issuer ID shown above the keys list
