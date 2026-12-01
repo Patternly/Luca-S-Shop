@@ -10,7 +10,7 @@ import { loadShades, shadeNumber } from '../shopify/shades';
 import type { Product, Shade } from '../shopify/types';
 import { useTheme } from '../theme/theme';
 import { Icon } from './Icon';
-import { Btn, Chip, Loading, Problem, Sheet, T, shadow } from './ui';
+import { Btn, Chip, Loading, Problem, Sheet, T } from './ui';
 
 const RANGES: Record<string, { l: string; n: string[] }[]> = require('../brands/data/thread-ranges.json');
 
@@ -31,6 +31,7 @@ export function ShadePicker({ product, preselect, header }: { product: Product; 
   const [range, setRange] = useState('All');
   const [size, setSize] = useState<'S' | 'M' | 'L'>('M');
   const [paste, setPaste] = useState<string | null>(null);
+  const [showList, setList] = useState(false);
 
   useEffect(() => {
     let on = true;
@@ -137,30 +138,42 @@ export function ShadePicker({ product, preselect, header }: { product: Product; 
       ListEmptyComponent={shades && !err ? <T heavy soft style={{ textAlign: 'center', padding: 40 }}>No colour with that number</T> : undefined}
     />
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: c.bar, borderTopWidth: 1, borderColor: c.line, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, gap: 8 }}>
-        {picked.length > 0 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingBottom: 6 }}>
-            {picked.map(([id, n]) => {
-              const s = byId.get(id);
-              return (
-                <View key={id} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: c.card, borderRadius: 99, padding: 4, ...shadow(c) }}>
-                  {s?.tiny || s?.image ? <Image source={s.tiny ?? img(s.image, 28)} style={{ width: 28, height: 28, borderRadius: 14 }} /> : null}
-                  <T heavy size={13} style={{ minWidth: 30 }}>{s ? shadeNumber(s.label) : ''}</T>
-                  <Pressable accessibilityLabel="One less" onPress={() => bump(id, -1)} style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: c.tint, alignItems: 'center', justifyContent: 'center' }}><Icon name="minus" size={14} color={c.ink} stroke={2.6} /></Pressable>
-                  <T heavy size={13}>{n}</T>
-                  <Pressable accessibilityLabel="One more" onPress={() => bump(id, 1)} style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: c.tint, alignItems: 'center', justifyContent: 'center' }}><Icon name="plus" size={14} color={c.ink} stroke={2.6} /></Pressable>
-                </View>
-              );
-            })}
-          </ScrollView>
-        )}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingBottom: bottom }}>
-          <View style={{ flex: 1 }}>
-            <T heavy size={15}>{picked.length ? `${picked.length} colours · ${skeins} skeins · ${money(total)}` : 'No colours picked yet'}</T>
-            <T bold soft size={12.5}>Tap colours to pick them</T>
-          </View>
+          <Pressable style={{ flex: 1 }} disabled={!picked.length} onPress={() => setList(true)} accessibilityRole="button"
+            accessibilityLabel={picked.length ? `See your ${picked.length} picked colours` : 'No colours picked yet'}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <T heavy size={15}>{picked.length ? `${picked.length} colours · ${skeins} skeins · ${money(total)}` : 'No colours picked yet'}</T>
+              {picked.length > 0 && <Icon name="up" size={16} color={c.ink} stroke={2.6} />}
+            </View>
+            <T bold soft size={12.5}>{picked.length ? 'Tap to see and change them' : 'Tap colours to pick them'}</T>
+          </Pressable>
           <Btn label="Add to basket" disabled={!picked.length} busy={cart.busy} onPress={addAll} />
         </View>
       </View>
+
+      <Sheet open={showList && picked.length > 0} onClose={() => setList(false)}>
+        <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 12 }}>
+          <T display size={26}>Your colours</T>
+          <Pressable accessibilityRole="button" onPress={() => { setSel({}); setList(false); }}><T heavy size={14} color={c.sale}>Clear all</T></Pressable>
+        </View>
+        <T bold soft size={13} style={{ marginBottom: 10 }}>{`${picked.length} colours · ${skeins} skeins · ${money(total)}`}</T>
+        {picked.map(([id, n]) => {
+          const s = byId.get(id);
+          return (
+            <View key={id} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, borderBottomWidth: 1, borderColor: c.line }}>
+              {s?.tiny || s?.image ? <Image source={s.tiny ?? img(s.image, 40)} style={{ width: 40, height: 40, borderRadius: 10 }} /> : <View style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: c.tint }} />}
+              <View style={{ flex: 1 }}>
+                <T heavy size={15}>{s ? shadeNumber(s.label) : ''}</T>
+                <T bold soft size={12} numberOfLines={1}>{s ? money(s.price * n) : ''}</T>
+              </View>
+              <Pressable accessibilityLabel="One less" onPress={() => bump(id, -1)} style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c.tint, alignItems: 'center', justifyContent: 'center' }}><Icon name="minus" size={15} color={c.ink} stroke={2.6} /></Pressable>
+              <T heavy size={15} style={{ minWidth: 22, textAlign: 'center' }}>{n}</T>
+              <Pressable accessibilityLabel="One more" onPress={() => bump(id, 1)} style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c.tint, alignItems: 'center', justifyContent: 'center' }}><Icon name="plus" size={15} color={c.ink} stroke={2.6} /></Pressable>
+            </View>
+          );
+        })}
+        <Btn label="Add to basket" style={{ marginTop: 16 }} busy={cart.busy} onPress={async () => { await addAll(); setList(false); }} />
+      </Sheet>
 
       <Sheet open={paste !== null} onClose={() => setPaste(null)}>
         <T display size={26}>Paste your chart's shade list</T>

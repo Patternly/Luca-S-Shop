@@ -40,7 +40,7 @@ export type Product = Omit<ProductCard, "variants"> & {
   options: { name: string; optionValues: { name: string; swatch: { color: string | null } | null }[] }[];
   images: { nodes: Image[] };
   variants: { nodes: Variant[] };
-  swatchGroup: { reference: { fields: { key: string; references: { nodes: ShadeProduct[] } | null }[] } | null } | null;
+  swatchGroup: { reference: { fields: { key: string; value: string | null }[] } | null } | null;
 };
 
 export type ShadeProduct = {

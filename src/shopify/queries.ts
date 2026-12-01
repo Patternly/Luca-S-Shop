@@ -30,9 +30,11 @@ query Collection($handle: String!, $first: Int!, $after: String, $sortKey: Produ
   }
 }`;
 
-export const COLLECTION_IMAGES = `
-query CollectionImages($q: String!) {
-  collections(first: 10, query: $q) { nodes { handle title image { url altText } } }
+/** Picture per collection, asked by handle (the collections "query" search has no handle filter,
+ *  so the old search came back empty and Home showed blank tiles). Falls back to the first product's photo. */
+export const collectionImages = (handles: string[]) => `
+query CollectionImages {
+${handles.map((h, i) => `  c${i}: collection(handle: ${JSON.stringify(h)}) { handle image { url } products(first: 1) { nodes { featuredImage { url } } } }`).join('\n')}
 }`;
 
 export const PRODUCT = `
@@ -42,21 +44,26 @@ query Product($handle: String!) {
     description descriptionHtml
     options { name optionValues { name swatch { color } } }
     images(first: 20) { nodes { url altText width height } }
-    variants(first: 250) { nodes {
+    variants(first: 100) { nodes {
       id title sku availableForSale
       price { amount currencyCode } compareAtPrice { amount currencyCode }
       image { url altText }
       selectedOptions { name value }
     } }
     swatchGroup: metafield(namespace: "hub", key: "swatch_group") {
-      reference { ... on Metaobject {
-        fields { key references(first: 250) { nodes { ... on Product {
-          handle title availableForSale featuredImage { url }
-          variants(first: 50) { nodes { id sku title availableForSale price { amount } image { url } } }
-        } } } }
-      } }
+      reference { ... on Metaobject { fields { key value } } }
     }
   }
+}`;
+
+/** Products of a colour group, 20 at a time: Shopify refuses one query that asks for
+ *  250 products × their variants (query too costly), which broke every product page in build 104. */
+export const SHADE_PRODUCTS = `
+query ShadeProducts($ids: [ID!]!) {
+  nodes(ids: $ids) { ... on Product {
+    handle title availableForSale featuredImage { url }
+    variants(first: 10) { nodes { id sku title availableForSale price { amount } image { url } } }
+  } }
 }`;
 
 export const RECOMMEND = `

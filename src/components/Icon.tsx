@@ -4,7 +4,7 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg';
 export type IconName =
   | 'home' | 'grid' | 'spool' | 'bag' | 'user' | 'search' | 'moon' | 'sun' | 'left' | 'right' | 'close' | 'plus' | 'minus'
   | 'check' | 'heart' | 'truck' | 'bolt' | 'return' | 'filter' | 'sort' | 'copy' | 'kit' | 'yarn' | 'palette' | 'scissors'
-  | 'fabric' | 'hoop' | 'box' | 'tag' | 'bulb' | 'help' | 'doc' | 'swap' | 'x' | 'chat' | 'menu' | 'send';
+  | 'fabric' | 'hoop' | 'box' | 'tag' | 'bulb' | 'help' | 'doc' | 'swap' | 'x' | 'chat' | 'menu' | 'send' | 'up';
 
 export function Icon({ name, size = 22, color = '#2B2118', stroke = 2 }: { name: IconName; size?: number; color?: string; stroke?: number }) {
   const p = { stroke: color, strokeWidth: stroke, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' };
@@ -45,6 +45,7 @@ export function Icon({ name, size = 22, color = '#2B2118', stroke = 2 }: { name:
       {name === 'chat' && <><Path {...p} d="M4 5h16v11H9l-5 4z" /><Path {...p} d="M8 9.5h8M8 12.5h5" /></>}
       {name === 'menu' && <Path {...p} d="M4 7h16M4 12h16M4 17h16" />}
       {name === 'send' && <Path {...p} d="M4 12 20 4l-6 16-3-7z" />}
+      {name === 'up' && <Path {...p} d="m6 15 6-6 6 6" />}
       {name === 'swap' && <Path {...p} d="M7 7h12l-3-3M17 17H5l3 3" />}
     </Svg>
   );

@@ -1,3 +1,4 @@
+import { groupIds } from './shades';
 import { brand } from '../brands';
 import type { ProductLayout } from '../brands/types';
 import type { Product } from './types';
@@ -24,7 +25,7 @@ export function chooseLayout(p: Product): ProductLayout {
 }
 
 export function hasGroup(p: Product): boolean {
-  return !!p.swatchGroup?.reference?.fields?.some((f) => (f.references?.nodes.length ?? 0) > 0) || isThread(p);
+  return groupIds(p).length > 0 || isThread(p);
 }
 
 export function isThread(p: Pick<Product, 'productType'>): boolean {
