@@ -13,7 +13,21 @@ const abs = (u?: string) => (u && u.startsWith('//') ? `https:${u}` : u);
  * website picker uses, so labels and sold-out states always match); then the hub.swatch_group
  * metafield; last, the product's own variants.
  */
-export async function loadShades(p: Product): Promise<Shade[]> {
+const kept = new Map<string, { at: number; list: Promise<Shade[]> }>();
+const KEEP_MS = 5 * 60 * 1000;
+
+/** loadShades, remembered for 5 minutes per range so going back to a colour wall is instant
+ *  (sold-out states can be at most 5 minutes old; the basket still checks stock). */
+export function loadShades(p: Product): Promise<Shade[]> {
+  const hit = kept.get(p.handle);
+  if (hit && Date.now() - hit.at < KEEP_MS) return hit.list;
+  const list = fetchShades(p);
+  kept.set(p.handle, { at: Date.now(), list });
+  list.catch(() => kept.delete(p.handle));
+  return list;
+}
+
+async function fetchShades(p: Product): Promise<Shade[]> {
   if (brand.shadeSection) {
     try {
       const res = await fetch(`https://${brand.shopDomain}/products/${p.handle}?section_id=${brand.shadeSection}`);

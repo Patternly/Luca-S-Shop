@@ -13,14 +13,14 @@ export default function MenuLevel() {
   const { c } = useTheme();
   const { items } = useMenu();
   const found = findItem(items, decodeURIComponent(id ?? ''));
-  if (!found) return <View style={{ flex: 1, backgroundColor: c.cream }}><BackBar label="Shop" /><T style={{ padding: 18 }}>This menu item has changed. Go back to the Shop menu.</T></View>;
+  if (!found) return <View style={{ flex: 1, backgroundColor: c.cream }}><BackBar label="Menu" /><T style={{ padding: 18 }}>This menu item has changed. Go back to the menu.</T></View>;
   const { item, parent } = found;
   const index = Math.max(0, items.indexOf(parent ?? item));
   const tint = brand.menuTints[index % brand.menuTints.length];
   const all = toAppHref(item.url);
   return (
     <ScrollView style={{ backgroundColor: c.cream }} contentContainerStyle={{ paddingBottom: 60 }}>
-      <BackBar label={parent?.title.trim() ?? 'Shop'} />
+      <BackBar label={parent?.title.trim() ?? 'Menu'} />
       <View style={{ paddingHorizontal: 18, paddingTop: 8 }}>
         <MenuCard head title={item.title.trim()} hint={all ? 'Shop all' : undefined} tint={tint} onPress={() => all && router.push(all as Href)} />
         <View style={{ height: 4 }} />

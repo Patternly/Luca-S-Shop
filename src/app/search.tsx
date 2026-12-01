@@ -20,7 +20,7 @@ export default function Search() {
   const list = (data?.search?.nodes ?? data?.products?.nodes ?? []).filter((p) => p && p.id);
   return (
     <View style={{ flex: 1, backgroundColor: c.page }}>
-      <FlatList data={list} numColumns={2} keyExtractor={(p) => p.id}
+      <FlatList data={list} numColumns={2} keyExtractor={(p) => p.id} initialNumToRender={8} maxToRenderPerBatch={8} windowSize={9}
         columnWrapperStyle={{ gap: 12, paddingHorizontal: 18 }} contentContainerStyle={{ gap: 16, paddingBottom: 60 }}
         ListHeaderComponent={<View style={{ paddingBottom: 10 }}>
           <BackBar />

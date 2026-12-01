@@ -78,6 +78,9 @@ export default function Collection() {
         columnWrapperStyle={{ gap: 12, paddingHorizontal: 18 }}
         contentContainerStyle={{ gap: 16, paddingBottom: 60 }}
         onEndReachedThreshold={0.6}
+        initialNumToRender={8}
+        maxToRenderPerBatch={8}
+        windowSize={9}
         onEndReached={() => { if (!loading && data?.products.pageInfo.hasNextPage) load(data.products.pageInfo.endCursor); }}
         ListHeaderComponent={
           <View>

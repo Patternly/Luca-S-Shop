@@ -1,3 +1,4 @@
+import { img } from '../shopify/img';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { View } from 'react-native';
@@ -19,7 +20,7 @@ export function AddedSheet() {
       </View>
       {lastAdded && (
         <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center', backgroundColor: c.card, borderRadius: 20, padding: 10, marginTop: 12, ...shadow(c) }}>
-          {lastAdded.image ? <Image source={lastAdded.image} style={{ width: 72, height: 72, borderRadius: 14, backgroundColor: '#fff' }} contentFit="contain" />
+          {lastAdded.image ? <Image source={img(lastAdded.image, 72)} style={{ width: 72, height: 72, borderRadius: 14, backgroundColor: '#fff' }} contentFit="contain" />
             : <View style={{ width: 72, height: 72, borderRadius: 14, backgroundColor: lastAdded.colour ?? c.tint }} />}
           <View style={{ flex: 1 }}>
             <T heavy size={15}>{lastAdded.title}</T>

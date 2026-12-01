@@ -1,5 +1,6 @@
 import { showTitle } from '../../brands';
 import * as WebBrowser from 'expo-web-browser';
+import { img } from '../../shopify/img';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { ScrollView, View } from 'react-native';
@@ -30,7 +31,7 @@ export default function Basket() {
           <FreeBar subtotal={sub} />
           {lines.map((l) => (
             <View key={l.id} style={{ flexDirection: 'row', gap: 12, alignItems: 'center', backgroundColor: c.card, borderRadius: 20, padding: 10, ...shadow(c) }}>
-              {l.merchandise.image ? <Image source={l.merchandise.image.url} style={{ width: 72, height: 72, borderRadius: 14, backgroundColor: '#fff' }} contentFit="contain" /> : <View style={{ width: 72, height: 72, borderRadius: 14, backgroundColor: c.tint }} />}
+              {l.merchandise.image ? <Image source={img(l.merchandise.image.url, 72)} style={{ width: 72, height: 72, borderRadius: 14, backgroundColor: '#fff' }} contentFit="contain" /> : <View style={{ width: 72, height: 72, borderRadius: 14, backgroundColor: c.tint }} />}
               <View style={{ flex: 1 }}>
                 <T heavy size={15} numberOfLines={2}>{showTitle(l.merchandise.product)}</T>
                 {l.merchandise.title !== 'Default Title' && <T bold soft size={12.5}>{l.merchandise.title}</T>}

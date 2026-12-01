@@ -6,7 +6,7 @@ import { useTheme } from '../theme/theme';
 import { Icon, type IconName } from './Icon';
 import { T } from './ui';
 
-const ICONS: Record<string, IconName> = { index: 'home', shop: 'grid', threads: 'spool', basket: 'bag', account: 'user' };
+const ICONS: Record<string, IconName> = { index: 'home', shop: 'menu', threads: 'spool', basket: 'bag', account: 'user', chat: 'chat' };
 
 /** Floating pill tab bar; the current tab sits on the sun-yellow pill. */
 export function TabBar({ state, descriptors, navigateToTab }: BottomTabBarProps) {
@@ -16,6 +16,7 @@ export function TabBar({ state, descriptors, navigateToTab }: BottomTabBarProps)
   return (
     <View style={[s.bar, { bottom: Math.max(bottom, 12) + 6, backgroundColor: c.bar, borderColor: c.line }]}>
       {state.routes.map((r, i) => {
+        if ((descriptors[r.key].options as { href?: null }).href === null) return null;
         const on = state.index === i;
         const label = (descriptors[r.key].options.title ?? r.name) as string;
         const count = r.name === 'basket' ? cart?.totalQuantity ?? 0 : 0;

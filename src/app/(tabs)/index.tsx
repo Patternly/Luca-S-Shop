@@ -1,3 +1,4 @@
+import { img as sized } from '../../shopify/img';
 import { Image } from 'expo-image';
 import { router, type Href } from 'expo-router';
 import { useState } from 'react';
@@ -83,7 +84,7 @@ function MenuChips() {
 function useCollectionImages(handles: string[]) {
   const { data } = useShop<{ collections: { nodes: { handle: string; title: string; image: { url: string } | null }[] } }>(
     COLLECTION_IMAGES, { q: handles.map((h) => `handle:${h}`).join(' OR ') });
-  return (h: string) => data?.collections.nodes.find((n) => n.handle === h)?.image?.url;
+  return (h: string) => sized(data?.collections.nodes.find((n) => n.handle === h)?.image?.url, 320);
 }
 
 function Hero({ title, handles }: { title: string; handles: string[] }) {

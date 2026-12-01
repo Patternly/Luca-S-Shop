@@ -1,3 +1,4 @@
+import { img } from '../../shopify/img';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -73,7 +74,7 @@ function Gallery({ p, variant }: { p: Product; variant?: Variant }) {
     <View style={{ backgroundColor: '#fff', height: width }}>
       <FlatList data={list} horizontal pagingEnabled showsHorizontalScrollIndicator={false} keyExtractor={(x, k) => x.url + k}
         onMomentumScrollEnd={(e) => setI(Math.round(e.nativeEvent.contentOffset.x / width))}
-        renderItem={({ item }) => <Image source={item.url} style={{ width, height: width }} contentFit="contain" accessibilityLabel={item.altText ?? p.title} />} />
+        renderItem={({ item }) => <Image source={img(item.url, width)} style={{ width, height: width }} contentFit="contain" accessibilityLabel={item.altText ?? p.title} />} />
       {list.length > 1 && (
         <View style={{ position: 'absolute', right: 14, bottom: 14, backgroundColor: 'rgba(43,33,24,0.82)', borderRadius: 99, paddingHorizontal: 11, paddingVertical: 5 }}>
           <T heavy size={13} color="#FFF8EA">{i + 1} / {list.length}</T>
@@ -184,7 +185,7 @@ function VariantChooser({ p, layout, value, onChange }: { p: Product; layout: st
           {list.map((x) => (
             <Pressable key={x.id} accessibilityLabel={x.title} onPress={() => onChange(x.id)}
               style={{ width: '13.5%', aspectRatio: 1, borderRadius: 99, overflow: 'hidden', backgroundColor: sw(x) ?? c.tint, borderWidth: x.id === value ? 3 : 0, borderColor: c.ink, opacity: x.availableForSale ? 1 : 0.45 }}>
-              {!sw(x) && x.image && <Image source={x.image.url} style={{ width: '100%', height: '100%' }} contentFit="cover" />}
+              {!sw(x) && x.image && <Image source={img(x.image.url, 64)} style={{ width: '100%', height: '100%' }} contentFit="cover" />}
             </Pressable>
           ))}
         </View>
