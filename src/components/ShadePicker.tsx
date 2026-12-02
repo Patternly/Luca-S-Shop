@@ -80,12 +80,12 @@ export function ShadePicker({ product, preselect, header }: { product: Product; 
   };
   const addAll = async () => {
     const first = byId.get(picked[0][0]);
-    await cart.add(picked.map(([id, n]) => ({ merchandiseId: id, quantity: n })), {
+    const ok = await cart.add(picked.map(([id, n]) => ({ merchandiseId: id, quantity: n })), {
       title: picked.length === 1 ? first?.name ?? product.title : `${picked.length} colours`,
       sub: `${product.title} · ${skeins} ${skeins === 1 ? 'skein' : 'skeins'}`,
       image: first?.image ?? first?.tiny,
     });
-    if (!cart.error) setSel({});
+    if (ok) setSel({});
   };
 
   return (

@@ -13,7 +13,7 @@ import { useTheme } from '../../theme/theme';
 /** Basket = the Shopify cart. Checkout opens Shopify's own checkout (payments, discounts, shipping as on the website). */
 export default function Basket() {
   const { c } = useTheme();
-  const { cart, setQty, busy, error } = useCart();
+  const { cart, setQty, busy, error, refresh } = useCart();
   const { top, bottom } = useSafeAreaInsets();
   // Sits above the floating tab bar (bar: max(inset, 12) + 6 from the bottom, 68 high) with a clear gap.
   const above = Math.max(bottom, 12) + 6 + 68 + 16;
@@ -50,7 +50,7 @@ export default function Basket() {
       {lines.length > 0 && cart && (
         <View style={{ position: 'absolute', left: 16, right: 16, bottom: above, backgroundColor: c.bar, borderWidth: 1, borderColor: c.line, borderRadius: 26, padding: 12, paddingLeft: 18, flexDirection: 'row', alignItems: 'center', gap: 12, ...shadow(c) }}>
           <View style={{ flex: 1 }}><T heavy soft size={12}>Subtotal</T><T display size={22}>{money(sub)}</T></View>
-          <Btn label="Checkout" icon="right" busy={busy} onPress={() => WebBrowser.openBrowserAsync(cart.checkoutUrl)} />
+          <Btn label="Checkout" icon="right" busy={busy} onPress={() => WebBrowser.openBrowserAsync(cart.checkoutUrl).finally(refresh)} />
         </View>
       )}
     </View>

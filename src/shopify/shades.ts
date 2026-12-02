@@ -64,7 +64,7 @@ async function fetchShades(p: Product): Promise<Shade[]> {
   const ids = groupIds(p);
   const fromGroup: Shade[] = [];
   const chunks: string[][] = [];
-  for (let i = 0; i < ids.length; i += 20) chunks.push(ids.slice(i, i + 20));
+  for (let i = 0; i < ids.length; i += 50) chunks.push(ids.slice(i, i + 50));
   const pages = await Promise.all(chunks.map((c) => shop<{ nodes: (ShadeProduct | null)[] }>(SHADE_PRODUCTS, { ids: c }).catch(() => ({ nodes: [] }))));
   for (const sp of pages.flatMap((x) => x.nodes)) {
     if (!sp?.variants) continue;

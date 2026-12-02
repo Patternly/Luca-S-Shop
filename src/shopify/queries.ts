@@ -95,7 +95,7 @@ query Products($q: String!, $first: Int!, $after: String) {
 const CART = `
   id checkoutUrl totalQuantity
   cost { subtotalAmount { amount currencyCode } }
-  lines(first: 100) { nodes {
+  lines(first: 250) { nodes {
     id quantity
     cost { totalAmount { amount currencyCode } }
     merchandise { ... on ProductVariant {
