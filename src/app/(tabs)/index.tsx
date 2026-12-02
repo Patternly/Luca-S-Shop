@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { brand } from '../../brands';
 import type { HomeSection } from '../../brands/types';
 import { Icon, type IconName } from '../../components/Icon';
-import { Chip, IconBtn, PatternlyCard, ProductCard, Promises, SearchField, SectionHead, T } from '../../components/ui';
+import { Chip, IconBtn, Logo, PatternlyCard, ProductCard, Promises, SearchField, SectionHead, T } from '../../components/ui';
 import { useCart } from '../../shopify/cart';
 import { menuKind, useMenu } from '../../shopify/menu';
 import { COLLECTION, collectionImages } from '../../shopify/queries';
@@ -27,7 +27,7 @@ export default function Home() {
     <ScrollView style={{ backgroundColor: c.page }} contentContainerStyle={{ paddingBottom: 130 }} keyboardShouldPersistTaps="handled">
       <View style={{ paddingTop: top + 6, paddingHorizontal: 20, paddingBottom: 14, borderBottomWidth: 1, borderColor: c.line }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', height: 48 }}>
-          <T display size={28} color={c.accent} style={{ flex: 1 }}>{brand.name}</T>
+          <View style={{ flex: 1 }}><Logo height={34} /></View>
           <IconBtn name={dark ? 'sun' : 'moon'} label="Switch day or night" onPress={() => setMode(dark ? 'day' : 'night')} />
           <IconBtn name="bag" label="Basket" badge={cart?.totalQuantity} onPress={() => router.navigate('/basket')} />
         </View>

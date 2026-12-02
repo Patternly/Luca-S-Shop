@@ -2,8 +2,9 @@ import { img } from '../shopify/img';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { memo, type ReactNode } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { brand, showTitle } from '../brands';
 import { money } from '../shopify/client';
 import type { ProductCard as Card } from '../shopify/types';
@@ -126,18 +127,47 @@ export function Promises() {
   );
 }
 
-/** Patternly link in the website's manner (.ls-pat: a red outline, the stitch mark, plain words). */
-export function PatternlyCard({ title }: { title: string }) {
-  const { c } = useTheme();
+/** The shop's logo as the website header shows it; the brand name in type when a brand has no logo file. */
+export function Logo({ height = 34, center }: { height?: number; center?: boolean }) {
+  const { c, dark } = useTheme();
+  if (!brand.logo) return <T display size={height * 0.82} color={c.accent}>{brand.name}</T>;
   return (
-    <Pressable accessibilityRole="link" onPress={() => router.push('/web?url=' + encodeURIComponent('https://patternly.app'))}
-      style={({ pressed }) => [s.pat, { borderColor: c.accent, backgroundColor: pressed ? c.accentSoft : 'transparent' }]}>
-      <View style={[s.patX, { backgroundColor: c.accentSoft }]}><Icon name="x" color={c.accent} size={22} stroke={2.2} /></View>
-      <View style={{ flex: 1 }}>
-        <T caps color={c.accent}>Patternly app</T>
-        <T heavy size={17} style={{ marginTop: 3, lineHeight: 21 }}>{title}</T>
+    <Image source={dark ? brand.logo.night : brand.logo.day} accessibilityLabel={brand.name} contentFit="contain"
+      style={{ height, width: height * brand.logo.ratio, alignSelf: center ? 'center' : 'flex-start' }} />
+  );
+}
+
+const PAT_DOTS = ['#c8243c', '#5a785a', '#e8b77a'];
+/** Patternly card, the same one the website shows under the buy buttons (snippets/ls-patternly-promo.liquid):
+ *  red glow panel, tilted phone with a stitched grid, the name, the one line, a white Open pill. */
+export function PatternlyCard(_: { title?: string }) {
+  return (
+    <Pressable accessibilityRole="link" accessibilityLabel="Patternly. Stitch wherever you go. Your chart, on your phone. Open"
+      onPress={() => router.push('/web?url=' + encodeURIComponent('https://patternly.app'))}
+      style={({ pressed }) => [s.pat, { opacity: pressed ? 0.9 : 1 }]}>
+      <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100">
+        <Defs>
+          <RadialGradient id="patg" cx="0" cy="0" rx="150" ry="230" gradientUnits="userSpaceOnUse">
+            <Stop offset="0" stopColor="#e0405a" /><Stop offset="0.45" stopColor="#c8243c" /><Stop offset="1" stopColor="#9e1a2e" />
+          </RadialGradient>
+        </Defs>
+        <Rect width="100" height="100" fill="url(#patg)" />
+      </Svg>
+      <View style={s.patPhone}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 1.5 }}>
+          {Array.from({ length: 20 }, (_, i) => <View key={i} style={{ width: 5.8, height: 5.8, borderRadius: 1.5, backgroundColor: i < 11 ? PAT_DOTS[i % 3] : '#eadfd2' }} />)}
+        </View>
       </View>
-      <Icon name="right" size={18} color={c.accent} stroke={1.8} />
+      <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
+          <Icon name="x" color="#fff" size={15} stroke={3.4} />
+          <Text style={{ fontFamily: Platform.OS === 'android' ? 'serif' : 'Georgia', fontWeight: '700', fontSize: 19, color: '#fff', letterSpacing: 0.2 }}>Patternly</Text>
+        </View>
+        <T size={13.5} color="rgba(255,255,255,0.92)" style={{ lineHeight: 17.5 }}>Stitch wherever you go. Your chart, on your phone.</T>
+      </View>
+      <View style={s.patGo}>
+        <T heavy size={14} color="#c8243c">Open</T><Icon name="right" size={14} color="#c8243c" stroke={2} />
+      </View>
     </Pressable>
   );
 }
@@ -253,8 +283,9 @@ const s = StyleSheet.create({
   free: { borderRadius: 18, padding: 14, gap: 8 },
   bar: { height: 10, borderRadius: 99, overflow: 'hidden' },
   prom: { flex: 1, alignItems: 'center', gap: 6, borderRadius: 16, paddingVertical: 12, paddingHorizontal: 6 },
-  pat: { flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1.5, borderRadius: 18, padding: 14 },
-  patX: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  pat: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 16, padding: 14, overflow: 'hidden', backgroundColor: '#c8243c' },
+  patPhone: { width: 38, height: 62, borderRadius: 9, backgroundColor: '#fbf8f3', paddingTop: 9, paddingHorizontal: 5, borderWidth: 2, borderColor: 'rgba(255,255,255,0.35)', transform: [{ rotate: '-8deg' }] },
+  patGo: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 9, paddingHorizontal: 14, borderRadius: 999, backgroundColor: '#fff' },
   mc: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 17, paddingHorizontal: 2, borderBottomWidth: 1 },
   sq: { width: 60, height: 60, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   back: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 44, paddingRight: 12 },

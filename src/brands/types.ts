@@ -35,6 +35,8 @@ export type HomeSection =
 export type Brand = {
   id: 'hobbyjobby' | 'luca-s';
   name: string;
+  /** the shop's own logo (the file the website header uses), for light and dark backgrounds */
+  logo?: { day: number; night: number; ratio: number };
   /** myshopify domain or primary domain, used for the Storefront API */
   shopDomain: string;
   /** public website, used to turn menu links into app routes */

@@ -3,7 +3,7 @@ import { AccessibilityInfo, Animated, Easing, Image, StyleSheet, View } from 're
 import Svg, { Path } from 'react-native-svg';
 import { brand } from '../brands';
 import { useTheme } from '../theme/theme';
-import { T } from './ui';
+import { Logo, T } from './ui';
 
 const STITCHES = 6;
 const MIN_MS = 1200;
@@ -30,7 +30,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
     <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: c.page, alignItems: 'center', justifyContent: 'center', gap: 18, opacity: fade }]}
       accessibilityRole="progressbar" accessibilityLabel={`Loading ${brand.name}`}>
       <Image source={require('../../assets/splash-icon.png')} style={{ width: 104, height: 104 }} />
-      <T display size={30}>{brand.name}</T>
+      <Logo height={40} center />
       <View style={{ flexDirection: 'row', gap: 8, height: 14, alignItems: 'center' }}>
         {Array.from({ length: STITCHES }, (_, i) => {
           const start = i / (STITCHES + 2);

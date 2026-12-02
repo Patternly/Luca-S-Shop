@@ -5,6 +5,7 @@ import type { Brand } from './types';
 const lucas: Brand = {
   id: 'luca-s',
   name: 'Luca-S',
+  logo: { day: require('../../assets/brands/luca-s/logo.png'), night: require('../../assets/brands/luca-s/logo-night.png'), ratio: 873 / 217 },
   shopDomain: 'luca-s-quality-for-everyone.myshopify.com',
   webDomains: ['luca-s.com', 'www.luca-s.com', 'luca-s-quality-for-everyone.myshopify.com'],
   // Public Storefront token (made for apps and web pages, read-only shop data; the same one this repo's index.html uses).
