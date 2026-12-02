@@ -1,9 +1,10 @@
 import { showTitle } from '../../brands';
-import * as WebBrowser from 'expo-web-browser';
 import { img } from '../../shopify/img';
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback } from 'react';
 import { ScrollView, View } from 'react-native';
+import { openCheckout, preloadCheckout } from '../../shopify/checkout';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Btn, FreeBar, Qty, T, shadow } from '../../components/ui';
 import { useCart } from '../../shopify/cart';
@@ -19,6 +20,9 @@ export default function Basket() {
   const above = Math.max(bottom, 12) + 6 + 68 + 16;
   const lines = cart?.lines.nodes ?? [];
   const sub = Number(cart?.cost.subtotalAmount.amount ?? 0);
+  // While the basket is open, get checkout ready so it opens straight away.
+  const url = cart?.totalQuantity ? cart.checkoutUrl : null;
+  useFocusEffect(useCallback(() => { if (url) preloadCheckout(url); }, [url, cart?.totalQuantity]));
   return (
     <View style={{ flex: 1, backgroundColor: c.page }}>
       <ScrollView contentContainerStyle={{ paddingTop: top + 12, paddingHorizontal: 18, paddingBottom: above + 110, gap: 10 }}>
@@ -50,7 +54,7 @@ export default function Basket() {
       {lines.length > 0 && cart && (
         <View style={{ position: 'absolute', left: 16, right: 16, bottom: above, backgroundColor: c.bar, borderWidth: 1, borderColor: c.line, borderRadius: 26, padding: 12, paddingLeft: 18, flexDirection: 'row', alignItems: 'center', gap: 12, ...shadow(c) }}>
           <View style={{ flex: 1 }}><T heavy soft size={12}>Subtotal</T><T display size={22}>{money(sub)}</T></View>
-          <Btn label="Checkout" icon="right" busy={busy} onPress={() => WebBrowser.openBrowserAsync(cart.checkoutUrl).finally(refresh)} />
+          <Btn label="Checkout" icon="right" busy={busy} onPress={() => openCheckout(cart.checkoutUrl, refresh)} />
         </View>
       )}
     </View>
