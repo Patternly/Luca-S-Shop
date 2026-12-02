@@ -38,7 +38,7 @@ query Collection($handle: String!, $first: Int!, $after: String, $sortKey: Produ
  *  so the old search came back empty and Home showed blank tiles). Falls back to the first product's photo. */
 export const collectionImages = (handles: string[]) => `
 query CollectionImages {
-${handles.map((h, i) => `  c${i}: collection(handle: ${JSON.stringify(h)}) { handle image { url } products(first: 1) { nodes { featuredImage { url } } } }`).join('\n')}
+${handles.map((h, i) => `  c${i}: collection(handle: ${JSON.stringify(h)}) { handle title image { url } products(first: 1) { nodes { featuredImage { url } } } }`).join('\n')}
 }`;
 
 export const PRODUCT = `

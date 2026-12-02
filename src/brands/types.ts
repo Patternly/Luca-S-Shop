@@ -9,7 +9,9 @@ export type Palette = {
   sale: string; // sale prices and sale cards
   soft: string; // small labels
   mid: string; // body copy
-  line: string; // borders
+  line: string; // hairlines
+  line2: string; // stronger hairline: outlined chips, inputs, quantity
+  accentSoft: string; // light wash of the accent
   tint: string; // soft tiles
   green: string; // "In stock"
   card: string; // cards

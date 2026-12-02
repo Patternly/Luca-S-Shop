@@ -19,12 +19,12 @@ const hobbyjobby: Brand = {
   },
   day: {
     page: '#FFFCF5', cream: '#FFF8EA', ink: '#2B2118', accent: '#F2B807', accentInk: '#2B2118', sale: '#B3261E',
-    soft: '#7A6650', mid: '#5A4A3A', line: '#EFE2C4', tint: '#FBF1DA', green: '#3C7A3F', card: '#FFFFFF',
+    soft: '#7A6650', mid: '#5A4A3A', line: '#EFE2C4', line2: '#EFE2C4', accentSoft: 'rgba(200,36,60,0.10)', tint: '#FBF1DA', green: '#3C7A3F', card: '#FFFFFF',
     bar: 'rgba(255,248,234,0.94)',
   },
   night: {
     page: '#1D1610', cream: '#1D1610', ink: '#F6EAD2', accent: '#F2B807', accentInk: '#2B2118', sale: '#E4584C',
-    soft: '#BFA98C', mid: '#D9C7AA', line: '#3D3024', tint: '#2A2018', green: '#7CC47F', card: '#2B2119',
+    soft: '#BFA98C', mid: '#D9C7AA', line: '#3D3024', line2: '#3D3024', accentSoft: 'rgba(200,36,60,0.10)', tint: '#2A2018', green: '#7CC47F', card: '#2B2119',
     bar: 'rgba(43,33,25,0.94)',
   },
   // .hj-dm--c1 … c6 in hj-look.css

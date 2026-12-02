@@ -37,9 +37,11 @@ export function isThread(p: Pick<Product, 'productType'>): boolean {
 export function kitFacts(description: string) {
   const grab = (re: RegExp) => description.match(re)?.[1]?.trim();
   return {
-    stitches: grab(/stitches\s*:\s*([\d.,\s]+)/i)?.replace(/[\s,.]/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ','),
+    // "60500", "60 500" or, on petit point kits, "224 x 160"
+    stitches: grab(/stitches\s*:\s*([\d.,\s]+(?:[x×]\s*[\d.,\s]+)?)/i)?.split(/[x×]/).map((n) => n.replace(/[\s,.]/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',')).filter(Boolean).join(' × '),
     colours: grab(/colou?rs\s*:\s*(\d+)/i),
-    size: grab(/(?:finished\s+)?size\s*:\s*([^\n;]+?)(?:\.|\n|$)/i),
+    // stop at a full stop that ends the sentence, not at a decimal point ("8.5 x 6 cm")
+    size: grab(/(?:finished\s+)?size\s*:\s*([^\n;]+?)(?:\.(?!\d)|\n|$)/i),
     fabric: grab(/fabric\s*:\s*([^\n;,]+)/i),
     skill: Number(grab(/(?:skill|difficulty|level)\s*:\s*(\d)/i) ?? 0) || undefined,
   };

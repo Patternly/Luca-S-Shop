@@ -21,13 +21,13 @@ const lucas: Brand = {
   },
   day: {
     page: '#fbf8f3', cream: '#f3ede3', ink: '#1c1a17', accent: '#c8243c', accentInk: '#ffffff', sale: '#c8243c',
-    soft: '#6d675e', mid: '#4a453e', line: 'rgba(28,26,23,0.10)', tint: '#efe6d8', green: '#2f7d4f', card: '#ffffff',
-    bar: 'rgba(255,255,255,0.92)',
+    soft: '#6d675e', mid: '#4a453e', line: 'rgba(28,26,23,0.10)', line2: 'rgba(28,26,23,0.18)', accentSoft: 'rgba(200,36,60,0.10)', tint: '#efe6d8', green: '#2f7d4f', card: '#ffffff',
+    bar: '#fbf8f3', // bars are solid: nothing shows through them
   },
   night: {
     page: '#0e0e10', cream: '#17171a', ink: '#f1ede6', accent: '#d8314a', accentInk: '#ffffff', sale: '#d8314a',
-    soft: '#a39d93', mid: '#cfc9bf', line: 'rgba(255,255,255,0.09)', tint: '#232327', green: '#5cc489', card: '#1b1b1f',
-    bar: 'rgba(27,27,31,0.92)',
+    soft: '#a39d93', mid: '#cfc9bf', line: 'rgba(255,255,255,0.09)', line2: 'rgba(255,255,255,0.16)', accentSoft: 'rgba(216,49,74,0.16)', tint: '#232327', green: '#5cc489', card: '#1b1b1f',
+    bar: '#0e0e10',
   },
   newCard: { day: ['#1c1a17', '#fbf8f3', '#cfc9bf'], night: ['#f1ede6', '#0e0e10', '#4a453e'] },
   menuTints: [['#efe6d8', '#c8243c'], ['#e9e1d3', '#1c1a17']],
@@ -69,7 +69,10 @@ const lucas: Brand = {
   // 'Cross Stitch Kit Luca-S - "The Roses Garden", B717' -> 'The Roses Garden'
   displayTitle: ({ title, productType }) => {
     const q = title.match(/"([^"]{2,})"/);
-    return q && /kit|petit point/i.test(`${productType} ${title}`) ? q[1].trim() : title;
+    if (q && /kit|petit point/i.test(`${productType} ${title}`)) return q[1].trim();
+    // Kits named without quotes: "Petit Point Kit Luca-S GOLD - The Heart of Christmas, G738"
+    const d = title.match(/^(?:petit point|cross stitch)\s+kit\b.*?\s[-–]\s+(.+?)(?:,\s*[A-Z]{1,4}\s?\d[\w-]*)?\s*$/i);
+    return d ? d[1].trim() : title;
   },
   // Luca-S Yarns: one colour chooser like the website yarn page.
   chooseLayout: (p) => (p.vendor?.toLowerCase() === 'luca-s yarns' && p.variants.nodes.length > 1 ? 'colours' : undefined),

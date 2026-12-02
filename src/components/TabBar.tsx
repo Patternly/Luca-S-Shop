@@ -8,25 +8,32 @@ import { T } from './ui';
 
 const ICONS: Record<string, IconName> = { index: 'home', shop: 'menu', threads: 'spool', basket: 'bag', account: 'user', chat: 'chat' };
 
-/** Floating pill tab bar; the current tab sits on the sun-yellow pill. */
+/** Height of the bar above the phone's bottom inset; screens use it to keep their own bars clear. */
+export const TAB_H = 58;
+
+/** Tab bar in the website header's manner: a quiet translucent strip on a hairline. The current tab
+ *  is Luca-S red with a short red rule above it; nothing is filled. */
 export function TabBar({ state, descriptors, navigateToTab }: BottomTabBarProps) {
   const { c } = useTheme();
   const { cart } = useCart();
   const bottom = useSafeAreaInsets().bottom;
   return (
-    <View style={[s.bar, { bottom: Math.max(bottom, 12) + 6, backgroundColor: c.bar, borderColor: c.line }]}>
+    <View style={[s.bar, { height: TAB_H + bottom, paddingBottom: bottom, backgroundColor: c.bar, borderColor: c.line }]}>
       {state.routes.map((r, i) => {
         if ((descriptors[r.key].options as { href?: null }).href === null) return null;
         const on = state.index === i;
         const label = (descriptors[r.key].options.title ?? r.name) as string;
         const count = r.name === 'basket' ? cart?.totalQuantity ?? 0 : 0;
+        const col = on ? c.accent : c.soft;
         return (
           <Pressable key={r.key} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={label}
-            onPress={() => { if (!on) navigateToTab(r.key); }}
-            style={[s.tab, on && { backgroundColor: c.accent }]}>
-            <Icon name={ICONS[r.name] ?? 'home'} size={23} color={on ? c.accentInk : c.soft} />
-            <T heavy size={11} color={on ? c.accentInk : c.soft}>{label}</T>
-            {count > 0 && <View style={[s.badge, { backgroundColor: c.sale }]}><T heavy size={11} color="#fff">{count}</T></View>}
+            onPress={() => { if (!on) navigateToTab(r.key); }} style={s.tab}>
+            <View style={[s.rule, { backgroundColor: on ? c.accent : 'transparent' }]} />
+            <View>
+              <Icon name={ICONS[r.name] ?? 'home'} size={23} color={col} stroke={on ? 1.9 : 1.6} />
+              {count > 0 && <View style={[s.badge, { backgroundColor: c.accent, borderColor: c.page }]}><T heavy size={10.5} color="#fff">{count}</T></View>}
+            </View>
+            <T bold={on} size={11} color={col} style={{ letterSpacing: 0.1 }}>{label}</T>
           </Pressable>
         );
       })}
@@ -35,8 +42,8 @@ export function TabBar({ state, descriptors, navigateToTab }: BottomTabBarProps)
 }
 
 const s = StyleSheet.create({
-  bar: { position: 'absolute', left: 14, right: 14, height: 68, borderRadius: 999, borderWidth: 1, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6,
-    shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 22, shadowOffset: { width: 0, height: 12 }, elevation: 8 },
-  tab: { flex: 1, height: 56, borderRadius: 999, alignItems: 'center', justifyContent: 'center', gap: 3 },
-  badge: { position: 'absolute', top: 4, left: '55%', minWidth: 19, height: 19, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 5 },
+  bar: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopWidth: 1, flexDirection: 'row', alignItems: 'stretch' },
+  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4 },
+  rule: { position: 'absolute', top: -1, width: 28, height: 2, borderRadius: 2 },
+  badge: { position: 'absolute', top: -6, right: -11, minWidth: 18, height: 18, borderRadius: 9, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
 });

@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { useCart } from '../shopify/cart';
 import { useTheme } from '../theme/theme';
 import { Icon } from './Icon';
-import { Btn, FreeBar, Sheet, T, shadow } from './ui';
+import { Btn, FreeBar, Sheet, T } from './ui';
 
 /** "Added to your basket" bottom sheet with the free-delivery bar (website: LoveCrafts-style pop-up). */
 export function AddedSheet() {
@@ -15,16 +15,16 @@ export function AddedSheet() {
   return (
     <Sheet open={!!lastAdded} onClose={clearLastAdded}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: c.green, alignItems: 'center', justifyContent: 'center' }}><Icon name="check" color="#fff" size={18} stroke={3} /></View>
-        <T display size={24} style={{ flex: 1 }}>Added to your basket</T>
+        <Icon name="check" color={c.green} size={22} stroke={2.2} />
+        <T heavy size={22} style={{ flex: 1 }}>Added to your basket</T>
       </View>
       {lastAdded && (
-        <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center', backgroundColor: c.card, borderRadius: 20, padding: 10, marginTop: 12, ...shadow(c) }}>
-          {lastAdded.image ? <Image source={img(lastAdded.image, 72)} style={{ width: 72, height: 72, borderRadius: 14, backgroundColor: '#fff' }} contentFit="contain" />
-            : <View style={{ width: 72, height: 72, borderRadius: 14, backgroundColor: lastAdded.colour ?? c.tint }} />}
+        <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center', borderTopWidth: 1, borderBottomWidth: 1, borderColor: c.line, paddingVertical: 14, marginTop: 14 }}>
+          {lastAdded.image ? <Image source={img(lastAdded.image, 72)} style={{ width: 72, height: 72, borderRadius: 12, backgroundColor: '#fff' }} contentFit="contain" />
+            : <View style={{ width: 72, height: 72, borderRadius: 12, backgroundColor: lastAdded.colour ?? c.tint }} />}
           <View style={{ flex: 1 }}>
-            <T heavy size={15}>{lastAdded.title}</T>
-            <T bold soft size={13} style={{ marginTop: 3 }}>{lastAdded.sub}</T>
+            <T bold size={15}>{lastAdded.title}</T>
+            <T size={13} color={c.soft} style={{ marginTop: 3 }}>{lastAdded.sub}</T>
           </View>
         </View>
       )}
