@@ -6,6 +6,19 @@ const lucas: Brand = {
   id: 'luca-s',
   name: 'Luca-S',
   logo: { day: require('../../assets/brands/luca-s/logo.png'), night: require('../../assets/brands/luca-s/logo-night.png'), ratio: 873 / 217 },
+  // Calm covers made from the shop's own product photos on linen (scripts kept out of the app; pictures in assets).
+  covers: {
+    'new-arrivals-1': require('../../assets/brands/luca-s/covers/new-arrivals-1.jpg'),
+    'cross-stitch-kits-1': require('../../assets/brands/luca-s/covers/cross-stitch-kits-1.jpg'),
+    'cross-stitch-kits-1-wide': require('../../assets/brands/luca-s/covers/cross-stitch-kits-1-wide.jpg'),
+    'a-gold-collection': require('../../assets/brands/luca-s/covers/a-gold-collection.jpg'),
+    'petit-point-kits-1': require('../../assets/brands/luca-s/covers/petit-point-kits-1.jpg'),
+    'embroidery-floss': require('../../assets/brands/luca-s/covers/embroidery-floss.jpg'),
+    'luca-s-stranded-cotton': require('../../assets/brands/luca-s/covers/luca-s-stranded-cotton.jpg'),
+    'yarn': require('../../assets/brands/luca-s/covers/yarn.jpg'),
+    'a-embroidery-hoops': require('../../assets/brands/luca-s/covers/a-embroidery-hoops.jpg'),
+    'stands-and-frames': require('../../assets/brands/luca-s/covers/stands-and-frames.jpg'),
+  },
   shopDomain: 'luca-s-quality-for-everyone.myshopify.com',
   webDomains: ['luca-s.com', 'www.luca-s.com', 'luca-s-quality-for-everyone.myshopify.com'],
   // Public Storefront token (made for apps and web pages, read-only shop data; the same one this repo's index.html uses).

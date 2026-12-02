@@ -37,6 +37,8 @@ export type Brand = {
   name: string;
   /** the shop's own logo (the file the website header uses), for light and dark backgrounds */
   logo?: { day: number; night: number; ratio: number };
+  /** our own calm cover picture per collection handle ("<handle>-wide" for the wide tile); others use the shop's picture */
+  covers?: Record<string, number>;
   /** myshopify domain or primary domain, used for the Storefront API */
   shopDomain: string;
   /** public website, used to turn menu links into app routes */

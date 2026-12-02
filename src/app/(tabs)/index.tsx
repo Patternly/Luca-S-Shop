@@ -81,7 +81,11 @@ function useCollections(handles: string[]) {
   const { data } = useShop<Record<string, CollPic>>(handles.length ? collectionImages(handles) : null);
   const of = (h: string) => Object.values(data ?? {}).find((x) => x?.handle === h);
   return {
-    img: (h: string, points = 320) => { const n = of(h); return sized(n?.image?.url ?? n?.products.nodes[0]?.featuredImage?.url, points); },
+    img: (h: string, points = 320, wide = false): string | number | undefined => {
+      const own = (wide && brand.covers?.[h + '-wide']) || brand.covers?.[h];
+      if (own) return own;
+      const n = of(h); return sized(n?.image?.url ?? n?.products.nodes[0]?.featuredImage?.url, points);
+    },
     title: (h: string) => of(h)?.title,
   };
 }
@@ -180,7 +184,7 @@ function Tiles({ title, items }: { title: string; items: { label: string; collec
           <Pressable key={it.label} accessibilityRole="link" onPress={() => go(toAppHref(`/collections/${it.collection}`))}
             style={({ pressed }) => ({ width: it.wide ? '100%' : '48.2%', opacity: pressed ? 0.8 : 1 })}>
             <View style={{ height: it.wide ? 200 : 160, borderRadius: 18, overflow: 'hidden', backgroundColor: c.cream }}>
-              {col.img(it.collection, it.wide ? 400 : 200) && <Image source={col.img(it.collection, it.wide ? 400 : 200)} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />}
+              {col.img(it.collection, it.wide ? 400 : 200, it.wide) && <Image source={col.img(it.collection, it.wide ? 400 : 200, it.wide)} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />}
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10, gap: 6 }}>
               <T heavy size={it.wide ? 19 : 16} numberOfLines={1} style={{ flex: 1 }}>{it.label}</T>
