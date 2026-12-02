@@ -8,7 +8,10 @@ import { openCheckout, preloadCheckout } from '../../shopify/checkout';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TAB_H } from '../../components/TabBar';
 import { Btn, FreeBar, Qty, T } from '../../components/ui';
+import { useAccount } from '../../shopify/account';
 import { useCart } from '../../shopify/cart';
+import { shop } from '../../shopify/client';
+import { CART_IDENTIFY } from '../../shopify/queries';
 import { money } from '../../shopify/client';
 import { useTheme } from '../../theme/theme';
 
@@ -16,6 +19,20 @@ import { useTheme } from '../../theme/theme';
 export default function Basket() {
   const { c } = useTheme();
   const { cart, setQty, busy, error, refresh } = useCart();
+  const account = useAccount();
+  // Signed-in customers get a checkout that already knows them; any problem here just opens the normal checkout.
+  const checkout = async () => {
+    if (!cart) return;
+    let url = cart.checkoutUrl;
+    try {
+      const token = await account.token();
+      if (token) {
+        const r = await shop<{ cartBuyerIdentityUpdate: { cart: { checkoutUrl: string } | null } }>(CART_IDENTIFY, { id: cart.id, token });
+        url = r.cartBuyerIdentityUpdate.cart?.checkoutUrl ?? url;
+      }
+    } catch { /* guest checkout */ }
+    openCheckout(url, refresh);
+  };
   const { top, bottom } = useSafeAreaInsets();
   // The checkout strip sits directly on top of the tab bar, each with its own hairline.
   const above = bottom + TAB_H;
@@ -58,7 +75,7 @@ export default function Basket() {
       {lines.length > 0 && cart && (
         <View style={{ position: 'absolute', left: 0, right: 0, bottom: above, backgroundColor: c.bar, borderTopWidth: 1, borderColor: c.line, paddingHorizontal: 20, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <View style={{ flex: 1 }}><T caps soft size={10.5}>Subtotal</T><T heavy size={22} style={{ letterSpacing: -0.4, marginTop: 2 }}>{money(sub)}</T></View>
-          <Btn label="Checkout" icon="right" busy={busy} onPress={() => openCheckout(cart.checkoutUrl, refresh)} />
+          <Btn label="Checkout" icon="right" busy={busy} onPress={checkout} />
         </View>
       )}
     </View>

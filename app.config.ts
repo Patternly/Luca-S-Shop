@@ -9,11 +9,13 @@ const APPS: Record<string, { name: string; slug: string; id: string; android?: s
   'luca-s': { name: 'Luca-S', slug: 'luca-s', id: 'com.lucas.shop', android: 'co.shopney.lucasokwizapp', bg: '#fbf8f3' },
 };
 const a = APPS[BRAND] ?? APPS['luca-s'];
+// Shopify sign-in returns to the app on the scheme shop.<shop id>.app (see customer-account.json).
+const shopId = (require('./customer-account.json') as Record<string, { shopId: string }>)[BRAND]?.shopId;
 
 const config: ExpoConfig = {
   name: a.name,
   slug: a.slug,
-  scheme: a.slug,
+  scheme: shopId ? [a.slug, `shop.${shopId}.app`] : a.slug,
   version: '1.0',
   orientation: 'portrait',
   icon: './assets/icon.png',
@@ -33,7 +35,7 @@ const config: ExpoConfig = {
   },
   web: { favicon: './assets/favicon.png' },
   plugins: [
-    'expo-router', 'expo-font', 'expo-web-browser', 'expo-image',
+    'expo-router', 'expo-font', 'expo-web-browser', 'expo-image', 'expo-secure-store',
     ['expo-splash-screen', { image: './assets/splash-icon.png', imageWidth: 200, resizeMode: 'contain', backgroundColor: a.bg, dark: { backgroundColor: '#0e0e10' } }],
   ],
   experiments: { typedRoutes: false },

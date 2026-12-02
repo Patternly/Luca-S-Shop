@@ -112,3 +112,7 @@ export const CART_ADD = `mutation CartAdd($id: ID!, $lines: [CartLineInput!]!) {
   cartLinesAdd(cartId: $id, lines: $lines) { cart { ${CART} } userErrors { message } } }`;
 export const CART_UPDATE = `mutation CartUpdate($id: ID!, $lines: [CartLineUpdateInput!]!) {
   cartLinesUpdate(cartId: $id, lines: $lines) { cart { ${CART} } userErrors { message } } }`;
+
+/** Ties the basket to the signed-in customer, so checkout opens with their details. Returns only what we check. */
+export const CART_IDENTIFY = `mutation CartIdentify($id: ID!, $token: String!) {
+  cartBuyerIdentityUpdate(cartId: $id, buyerIdentity: { customerAccessToken: $token }) { cart { id checkoutUrl } userErrors { message } } }`;

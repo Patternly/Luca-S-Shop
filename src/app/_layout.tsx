@@ -9,6 +9,7 @@ import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AddedSheet } from '../components/AddedSheet';
 import { Loader } from '../components/Loader';
+import { AccountProvider } from '../shopify/account';
 import { CartProvider } from '../shopify/cart';
 import { MenuProvider } from '../shopify/menu';
 import { ThemeProvider, useTheme } from '../theme/theme';
@@ -37,9 +38,11 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ThemeProvider>
         <MenuProvider>
-          <CartProvider>
-            <Shell />
-          </CartProvider>
+          <AccountProvider>
+            <CartProvider>
+              <Shell />
+            </CartProvider>
+          </AccountProvider>
         </MenuProvider>
       </ThemeProvider>
     </SafeAreaProvider>
