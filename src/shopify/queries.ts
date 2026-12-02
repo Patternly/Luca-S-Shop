@@ -1,8 +1,12 @@
-const CARD = `
+// Card fields without variants: the product page asks for variants(first: 100) itself, and Shopify
+// refuses one query that asks for the same field twice with different arguments.
+const CARD_BASE = `
   id handle title vendor productType tags availableForSale
   featuredImage { url altText width height }
   priceRange { minVariantPrice { amount currencyCode } }
   compareAtPriceRange { maxVariantPrice { amount currencyCode } }
+`;
+const CARD = `${CARD_BASE}
   variants(first: 1) { nodes { id availableForSale } }
 `;
 
@@ -40,7 +44,7 @@ ${handles.map((h, i) => `  c${i}: collection(handle: ${JSON.stringify(h)}) { han
 export const PRODUCT = `
 query Product($handle: String!) {
   product(handle: $handle) {
-    ${CARD}
+    ${CARD_BASE}
     description descriptionHtml
     options { name optionValues { name swatch { color } } }
     images(first: 20) { nodes { url altText width height } }
