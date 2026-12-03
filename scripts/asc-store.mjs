@@ -112,7 +112,11 @@ await step('Content rights', async () => {
 
 // ---- price and countries (only when not set yet, so nothing set by hand is overwritten)
 await step('Price free', async () => {
-  try { const s = await api('GET', `/v1/apps/${app.id}/appPriceSchedule`); if (s.data) return 'already set, left as it is'; } catch (e) { if (e.status !== 404) throw e; }
+  // Apple keeps an empty schedule for new apps, which still counts as "no price"; a schedule with a price is left alone.
+  try {
+    const s = await api('GET', `/v1/apps/${app.id}/appPriceSchedule`);
+    if (s.data) { const m = await api('GET', `/v1/appPriceSchedules/${s.data.id}/manualPrices?limit=1`); if (m.data?.length) return 'already set, left as it is'; }
+  } catch (e) { if (e.status !== 404) throw e; }
   const points = (await api('GET', `/v1/apps/${app.id}/appPricePoints?filter[territory]=GBR&limit=200`)).data;
   const free = points.find((p) => Number(p.attributes.customerPrice) === 0);
   if (!free) throw new Error('No free price point found');
