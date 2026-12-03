@@ -90,7 +90,7 @@ await step('Age rating (4+, nothing to declare)', async () => {
   // says which kind a field is, so a wrong guess is corrected and sent again.
   const attrs = {};
   for (const [k, v] of Object.entries(decl.attributes)) {
-    if (/Override|kidsAgeBand|developerAgeRatingInfoUrl/.test(k)) continue;
+    if (/Override|kidsAgeBand|Url|grac|Classification/i.test(k)) continue; // country-specific ratings stay unset
     attrs[k] = typeof v === 'boolean' ? false : typeof v === 'string' ? (/^(true|false)$/.test(v) ? 'false' : 'NONE') : 'NONE';
   }
   for (let i = 0; i < 4; i++) {
