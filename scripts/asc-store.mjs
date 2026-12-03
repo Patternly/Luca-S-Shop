@@ -52,6 +52,18 @@ const EDITABLE = ['PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED', 'M
 let versions = (await api('GET', `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=20`)).data;
 let version = versions.find((v) => EDITABLE.includes(v.attributes.appStoreState ?? v.attributes.appVersionState));
 const inReview = versions.find((v) => ['WAITING_FOR_REVIEW', 'IN_REVIEW', 'PENDING_DEVELOPER_RELEASE', 'READY_FOR_SALE'].includes(v.attributes.appStoreState));
+if (!version && inReview && cfg.pullBack && ['WAITING_FOR_REVIEW', 'IN_REVIEW'].includes(inReview.attributes.appStoreState)) {
+  // "pullBack": true takes a waiting version back from Apple so the page can change, then the normal steps resubmit it.
+  const subs = (await api('GET', `/v1/reviewSubmissions?filter[app]=${app.id}&limit=10`)).data.filter((x) => ['WAITING_FOR_REVIEW', 'IN_REVIEW', 'UNRESOLVED_ISSUES'].includes(x.attributes.state));
+  for (const sub of subs) await api('PATCH', `/v1/reviewSubmissions/${sub.id}`, { data: { type: 'reviewSubmissions', id: sub.id, attributes: { canceled: true } } });
+  console.log(`Pulled back ${subs.length} submission(s); waiting for the version to be editable`);
+  for (let i = 0; i < 20 && !version; i++) {
+    await sleep(15_000);
+    versions = (await api('GET', `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=20`)).data;
+    version = versions.find((v) => EDITABLE.includes(v.attributes.appStoreState ?? v.attributes.appVersionState));
+  }
+  if (!version) { console.log('Version did not become editable in 5 minutes'); process.exit(1); }
+}
 if (!version && inReview) { console.log(`Version ${inReview.attributes.versionString} is already ${inReview.attributes.appStoreState}. Nothing to do.`); process.exit(0); }
 await step('Version', async () => {
   if (!version) {
