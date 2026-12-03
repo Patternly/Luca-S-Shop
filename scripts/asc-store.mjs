@@ -48,7 +48,7 @@ const app = (await api('GET', `/v1/apps?filter[bundleId]=${cfg.bundleId}`)).data
 if (!app) { console.log(`No app with bundle id ${cfg.bundleId} in App Store Connect.`); process.exit(1); }
 console.log(`App: ${app.attributes.name} (${app.id}), primary language ${app.attributes.primaryLocale}`);
 
-const EDITABLE = ['PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED', 'METADATA_REJECTED', 'INVALID_BINARY'];
+const EDITABLE = ['PREPARE_FOR_SUBMISSION', 'READY_FOR_REVIEW', 'DEVELOPER_REJECTED', 'REJECTED', 'METADATA_REJECTED', 'INVALID_BINARY'];
 let versions = (await api('GET', `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=20`)).data;
 let version = versions.find((v) => EDITABLE.includes(v.attributes.appStoreState ?? v.attributes.appVersionState));
 const inReview = versions.find((v) => ['WAITING_FOR_REVIEW', 'IN_REVIEW', 'PENDING_DEVELOPER_RELEASE', 'READY_FOR_SALE'].includes(v.attributes.appStoreState));
@@ -64,6 +64,8 @@ if (!version && inReview && cfg.pullBack && ['WAITING_FOR_REVIEW', 'IN_REVIEW'].
   }
   if (!version) { console.log('Version did not become editable in 5 minutes'); process.exit(1); }
 }
+console.log('Versions: ' + versions.map((v) => `${v.attributes.versionString} ${v.attributes.appStoreState}/${v.attributes.appVersionState}`).join(', '));
+if (!version) version = versions.find((v) => v.attributes.versionString === cfg.version && !['WAITING_FOR_REVIEW', 'IN_REVIEW', 'PENDING_DEVELOPER_RELEASE', 'READY_FOR_SALE'].includes(v.attributes.appStoreState));
 if (!version && inReview) { console.log(`Version ${inReview.attributes.versionString} is already ${inReview.attributes.appStoreState}. Nothing to do.`); process.exit(0); }
 await step('Version', async () => {
   if (!version) {
