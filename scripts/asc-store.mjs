@@ -29,7 +29,10 @@ async function api(method, p, body) {
   const json = text ? JSON.parse(text) : {};
   if (!res.ok) {
     const e = new Error((json.errors || []).map((x) => `${x.title}: ${x.detail}${x.source?.pointer ? ` (${x.source.pointer})` : ''}`).join(' | ') || `${res.status}`);
-    e.status = res.status; e.errors = json.errors || []; throw e;
+    e.status = res.status; e.errors = json.errors || [];
+    const assoc = (json.errors || []).flatMap((x) => Object.values(x.meta?.associatedErrors || {}).flat());
+    if (assoc.length) e.message += ' || WHY: ' + assoc.map((a) => `${a.code}: ${a.detail || a.title}`).join(' | ');
+    throw e;
   }
   return json;
 }
