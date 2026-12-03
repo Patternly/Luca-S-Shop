@@ -4,7 +4,10 @@
   "build": "114",
   "submit": false,
   "copyright": "2026 Luca-S LTD",
-  "categories": { "primary": "SHOPPING", "secondary": "LIFESTYLE" },
+  "categories": {
+    "primary": "SHOPPING",
+    "secondary": "LIFESTYLE"
+  },
   "price": "free",
   "territories": "all",
   "contentRights": "DOES_NOT_USE_THIRD_PARTY_CONTENT",
@@ -24,5 +27,16 @@
     "demoAccountRequired": false,
     "notes": "This is the shopping app for our own online store, luca-s.com (Luca-S LTD). It sells physical craft goods only: cross stitch kits, threads, yarn, hoops and stands. Payment is taken through Shopify checkout for physical goods, so in-app purchase does not apply.\n\nSign-in is optional: browsing, basket and checkout all work without an account, so no demo account is needed. Sign-in uses the store's Shopify customer accounts (email one-time code, Shop or Google). Signed-in customers can request account deletion from Account > Delete my account."
   },
-  "screenshots": { "APP_IPHONE_67": ["1-home.png", "2-categories.png", "3-kit.png", "4-menu.png", "5-basket.png"] }
+  "screenshots": {
+    "APP_IPHONE_67": [
+      "1-home.png",
+      "2-categories.png",
+      "3-kit.png",
+      "4-menu.png",
+      "5-basket.png"
+    ]
+  },
+  "excludeTerritories": [
+    "CHN"
+  ]
 }
