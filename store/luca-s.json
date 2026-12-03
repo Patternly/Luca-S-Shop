@@ -1,0 +1,28 @@
+{
+  "bundleId": "com.lucas.shop",
+  "version": "1.0",
+  "build": "114",
+  "submit": false,
+  "copyright": "2026 Luca-S LTD",
+  "categories": { "primary": "SHOPPING", "secondary": "LIFESTYLE" },
+  "price": "free",
+  "territories": "all",
+  "contentRights": "DOES_NOT_USE_THIRD_PARTY_CONTENT",
+  "info": {
+    "name": "Luca-S: Cross Stitch Kits",
+    "subtitle": "Kits, threads and yarn",
+    "privacyPolicyUrl": "https://luca-s.com/policies/privacy-policy"
+  },
+  "version_text": {
+    "promotionalText": "Shop Luca-S cross stitch and petit point kits, stranded cotton, yarns, hoops and stands, with the same menu and prices as luca-s.com.",
+    "keywords": "cross stitch,embroidery,petit point,needlework,stranded cotton,floss,yarn,knitting,hoop,craft,kit",
+    "supportUrl": "https://luca-s.com/pages/contact",
+    "marketingUrl": "https://luca-s.com",
+    "description": "The Luca-S shop, made for your phone.\n\nBrowse every Luca-S cross stitch and petit point kit, pick stranded cotton by shade, and shop yarns, hoops, stands and frames. The app follows the luca-s.com menu, so what you see in the shop is what you find here.\n\nWhat you can do\n- Browse kits by collection, with size, stitch count, colours and fabric on every kit page\n- Choose stranded cotton shades from the full colour wall and add many at once\n- Search by name, kit number or shade number\n- Check out securely inside the app\n- Sign in with Shop, Google or your luca-s.com email to see your orders\n- Ask a question in the chat\n- Switch between day and night look\n\nPrices, stock and offers are the same as on luca-s.com."
+  },
+  "review": {
+    "demoAccountRequired": false,
+    "notes": "This is the shopping app for our own online store, luca-s.com (Luca-S LTD). It sells physical craft goods only: cross stitch kits, threads, yarn, hoops and stands. Payment is taken through Shopify checkout for physical goods, so in-app purchase does not apply.\n\nSign-in is optional: browsing, basket and checkout all work without an account, so no demo account is needed. Sign-in uses the store's Shopify customer accounts (email one-time code, Shop or Google). Signed-in customers can request account deletion from Account > Delete my account."
+  },
+  "screenshots": { "APP_IPHONE_67": ["1-home.png", "2-categories.png", "3-kit.png", "4-menu.png", "5-basket.png"] }
+}

@@ -22,7 +22,8 @@ const config: ExpoConfig = {
   userInterfaceStyle: 'automatic',
   // BUILD_NUMBER is set by the GitHub build (100 + run number), so every upload gets a new number.
   ios: {
-    supportsTablet: true,
+    // Phone app: on iPad it runs in iPhone size, so the store needs no iPad screenshots and Apple tests no iPad layout.
+    supportsTablet: false,
     bundleIdentifier: a.id,
     buildNumber: process.env.BUILD_NUMBER ?? '1',
     infoPlist: { ITSAppUsesNonExemptEncryption: false },
