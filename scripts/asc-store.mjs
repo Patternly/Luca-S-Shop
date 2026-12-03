@@ -221,8 +221,16 @@ if (cfg.submit) {
   await step('Submit for review', async () => {
     const open = (await api('GET', `/v1/reviewSubmissions?filter[app]=${app.id}&filter[state]=READY_FOR_REVIEW&limit=5`)).data;
     const sub = open[0] || (await api('POST', '/v1/reviewSubmissions', { data: { type: 'reviewSubmissions', attributes: { platform: 'IOS' }, relationships: { app: { data: { type: 'apps', id: app.id } } } } })).data;
-    try { await api('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: { data: { type: 'reviewSubmissions', id: sub.id } }, appStoreVersion: { data: { type: 'appStoreVersions', id: version.id } } } } }); }
-    catch (e) { if (!/already/i.test(e.message)) throw e; }
+    // Just after screenshots change Apple can answer "not ready to be submitted yet": wait and try again.
+    for (let t = 0; ; t++) {
+      try { await api('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: { data: { type: 'reviewSubmissions', id: sub.id } }, appStoreVersion: { data: { type: 'appStoreVersions', id: version.id } } } } }); break; }
+      catch (e) {
+        if (/already/i.test(e.message)) break;
+        if (!/not ready|try again later/i.test(e.message) || t >= 20) throw e;
+        console.log('Version not ready yet, waiting 30s');
+        await new Promise((r) => setTimeout(r, 30000));
+      }
+    }
     await api('PATCH', `/v1/reviewSubmissions/${sub.id}`, { data: { type: 'reviewSubmissions', id: sub.id, attributes: { submitted: true } } });
     return 'sent to Apple';
   });
