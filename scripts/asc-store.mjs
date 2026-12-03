@@ -130,11 +130,13 @@ await step('Countries', async () => {
       const r = await api('GET', next.includes('include=') ? next : next + '&include=territory');
       for (const t of r.data) {
         const code = t.relationships?.territory?.data?.id ?? Buffer.from(t.id, 'base64').toString().match(/"t":"(\w+)"/)?.[1];
-        if (code && skip.has(code) && t.attributes.available) { await api('PATCH', `/v1/territoryAvailabilities/${t.id}`, { data: { type: 'territoryAvailabilities', id: t.id, attributes: { available: false } } }); off++; }
+        const want = !(code && skip.has(code));
+        // "territories": "all" keeps every country not left out switched on, so a country switched off by mistake comes back.
+        if (code && t.attributes.available !== want && (cfg.territories === 'all' || !want)) { await api('PATCH', `/v1/territoryAvailabilities/${t.id}`, { data: { type: 'territoryAvailabilities', id: t.id, attributes: { available: want } } }); off++; }
       }
       next = r.links?.next ? r.links.next.replace('https://api.appstoreconnect.apple.com', '') : null;
     }
-    return `already set; switched off ${off} (${[...skip].join(', ') || 'none'})`;
+    return `already set; changed ${off} (left out: ${[...skip].join(', ') || 'none'})`;
   }
   let terr = [], next = '/v1/territories?limit=200';
   while (next) { const r = await api('GET', next); terr.push(...r.data.filter((t) => !skip.has(t.id))); next = r.links?.next ? r.links.next.replace('https://api.appstoreconnect.apple.com', '') : null; }

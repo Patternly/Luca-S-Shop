@@ -36,7 +36,5 @@
       "5-basket.png"
     ]
   },
-  "excludeTerritories": [
-    "CHN"
-  ]
+  "excludeTerritories": []
 }
