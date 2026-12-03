@@ -29,12 +29,13 @@
   },
   "screenshots": {
     "APP_IPHONE_67": [
-      "1-home.png",
-      "2-categories.png",
-      "3-kit.png",
-      "4-menu.png",
-      "5-basket.png"
+      "store-1.png",
+      "store-2.png",
+      "store-3.png",
+      "store-4.png",
+      "store-5.png"
     ]
   },
-  "excludeTerritories": []
+  "excludeTerritories": [],
+  "pullBack": true
 }
