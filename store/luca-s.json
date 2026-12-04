@@ -2,7 +2,7 @@
   "bundleId": "com.lucas.shop",
   "version": "1.0",
   "build": "114",
-  "submit": true,
+  "submit": false,
   "copyright": "2026 Luca-S LTD",
   "categories": {
     "primary": "SHOPPING",
@@ -25,7 +25,7 @@
   },
   "review": {
     "demoAccountRequired": false,
-    "notes": "This is the shopping app for our own online store, luca-s.com (Luca-S LTD). It sells physical craft goods only: cross stitch kits, threads, yarn, hoops and stands. Payment is taken through Shopify checkout for physical goods, so in-app purchase does not apply.\n\nSign-in is optional: browsing, basket and checkout all work without an account, so no demo account is needed. Sign-in uses the store's Shopify customer accounts (email one-time code, Shop or Google). Signed-in customers can request account deletion from Account > Delete my account."
+    "notes": "Purpose: shopping app of our own online store luca-s.com (Luca-S LTD). Sells physical needlework goods only: cross stitch and petit point kits, threads, yarn, hoops, stands. For adults who do cross stitch and embroidery.\n\nHow to use: no setup and no login needed. Browse, open a product, add to basket, checkout as a guest. Sign-in is optional (Account > Sign in) and only shows past orders; it uses the store's Shopify customer account (email one-time code, Shop or Google). Account deletion: Account > Delete my account.\n\nExternal services: Shopify Storefront API (catalogue, basket), Shopify Customer Account API (optional sign-in), Shopify Checkout (payment for physical goods, so In-App Purchase does not apply). No AI, ads or analytics SDKs.\n\nRegions: works the same everywhere; prices, taxes and shipping follow the store's settings for the delivery country.\n\nNo user-generated content, no paid digital content, no regulated or third-party material."
   },
   "screenshots": {
     "APP_IPHONE_67": [
