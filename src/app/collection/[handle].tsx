@@ -75,42 +75,45 @@ export default function Collection() {
         data={rows}
         numColumns={2}
         keyExtractor={(r) => r.p.id}
-        columnWrapperStyle={{ gap: 12, paddingHorizontal: 18 }}
-        contentContainerStyle={{ gap: 16, paddingBottom: 60 }}
+        columnWrapperStyle={{ gap: 14, paddingHorizontal: 20 }}
+        contentContainerStyle={{ gap: 24, paddingBottom: 60 }}
         onEndReachedThreshold={0.6}
+        initialNumToRender={8}
+        maxToRenderPerBatch={8}
+        windowSize={9}
         onEndReached={() => { if (!loading && data?.products.pageInfo.hasNextPage) load(data.products.pageInfo.endCursor); }}
         ListHeaderComponent={
           <View>
             <BackBar />
-            <View style={{ paddingHorizontal: 18, paddingTop: 4 }}>
-              <T display size={36} style={{ lineHeight: 38 }}>{data?.title ?? ' '}</T>
+            <View style={{ paddingHorizontal: 20, paddingTop: 10 }}>
+              <T display size={42} style={{ lineHeight: 42, letterSpacing: -1.3 }}>{data?.title ?? ' '}</T>
             </View>
-            <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 18, paddingTop: 14 }}>
-              <View style={{ flex: 1 }}><Chip on icon="filter" label={chosen.length ? `Filters · ${chosen.length}` : 'Filters'} onPress={() => setSheet('filter')} /></View>
-              <View style={{ flex: 1 }}><Chip icon="sort" label={sort ? SORTS[sort].label : 'Sort'} onPress={() => setSheet('sort')} /></View>
+            <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 20, paddingTop: 18 }}>
+              <Chip on={chosen.length > 0} icon="filter" label={chosen.length ? `Filters · ${chosen.length}` : 'Filters'} onPress={() => setSheet('filter')} />
+              <Chip icon="sort" label={sort ? SORTS[sort].label : 'Sort'} onPress={() => setSheet('sort')} />
             </View>
             {chosen.length > 0 && (
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 18, paddingTop: 10 }}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 20, paddingTop: 10 }}>
                 {chosen.map((v) => (
                   <Pressable key={v.id} accessibilityLabel={`Remove ${v.label}`} onPress={() => toggle(v.input)}
-                    style={{ flexDirection: 'row', alignItems: 'center', gap: 6, height: 34, paddingHorizontal: 14, borderRadius: 99, backgroundColor: c.tint }}>
-                    <T heavy size={13}>{v.label}</T><Icon name="close" size={14} color={c.ink} stroke={3} />
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 6, height: 32, paddingHorizontal: 13, borderRadius: 99, backgroundColor: c.tint }}>
+                    <T bold size={13}>{v.label}</T><Icon name="close" size={13} color={c.ink} stroke={2} />
                   </Pressable>
                 ))}
               </ScrollView>
             )}
             {error ? <Problem text={error} onRetry={() => load(null)} /> : null}
-            <View style={{ height: 16 }} />
+            <View style={{ height: 22 }} />
           </View>
         }
         renderItem={({ item: r }) => (
           <View style={{ flex: 1, maxWidth: '50%' }}>
             {r.kind === 'product' ? <ProductCard p={r.p} width="100%" /> : (
               <Pressable accessibilityRole="link" onPress={() => router.push(`/product/${r.p.handle}?range=1`)}
-                style={{ backgroundColor: c.tint, borderRadius: 22, padding: 14, gap: 6, aspectRatio: 0.78, justifyContent: 'flex-end', ...shadow(c) }}>
-                <Icon name="spool" size={40} color={c.ink} />
-                <T display size={20} style={{ lineHeight: 23 }}>{r.p.vendor} {r.p.productType}</T>
-                <T heavy soft size={13}>{r.count}+ colours · see all</T>
+                style={{ backgroundColor: c.tint, borderRadius: 18, padding: 16, gap: 6, aspectRatio: 0.78, justifyContent: 'flex-end' }}>
+                <T caps color={c.accent}>{r.count}+ colours</T>
+                <T display size={22} style={{ lineHeight: 23 }}>{r.p.vendor} {r.p.productType}</T>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 }}><T bold size={13.5}>See every colour</T><Icon name="right" size={14} color={c.ink} stroke={2} /></View>
               </Pressable>
             )}
           </View>
@@ -121,27 +124,27 @@ export default function Collection() {
       <Sheet open={sheet === 'filter'} onClose={() => setSheet('')}>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <T display size={26} style={{ flex: 1 }}>Filters</T>
-          <Pressable onPress={() => setPicked([])}><T heavy style={{ textDecorationLine: 'underline' }}>Clear</T></Pressable>
+          <Pressable hitSlop={10} onPress={() => setPicked([])}><T bold color={c.accent}>Clear</T></Pressable>
         </View>
         {filters.map((g) => (
           <View key={g.id}>
-            <T heavy soft size={13} style={{ marginTop: 16, marginBottom: 4, letterSpacing: 1.2 }}>{g.label.toUpperCase()}</T>
+            <T caps soft style={{ marginTop: 20, marginBottom: 4 }}>{g.label}</T>
             {g.values.slice(0, 30).map((v) => {
               const on = picked.includes(v.input);
               return (
                 <Pressable key={v.id} accessibilityRole="checkbox" accessibilityState={{ checked: on }} onPress={() => toggle(v.input)}
-                  style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, borderBottomWidth: 1.5, borderColor: c.line }}>
-                  <View style={{ width: 24, height: 24, borderRadius: 8, borderWidth: 2, borderColor: c.ink, backgroundColor: on ? c.ink : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
-                    {on && <Icon name="check" size={14} color={c.page} stroke={3.4} />}
+                  style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13, borderBottomWidth: 1, borderColor: c.line }}>
+                  <View style={{ width: 22, height: 22, borderRadius: 5, borderWidth: 1, borderColor: on ? c.accent : c.line2, backgroundColor: on ? c.accent : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+                    {on && <Icon name="check" size={13} color="#fff" stroke={2.6} />}
                   </View>
-                  <T heavy style={{ flex: 1 }}>{v.label}</T>
+                  <T bold={on} style={{ flex: 1 }}>{v.label}</T>
                   <T soft>{v.count}</T>
                 </Pressable>
               );
             })}
           </View>
         ))}
-        {!filters.length && <T soft style={{ marginTop: 12 }}>This collection has no filters set up in Shopify (Search & Discovery app).</T>}
+        {!filters.length && <T soft style={{ marginTop: 12 }}>There are no filters for this collection.</T>}
         <Btn label="Show results" style={{ marginTop: 18 }} onPress={() => setSheet('')} />
       </Sheet>
 
@@ -149,11 +152,9 @@ export default function Collection() {
         <T display size={26}>Sort</T>
         {SORTS.map((s, i) => (
           <Pressable key={s.label} accessibilityRole="radio" accessibilityState={{ selected: sort === i }} onPress={() => { setSort(i); setSheet(''); }}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14, borderBottomWidth: 1.5, borderColor: c.line }}>
-            <View style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: c.ink, backgroundColor: sort === i ? c.ink : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
-              {sort === i && <Icon name="check" size={14} color={c.page} stroke={3.4} />}
-            </View>
-            <T heavy>{s.label}</T>
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 15, borderBottomWidth: 1, borderColor: c.line }}>
+            <T bold={sort === i} style={{ flex: 1 }}>{s.label}</T>
+            {sort === i && <Icon name="check" size={18} color={c.accent} stroke={2.2} />}
           </Pressable>
         ))}
       </Sheet>

@@ -6,7 +6,7 @@
 name: iOS app
 on:
   push:
-    branches: [main]
+    branches: [main, claude/project-thread-5ao14i]
     paths: ["src/**", "assets/**", "app.config.ts", "package.json", "package-lock.json", "build/ExportOptions.plist", ".github/workflows/ios.yml"]
   workflow_dispatch:
     inputs:
