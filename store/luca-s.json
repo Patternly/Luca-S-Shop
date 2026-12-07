@@ -2,7 +2,7 @@
   "bundleId": "com.lucas.shop",
   "version": "1.0",
   "build": "114",
-  "submit": true,
+  "submit": false,
   "copyright": "2026 Luca-S LTD",
   "categories": {
     "primary": "SHOPPING",
