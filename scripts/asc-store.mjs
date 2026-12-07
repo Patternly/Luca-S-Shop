@@ -221,6 +221,12 @@ await step('Review notes', async () => {
 // ---- submit
 if (cfg.submit) {
   await step('Submit for review', async () => {
+    // After a rejection the version stays in its old submission (UNRESOLVED_ISSUES): resubmit that one, so the reply thread stays with it.
+    const unresolved = (await api('GET', `/v1/reviewSubmissions?filter[app]=${app.id}&filter[state]=UNRESOLVED_ISSUES&limit=5`)).data[0];
+    if (unresolved) {
+      await api('PATCH', `/v1/reviewSubmissions/${unresolved.id}`, { data: { type: 'reviewSubmissions', id: unresolved.id, attributes: { submitted: true } } });
+      return 'resubmitted to Apple';
+    }
     const open = (await api('GET', `/v1/reviewSubmissions?filter[app]=${app.id}&filter[state]=READY_FOR_REVIEW&limit=5`)).data;
     const sub = open[0] || (await api('POST', '/v1/reviewSubmissions', { data: { type: 'reviewSubmissions', attributes: { platform: 'IOS' }, relationships: { app: { data: { type: 'apps', id: app.id } } } } })).data;
     // Just after screenshots change Apple can answer "not ready to be submitted yet": wait and try again.
