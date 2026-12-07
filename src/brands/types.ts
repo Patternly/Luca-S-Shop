@@ -9,7 +9,9 @@ export type Palette = {
   sale: string; // sale prices and sale cards
   soft: string; // small labels
   mid: string; // body copy
-  line: string; // borders
+  line: string; // hairlines
+  line2: string; // stronger hairline: outlined chips, inputs, quantity
+  accentSoft: string; // light wash of the accent
   tint: string; // soft tiles
   green: string; // "In stock"
   card: string; // cards
@@ -33,6 +35,10 @@ export type HomeSection =
 export type Brand = {
   id: 'hobbyjobby' | 'luca-s';
   name: string;
+  /** the shop's own logo (the file the website header uses), for light and dark backgrounds */
+  logo?: { day: number; night: number; ratio: number };
+  /** our own calm cover picture per collection handle ("<handle>-wide" for the wide tile); others use the shop's picture */
+  covers?: Record<string, number>;
   /** myshopify domain or primary domain, used for the Storefront API */
   shopDomain: string;
   /** public website, used to turn menu links into app routes */

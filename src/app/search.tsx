@@ -2,7 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, TextInput, View } from 'react-native';
 import { brand } from '../brands';
-import { BackBar, Loading, Problem, ProductCard, T } from '../components/ui';
+import { BackBar, Loading, Problem, ProductCard, SearchField, T } from '../components/ui';
 import { PRODUCTS_QUERY, SEARCH } from '../shopify/queries';
 import type { ProductCard as Card } from '../shopify/types';
 import { useShop } from '../shopify/useShop';
@@ -20,14 +20,13 @@ export default function Search() {
   const list = (data?.search?.nodes ?? data?.products?.nodes ?? []).filter((p) => p && p.id);
   return (
     <View style={{ flex: 1, backgroundColor: c.page }}>
-      <FlatList data={list} numColumns={2} keyExtractor={(p) => p.id}
-        columnWrapperStyle={{ gap: 12, paddingHorizontal: 18 }} contentContainerStyle={{ gap: 16, paddingBottom: 60 }}
+      <FlatList data={list} numColumns={2} keyExtractor={(p) => p.id} initialNumToRender={8} maxToRenderPerBatch={8} windowSize={9}
+        columnWrapperStyle={{ gap: 14, paddingHorizontal: 20 }} contentContainerStyle={{ gap: 24, paddingBottom: 60 }} keyboardShouldPersistTaps="handled"
         ListHeaderComponent={<View style={{ paddingBottom: 10 }}>
           <BackBar />
-          <View style={{ paddingHorizontal: 18 }}>
-            {byVendor ? <T display size={36}>{params.vendor}</T> : (
-              <TextInput value={q} onChangeText={setQ} onSubmitEditing={() => setRan(q)} autoFocus={!q} returnKeyType="search" placeholder="Search the shop" placeholderTextColor={c.soft}
-                accessibilityLabel="Search" style={{ height: 50, borderRadius: 999, borderWidth: 2, borderColor: c.ink, backgroundColor: c.card, paddingHorizontal: 18, color: c.ink, fontFamily: brand.fonts.body, fontSize: 16 }} />
+          <View style={{ paddingHorizontal: 20, paddingTop: 8 }}>
+            {byVendor ? <T display size={42} style={{ lineHeight: 42, letterSpacing: -1.3 }}>{params.vendor}</T> : (
+              <SearchField value={q} onChange={setQ} onSubmit={() => setRan(q)} autoFocus={!q} placeholder="Search the shop" />
             )}
           </View>
           {error ? <Problem text={error} onRetry={reload} /> : null}

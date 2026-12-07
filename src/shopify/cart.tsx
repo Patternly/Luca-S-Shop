@@ -13,7 +13,8 @@ type CartApi = {
   error?: string;
   lastAdded: Added | null;
   clearLastAdded: () => void;
-  add: (lines: { merchandiseId: string; quantity: number }[], shown: Added) => Promise<void>;
+  add: (lines: { merchandiseId: string; quantity: number }[], shown: Added) => Promise<boolean>;
+  refresh: () => Promise<void>;
   setQty: (lineId: string, quantity: number) => Promise<void>;
 };
 const Ctx = createContext<CartApi | null>(null);
@@ -42,15 +43,29 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const add = useCallback<CartApi['add']>(async (lines, shown) => {
     setBusy(true); setError(undefined);
     try {
-      let res: Res;
-      if (cart) res = (await shop<{ cartLinesAdd: Res }>(CART_ADD, { id: cart.id, lines })).cartLinesAdd;
-      else res = (await shop<{ cartCreate: Res }>(CART_CREATE, { lines })).cartCreate;
-      if (res.userErrors?.length) throw new Error(res.userErrors[0].message);
+      let res: Res | null = null;
+      // An old basket stops existing once its order is paid: start a new one instead of failing.
+      if (cart) res = await shop<{ cartLinesAdd: Res | null }>(CART_ADD, { id: cart.id, lines }).then((d) => d.cartLinesAdd).catch(() => null);
+      if (!res?.cart) res = (await shop<{ cartCreate: Res }>(CART_CREATE, { lines })).cartCreate;
+      if (!res.cart) throw new Error(res.userErrors?.[0]?.message ?? 'Could not add this to the basket.');
       keep(res.cart);
       setLastAdded(shown);
+      return true;
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
+      return false;
     } finally { setBusy(false); }
+  }, [cart]);
+
+
+
+  /** After checkout closes: a paid basket no longer exists, so the app shows it empty. */
+  const refresh = useCallback(async () => {
+    if (!cart) return;
+    try {
+      const d = await shop<{ cart: Cart | null }>(CART_GET, { id: cart.id });
+      if (d.cart) setCart(d.cart); else { setCart(null); AsyncStorage.removeItem(KEY).catch(() => {}); }
+    } catch { /* offline: keep what we have */ }
   }, [cart]);
 
   const setQty = useCallback<CartApi['setQty']>(async (lineId, quantity) => {
@@ -58,12 +73,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setBusy(true);
     try {
       const res = (await shop<{ cartLinesUpdate: Res }>(CART_UPDATE, { id: cart.id, lines: [{ id: lineId, quantity }] })).cartLinesUpdate;
-      keep(res.cart);
+      if (res.cart) keep(res.cart); else await refresh();
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); } finally { setBusy(false); }
-  }, [cart]);
+  }, [cart, refresh]);
 
   return (
-    <Ctx.Provider value={{ cart, busy, error, lastAdded, clearLastAdded: () => setLastAdded(null), add, setQty }}>
+    <Ctx.Provider value={{ cart, busy, error, lastAdded, clearLastAdded: () => setLastAdded(null), add, setQty, refresh }}>
       {children}
     </Ctx.Provider>
   );

@@ -5,7 +5,7 @@ import { shop } from './client';
 const memory = new Map<string, unknown>();
 
 export function useShop<T>(query: string | null, variables: Record<string, unknown> = {}) {
-  const key = query ? query.slice(0, 40) + JSON.stringify(variables) : '';
+  const key = query ? query + JSON.stringify(variables) : '';
   const [data, setData] = useState<T | undefined>(() => memory.get(key) as T | undefined);
   const [error, setError] = useState<string>();
   const [loading, setLoading] = useState(!memory.has(key) && !!query);

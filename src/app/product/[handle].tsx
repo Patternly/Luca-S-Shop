@@ -1,3 +1,4 @@
+import { img } from '../../shopify/img';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -6,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { brand, showTitle } from '../../brands';
 import { Icon } from '../../components/Icon';
 import { ShadePicker } from '../../components/ShadePicker';
-import { Btn, FreeBar, Loading, PatternlyCard, Problem, ProductCard, Promises, Qty, SectionHead, T, shadow } from '../../components/ui';
+import { Btn, FreeBar, Loading, PatternlyCard, Problem, ProductCard, Promises, Qty, SectionHead, T } from '../../components/ui';
 import { useCart } from '../../shopify/cart';
 import { money } from '../../shopify/client';
 import { chooseLayout, kitFacts } from '../../shopify/layout';
@@ -47,8 +48,8 @@ function TopButtons() {
   return (
     <View style={{ position: 'absolute', top: top + 6, left: 14 }}>
       <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-        style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.card, alignItems: 'center', justifyContent: 'center', ...shadow(c) }}>
-        <Icon name="left" size={20} color={c.ink} stroke={2.4} />
+        style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: c.bar, borderWidth: 1, borderColor: c.line, alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name="left" size={19} color={c.ink} stroke={1.8} />
       </Pressable>
     </View>
   );
@@ -56,10 +57,12 @@ function TopButtons() {
 
 /** Range page: "DMC Stranded Cotton", N colours, price per skein, then every colour. No single colour first. */
 function RangeTop({ p }: { p: Product }) {
+  const { c } = useTheme();
   const top = useSafeAreaInsets().top;
   return (
-    <View style={{ paddingTop: top + 62, paddingHorizontal: 18 }}>
-      <T display size={34} style={{ lineHeight: 36 }}>{`${p.vendor} ${p.productType || ''}`.trim()}</T>
+    <View style={{ paddingTop: top + 64, paddingHorizontal: 20 }}>
+      <T caps color={c.accent}>Every colour</T>
+      <T display size={40} style={{ lineHeight: 40, marginTop: 8, letterSpacing: -1.3 }}>{`${p.vendor} ${p.productType || ''}`.trim()}</T>
     </View>
   );
 }
@@ -73,10 +76,10 @@ function Gallery({ p, variant }: { p: Product; variant?: Variant }) {
     <View style={{ backgroundColor: '#fff', height: width }}>
       <FlatList data={list} horizontal pagingEnabled showsHorizontalScrollIndicator={false} keyExtractor={(x, k) => x.url + k}
         onMomentumScrollEnd={(e) => setI(Math.round(e.nativeEvent.contentOffset.x / width))}
-        renderItem={({ item }) => <Image source={item.url} style={{ width, height: width }} contentFit="contain" accessibilityLabel={item.altText ?? p.title} />} />
+        renderItem={({ item }) => <Image source={img(item.url, width)} style={{ width, height: width }} contentFit="contain" accessibilityLabel={item.altText ?? p.title} />} />
       {list.length > 1 && (
-        <View style={{ position: 'absolute', right: 14, bottom: 14, backgroundColor: 'rgba(43,33,24,0.82)', borderRadius: 99, paddingHorizontal: 11, paddingVertical: 5 }}>
-          <T heavy size={13} color="#FFF8EA">{i + 1} / {list.length}</T>
+        <View style={{ position: 'absolute', left: 0, right: 0, bottom: 12, flexDirection: 'row', justifyContent: 'center', gap: 5 }}>
+          {list.slice(0, 12).map((x, k) => <View key={x.url + k} style={{ width: k === i ? 18 : 6, height: 3, borderRadius: 2, backgroundColor: k === i ? '#1c1a17' : 'rgba(28,26,23,0.22)' }} />)}
         </View>
       )}
     </View>
@@ -107,32 +110,38 @@ function Buyable({ p, layout }: { p: Product; layout: ReturnType<typeof chooseLa
     <View style={{ flex: 1, backgroundColor: c.page }}>
       <ScrollView contentContainerStyle={{ paddingBottom: 140 }}>
         <Gallery p={p} variant={v} />
-        <View style={{ paddingHorizontal: 18, paddingTop: 18, gap: 14 }}>
-          <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            <View style={{ backgroundColor: c.tint, borderRadius: 99, paddingHorizontal: 12, paddingVertical: 6 }}><T heavy size={13}>{p.vendor}</T></View>
-            <T bold soft size={13}>{[p.productType, v?.sku].filter(Boolean).join(' · ')}</T>
+        <View style={{ paddingHorizontal: 20, paddingTop: 22, gap: 16 }}>
+          <View style={{ gap: 10 }}>
+            <T caps color={c.accent}>{[p.vendor, p.productType].filter(Boolean).join(' · ')}</T>
+            <T display size={32} style={{ lineHeight: 33 }}>{showTitle(p)}</T>
+            {!!v?.sku && <T size={13.5} color={c.soft}>{v.sku}</T>}
           </View>
-          <T display size={32} style={{ lineHeight: 35 }}>{showTitle(p)}</T>
-          <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 12 }}>
-            <T display size={30} color={was > price ? c.sale : c.ink}>{money(price)}</T>
-            {was > price && <T bold soft size={16} style={{ textDecorationLine: 'line-through' }}>{money(was)}</T>}
-            <T heavy size={14} color={v?.availableForSale ? c.green : c.sale}>{v?.availableForSale ? 'In stock' : 'Sold out'}</T>
+          <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
+            <T heavy size={30} color={was > price ? c.sale : c.ink} style={{ letterSpacing: -0.6 }}>{money(price)}</T>
+            {was > price && <T size={17} color={c.soft} style={{ textDecorationLine: 'line-through', opacity: 0.8 }}>{money(was)}</T>}
+            {was > price && <View style={{ backgroundColor: c.accentSoft, borderRadius: 99, paddingHorizontal: 9, paddingVertical: 3 }}><T heavy size={12} color={c.sale}>-{Math.round(((was - price) / was) * 100)}%</T></View>}
+            <View style={{ flex: 1 }} />
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: v?.availableForSale ? c.green : c.sale }} />
+              <T bold size={13.5} color={v?.availableForSale ? c.green : c.sale}>{v?.availableForSale ? 'In stock' : 'Sold out'}</T>
+            </View>
           </View>
 
           {facts && (facts.size || facts.colours || facts.stitches) && (
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-              {[[facts.size, 'Finished size'], [facts.colours, 'Colours'], [facts.stitches, 'Stitches'], [facts.fabric, 'Fabric']].filter(([x]) => x).map(([val, label]) => (
-                <View key={label} style={{ width: '47.5%', backgroundColor: c.card, borderRadius: 20, padding: 14, ...shadow(c) }}>
-                  <T display size={24} numberOfLines={2}>{val}</T><T heavy soft size={13}>{label}</T>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', borderTopWidth: 1, borderBottomWidth: 1, borderColor: c.line, paddingVertical: 6 }}>
+              {[[facts.size, 'Finished size'], [facts.colours, 'Colours'], [facts.stitches, 'Stitches'], [facts.fabric, 'Fabric']].filter(([x]) => x).map(([val, label], i) => (
+                <View key={label} style={{ width: '50%', paddingVertical: 11, paddingLeft: i % 2 ? 16 : 0, borderLeftWidth: i % 2 ? 1 : 0, borderColor: c.line2 }}>
+                  <T heavy size={19} numberOfLines={2} style={{ lineHeight: 22, fontVariant: ['tabular-nums'] }}>{val}</T>
+                  <T size={13} color={c.soft} style={{ marginTop: 2 }}>{label}</T>
                 </View>
               ))}
             </View>
           )}
           {facts?.skill ? (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <T heavy size={14}>Skill</T>
-              <View style={{ flexDirection: 'row', gap: 5 }}>{[1, 2, 3, 4, 5].map((n) => <View key={n} style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: n <= facts.skill! ? c.accent : c.line }} />)}</View>
-              <T heavy soft size={14}>{facts.skill} of 5</T>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <T bold size={14.5}>Skill</T>
+              <View style={{ flexDirection: 'row', gap: 4 }}>{[1, 2, 3, 4, 5].map((n) => <View key={n} style={{ width: 12, height: 12, borderRadius: 6, borderWidth: 1.5, borderColor: c.ink, backgroundColor: n <= facts.skill! ? c.ink : 'transparent' }} />)}</View>
+              <T size={14} color={c.soft}>{facts.skill} of 5</T>
             </View>
           ) : null}
 
@@ -141,7 +150,7 @@ function Buyable({ p, layout }: { p: Product; layout: ReturnType<typeof chooseLa
 
           <FreeBar subtotal={sub} />
           <Promises />
-          {showPat && <PatternlyCard title="Open this chart on your phone" />}
+          {showPat && <PatternlyCard title={layout === 'kit' ? 'Open this chart on your phone' : 'Turn a photo into a chart'} />}
           {!!p.description && <Fold title="Description" text={p.description} open />}
           <Fold title="Delivery" link="/policies/shipping-policy" />
           <Fold title="Returns" link="/policies/refund-policy" />
@@ -149,17 +158,17 @@ function Buyable({ p, layout }: { p: Product; layout: ReturnType<typeof chooseLa
         </View>
         {also.length > 0 && <>
           <SectionHead title="You may also like" />
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: 18 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 14, paddingHorizontal: 20 }}>
             {also.map((x) => <ProductCard key={x.id} p={x} width={140} />)}
           </ScrollView>
         </>}
       </ScrollView>
 
-      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: c.bar, borderTopWidth: 1, borderColor: c.line, paddingHorizontal: 16, paddingTop: 12, paddingBottom: bottom + 12, flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: c.bar, borderTopWidth: 1, borderColor: c.line, paddingHorizontal: 20, paddingTop: 12, paddingBottom: bottom + 12, flexDirection: 'row', gap: 10, alignItems: 'center' }}>
         <Qty value={qty} onChange={setQty} />
         <Btn style={{ flex: 1 }} label={v?.availableForSale ? `Add to basket · ${money(price * qty)}` : 'Sold out'} disabled={!v?.availableForSale} busy={cart.busy} onPress={add} />
       </View>
-      {cart.error ? <View style={{ position: 'absolute', left: 16, right: 16, bottom: bottom + 90, backgroundColor: c.sale, borderRadius: 16, padding: 12 }}><T heavy color="#fff">{cart.error}</T></View> : null}
+      {cart.error ? <View style={{ position: 'absolute', left: 16, right: 16, bottom: bottom + 90, backgroundColor: c.sale, borderRadius: 12, padding: 12 }}><T bold color="#fff">{cart.error}</T></View> : null}
       <TopButtons />
     </View>
   );
@@ -177,14 +186,16 @@ function VariantChooser({ p, layout, value, onChange }: { p: Product; layout: st
     return (
       <View>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <T heavy size={16}>{opt?.name ?? 'Colour'}: {cur?.title}</T>
-          <T bold soft size={13}>{p.variants.nodes.length} colours</T>
+          <T size={15}><T caps soft>{opt?.name ?? 'Colour'}</T>{'  '}<T bold size={15}>{cur?.title}</T></T>
+          <T size={13} color={c.soft}>{p.variants.nodes.length} colours</T>
         </View>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 12 }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 9, marginTop: 12 }}>
           {list.map((x) => (
             <Pressable key={x.id} accessibilityLabel={x.title} onPress={() => onChange(x.id)}
-              style={{ width: '13.5%', aspectRatio: 1, borderRadius: 99, overflow: 'hidden', backgroundColor: sw(x) ?? c.tint, borderWidth: x.id === value ? 3 : 0, borderColor: c.ink, opacity: x.availableForSale ? 1 : 0.45 }}>
-              {!sw(x) && x.image && <Image source={x.image.url} style={{ width: '100%', height: '100%' }} contentFit="cover" />}
+              style={{ width: '13.5%', aspectRatio: 1, borderRadius: 99, padding: 3, borderWidth: 1.5, borderColor: x.id === value ? c.ink : 'transparent', opacity: x.availableForSale ? 1 : 0.4 }}>
+              <View style={{ flex: 1, borderRadius: 99, overflow: 'hidden', backgroundColor: sw(x) ?? c.tint }}>
+                {!sw(x) && x.image && <Image source={img(x.image.url, 64)} style={{ width: '100%', height: '100%' }} contentFit="cover" />}
+              </View>
             </Pressable>
           ))}
         </View>
@@ -196,7 +207,7 @@ function VariantChooser({ p, layout, value, onChange }: { p: Product; layout: st
     <View style={{ gap: 12 }}>
       {p.options.map((o, oi) => (
         <View key={o.name}>
-          <T heavy size={15} style={{ marginBottom: 8 }}>{o.name}</T>
+          <T caps soft style={{ marginBottom: 10 }}>{o.name}</T>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             {o.optionValues.map((ov) => {
               const target = p.variants.nodes.find((x) => x.selectedOptions.every((so, k) => (k === oi ? so.value === ov.name : so.value === cur?.selectedOptions[k]?.value)))
@@ -204,8 +215,8 @@ function VariantChooser({ p, layout, value, onChange }: { p: Product; layout: st
               const on = cur?.selectedOptions[oi]?.value === ov.name;
               return (
                 <Pressable key={ov.name} onPress={() => target && onChange(target.id)}
-                  style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: 99, borderWidth: 2, borderColor: c.ink, backgroundColor: on ? c.ink : 'transparent', justifyContent: 'center', opacity: target?.availableForSale === false ? 0.5 : 1 }}>
-                  <T heavy size={15} color={on ? c.page : c.ink}>{ov.name}</T>
+                  style={{ minHeight: 42, paddingHorizontal: 18, borderRadius: 99, borderWidth: 1, borderColor: on ? c.ink : c.line2, backgroundColor: on ? c.ink : 'transparent', justifyContent: 'center', opacity: target?.availableForSale === false ? 0.45 : 1 }}>
+                  <T bold size={15} color={on ? c.page : c.ink}>{ov.name}</T>
                 </Pressable>
               );
             })}
@@ -224,11 +235,11 @@ function FabricCalc() {
   const [count, setCount] = useState(14);
   const cm = (st: number) => Math.ceil((st / count) * 2.54 + 10);
   return (
-    <View style={{ backgroundColor: c.tint, borderRadius: 22, padding: 16, gap: 10 }}>
-      <T display size={20}>What size do I need?</T>
+    <View style={{ backgroundColor: c.cream, borderRadius: 18, padding: 18, gap: 12 }}>
+      <T heavy size={20}>What size do I need?</T>
       {[['Stitches wide', w, setW, 10], ['Stitches high', h, setH, 10], ['Fabric count', count, setCount, 1]].map(([label, val, set, step]) => (
         <View key={label as string} style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <T heavy style={{ flex: 1 }}>{label as string}</T>
+          <T style={{ flex: 1 }}>{label as string}</T>
           <Qty small value={val as number} onChange={(n) => (set as (x: number) => void)(Math.max(1, n === (val as number) + 1 ? (val as number) + (step as number) : n === (val as number) - 1 ? (val as number) - (step as number) : n))} />
         </View>
       ))}
@@ -242,13 +253,13 @@ function Fold({ title, text, link, open, last }: { title: string; text?: string;
   const { c } = useTheme();
   const [o, setO] = useState(!!open);
   return (
-    <View style={{ borderTopWidth: 1.5, borderBottomWidth: last ? 1.5 : 0, borderColor: c.line }}>
+    <View style={{ borderTopWidth: 1, borderBottomWidth: last ? 1 : 0, borderColor: c.line }}>
       <Pressable accessibilityRole="button" onPress={() => (link ? router.push(`/web?url=${encodeURIComponent(link)}`) : setO(!o))}
-        style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 16 }}>
-        <T heavy size={16}>{title}</T>
-        <Icon name={link ? 'right' : o ? 'minus' : 'plus'} size={18} color={c.ink} stroke={2.4} />
+        style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 17 }}>
+        <T bold size={16}>{title}</T>
+        <Icon name={link ? 'right' : o ? 'minus' : 'plus'} size={17} color={c.ink} stroke={1.7} />
       </Pressable>
-      {o && text ? <T color={c.mid} style={{ paddingBottom: 16, lineHeight: 22 }}>{text}</T> : null}
+      {o && text ? <T color={c.mid} style={{ paddingBottom: 18, lineHeight: 24 }}>{text}</T> : null}
     </View>
   );
 }

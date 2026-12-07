@@ -1,15 +1,16 @@
+import { img as sized } from '../../shopify/img';
 import { Image } from 'expo-image';
 import { router, type Href } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { brand } from '../../brands';
 import type { HomeSection } from '../../brands/types';
 import { Icon, type IconName } from '../../components/Icon';
-import { Chip, IconBtn, PatternlyCard, ProductCard, Promises, SectionHead, T, shadow } from '../../components/ui';
+import { Chip, IconBtn, Logo, PatternlyCard, ProductCard, Promises, SearchField, SectionHead, T } from '../../components/ui';
 import { useCart } from '../../shopify/cart';
 import { menuKind, useMenu } from '../../shopify/menu';
-import { COLLECTION, COLLECTION_IMAGES } from '../../shopify/queries';
+import { COLLECTION, collectionImages } from '../../shopify/queries';
 import { toAppHref } from '../../shopify/routes';
 import type { ProductCard as Card } from '../../shopify/types';
 import { useShop } from '../../shopify/useShop';
@@ -23,20 +24,15 @@ export default function Home() {
   const top = useSafeAreaInsets().top;
   const [q, setQ] = useState('');
   return (
-    <ScrollView style={{ backgroundColor: c.page }} contentContainerStyle={{ paddingBottom: 130 }}>
-      <View style={{ backgroundColor: c.cream, paddingTop: top + 8, paddingHorizontal: 18, paddingBottom: 14, borderBottomWidth: 1, borderColor: c.line }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <T display size={30} color={c.ink} style={{ flex: 1 }}>{brand.name}</T>
+    <ScrollView style={{ backgroundColor: c.page }} contentContainerStyle={{ paddingBottom: 130 }} keyboardShouldPersistTaps="handled">
+      <View style={{ paddingTop: top + 6, paddingHorizontal: 20, paddingBottom: 14, borderBottomWidth: 1, borderColor: c.line }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', height: 48 }}>
+          <View style={{ flex: 1 }}><Logo height={34} /></View>
           <IconBtn name={dark ? 'sun' : 'moon'} label="Switch day or night" onPress={() => setMode(dark ? 'day' : 'night')} />
           <IconBtn name="bag" label="Basket" badge={cart?.totalQuantity} onPress={() => router.navigate('/basket')} />
         </View>
-        <View style={[st.search, { backgroundColor: c.card, borderColor: c.ink }]}>
-          <TextInput value={q} onChangeText={setQ} placeholder="Search kits, yarn, DMC 310" placeholderTextColor={c.soft} returnKeyType="search"
-            onSubmitEditing={() => router.push(`/search?q=${encodeURIComponent(q)}`)} accessibilityLabel="Search"
-            style={{ flex: 1, color: c.ink, fontFamily: brand.fonts.body, fontSize: 16 }} />
-          <Pressable accessibilityLabel="Search" onPress={() => router.push(`/search?q=${encodeURIComponent(q)}`)} style={[st.sbtn, { backgroundColor: c.accent }]}>
-            <Icon name="search" color={c.accentInk} size={20} stroke={2.4} />
-          </Pressable>
+        <View style={{ marginTop: 6 }}>
+          <SearchField value={q} onChange={setQ} placeholder="Search kits, yarn, DMC 310" onSubmit={() => router.push(`/search?q=${encodeURIComponent(q)}`)} />
         </View>
       </View>
       {brand.home.map((sec, i) => <Section key={i} sec={sec} />)}
@@ -53,7 +49,7 @@ function Section({ sec }: { sec: HomeSection }) {
     case 'rail': return <Rail title={sec.title} handle={sec.collection} />;
     case 'promises': return <View style={{ paddingHorizontal: 18, marginTop: 26 }}><Promises /></View>;
     case 'tiles': return <Tiles title={sec.title} items={sec.items} />;
-    case 'patternly': return <View style={{ paddingHorizontal: 18, marginTop: 28 }}><PatternlyCard title={sec.title} /></View>;
+    case 'patternly': return <View style={{ paddingHorizontal: 20, marginTop: 40 }}><PatternlyCard title={sec.title} /></View>;
     case 'brands': return (
       <>
         <SectionHead title={sec.title} />
@@ -70,7 +66,7 @@ function MenuChips() {
   const { items } = useMenu();
   const sorted = [...items].sort((a, b) => Number(!!menuKind(b.title)) - Number(!!menuKind(a.title)));
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 18, paddingTop: 14 }}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 20, paddingTop: 16 }}>
       {sorted.map((it) => {
         const k = menuKind(it.title);
         const href = toAppHref(it.url) ?? (it.items?.length ? `/menu/${encodeURIComponent(it.id)}` : null);
@@ -80,28 +76,44 @@ function MenuChips() {
   );
 }
 
-function useCollectionImages(handles: string[]) {
-  const { data } = useShop<{ collections: { nodes: { handle: string; title: string; image: { url: string } | null }[] } }>(
-    COLLECTION_IMAGES, { q: handles.map((h) => `handle:${h}`).join(' OR ') });
-  return (h: string) => data?.collections.nodes.find((n) => n.handle === h)?.image?.url;
+type CollPic = { handle: string; title: string; image: { url: string } | null; products: { nodes: { featuredImage: { url: string } | null }[] } } | null;
+function useCollections(handles: string[]) {
+  const { data } = useShop<Record<string, CollPic>>(handles.length ? collectionImages(handles) : null);
+  const of = (h: string) => Object.values(data ?? {}).find((x) => x?.handle === h);
+  return {
+    img: (h: string, points = 320, wide = false): string | number | undefined => {
+      const own = (wide && brand.covers?.[h + '-wide']) || brand.covers?.[h];
+      if (own) return own;
+      const n = of(h); return sized(n?.image?.url ?? n?.products.nodes[0]?.featuredImage?.url, points);
+    },
+    title: (h: string) => of(h)?.title,
+  };
 }
 
+/** Opening block in the website's manner: a small red label, one very large tight headline,
+ *  one big picture with an 18px corner, then two smaller ones named underneath. */
 function Hero({ title, handles }: { title: string; handles: string[] }) {
   const { c } = useTheme();
-  const img = useCollectionImages(handles);
-  const box = [
-    { left: 0, top: 0, width: '57%', height: '76%' },
-    { right: 0, top: '4%', width: '40%', height: '44%' },
-    { right: 0, bottom: 0, width: '40%', height: '46%' },
-  ] as const;
+  const col = useCollections(handles);
+  const [main, ...more] = handles.slice(0, 3);
   return (
-    <View style={{ paddingHorizontal: 18, paddingTop: 22 }}>
-      <T display size={50} style={{ lineHeight: 50 }}>{title}</T>
-      <View style={{ height: 300, marginTop: 18 }}>
-        {handles.slice(0, 3).map((h, i) => (
-          <Pressable key={h} accessibilityRole="link" onPress={() => router.push(`/collection/${h}`)}
-            style={[{ position: 'absolute', borderRadius: i ? 22 : 26, overflow: 'hidden', backgroundColor: c.tint, ...shadow(c) }, box[i]]}>
-            {img(h) && <Image source={img(h)} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />}
+    <View style={{ paddingHorizontal: 20, paddingTop: 30 }}>
+      <T caps color={c.accent}>{col.title(main) ?? 'New'}</T>
+      <T display size={54} style={{ lineHeight: 52, marginTop: 10, letterSpacing: -1.9 }}>{title}</T>
+      <Pressable accessibilityRole="link" onPress={() => router.push(`/collection/${main}`)}
+        style={{ marginTop: 22, height: 330, borderRadius: 18, overflow: 'hidden', backgroundColor: c.cream }}>
+        {col.img(main, 400) && <Image source={col.img(main, 400)} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />}
+        <View style={{ position: 'absolute', left: 14, bottom: 14, flexDirection: 'row', alignItems: 'center', gap: 6, height: 44, paddingHorizontal: 20, borderRadius: 99, backgroundColor: c.accent }}>
+          <T bold size={15} color={c.accentInk}>Shop now</T><Icon name="right" size={16} color={c.accentInk} stroke={2} />
+        </View>
+      </Pressable>
+      <View style={{ flexDirection: 'row', gap: 12, marginTop: 12 }}>
+        {more.map((h) => (
+          <Pressable key={h} accessibilityRole="link" onPress={() => go(toAppHref(`/collections/${h}`))} style={{ flex: 1 }}>
+            <View style={{ height: 150, borderRadius: 18, overflow: 'hidden', backgroundColor: c.cream }}>
+              {col.img(h) && <Image source={col.img(h)} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />}
+            </View>
+            <T bold size={15} numberOfLines={1} style={{ marginTop: 9, letterSpacing: -0.2 }}>{col.title(h) ?? ' '}</T>
           </Pressable>
         ))}
       </View>
@@ -136,12 +148,14 @@ function Banner({ match, subtitle }: { match: string; subtitle: string }) {
   const it = items.find((x) => x.title.toLowerCase().includes(match));
   if (!it) return null;
   return (
-    <View style={{ paddingHorizontal: 18, marginTop: 28 }}>
-      <Pressable accessibilityRole="link" onPress={() => go(toAppHref(it.url))} style={{ backgroundColor: c.sale, borderRadius: 20, padding: 20, minHeight: 116, gap: 6 }}>
-        <T display size={34} color="#fff" style={{ lineHeight: 36 }}>{it.title}</T>
-        <T bold size={14} color="#FFE1DC">{subtitle}</T>
-      </Pressable>
-    </View>
+    <Pressable accessibilityRole="link" onPress={() => go(toAppHref(it.url))}
+      style={{ marginTop: 40, backgroundColor: c.tint, paddingHorizontal: 20, paddingVertical: 28, flexDirection: 'row', alignItems: 'flex-end', gap: 12 }}>
+      <View style={{ flex: 1 }}>
+        <T caps color={c.accent}>{subtitle}</T>
+        <T display size={38} style={{ lineHeight: 38, marginTop: 8 }}>{it.title}</T>
+      </View>
+      <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.ink, alignItems: 'center', justifyContent: 'center' }}><Icon name="right" size={18} color={c.page} stroke={2} /></View>
+    </Pressable>
   );
 }
 
@@ -151,26 +165,30 @@ function Rail({ title, handle }: { title: string; handle: string }) {
   return (
     <>
       <SectionHead title={title} action="See all" onAction={() => router.push(`/collection/${handle}`)} />
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: 18, paddingBottom: 6 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 14, paddingHorizontal: 20, paddingBottom: 6 }}>
         {list.map((p) => <ProductCard key={p.id} p={p} />)}
       </ScrollView>
     </>
   );
 }
 
+/** Category cards as the website's collection cards: picture with an 18px corner, the name set under it. */
 function Tiles({ title, items }: { title: string; items: { label: string; collection: string; wide?: boolean }[] }) {
   const { c } = useTheme();
-  const img = useCollectionImages(items.map((i) => i.collection));
+  const col = useCollections(items.map((i) => i.collection));
   return (
     <>
       <SectionHead title={title} />
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: 18 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, rowGap: 20, paddingHorizontal: 20 }}>
         {items.map((it) => (
-          <Pressable key={it.label} accessibilityRole="link" onPress={() => router.push(`/collection/${it.collection}`)}
-            style={{ width: it.wide ? '100%' : '47.5%', height: it.wide ? 190 : 170, borderRadius: 24, overflow: 'hidden', backgroundColor: c.tint, ...shadow(c) }}>
-            {img(it.collection) && <Image source={img(it.collection)} style={StyleSheet.absoluteFill} contentFit="cover" />}
-            <View style={{ position: 'absolute', left: 10, bottom: 10, backgroundColor: '#FFF8EA', borderRadius: 99, paddingHorizontal: 14, paddingVertical: 7 }}>
-              <T display size={it.wide ? 20 : 17} color="#2B2118">{it.label}</T>
+          <Pressable key={it.label} accessibilityRole="link" onPress={() => go(toAppHref(`/collections/${it.collection}`))}
+            style={({ pressed }) => ({ width: it.wide ? '100%' : '48.2%', opacity: pressed ? 0.8 : 1 })}>
+            <View style={{ height: it.wide ? 200 : 160, borderRadius: 18, overflow: 'hidden', backgroundColor: c.cream }}>
+              {col.img(it.collection, it.wide ? 400 : 200, it.wide) && <Image source={col.img(it.collection, it.wide ? 400 : 200, it.wide)} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />}
+            </View>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10, gap: 6 }}>
+              <T heavy size={it.wide ? 19 : 16} numberOfLines={1} style={{ flex: 1 }}>{it.label}</T>
+              <Icon name="right" size={15} color={c.soft} stroke={1.8} />
             </View>
           </Pressable>
         ))}
@@ -179,7 +197,3 @@ function Tiles({ title, items }: { title: string; items: { label: string; collec
   );
 }
 
-const st = StyleSheet.create({
-  search: { marginTop: 12, height: 50, borderRadius: 999, borderWidth: 2, flexDirection: 'row', alignItems: 'center', paddingLeft: 18, paddingRight: 5, gap: 10 },
-  sbtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-});

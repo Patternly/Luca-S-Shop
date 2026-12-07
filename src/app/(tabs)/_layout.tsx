@@ -7,10 +7,12 @@ export default function TabsLayout() {
   return (
     <Tabs tabBar={(p) => <TabBar {...p} />} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: c.page } }}>
       <Tabs.Screen name="index" options={{ title: 'Home' }} />
-      <Tabs.Screen name="shop" options={{ title: 'Shop' }} />
-      <Tabs.Screen name="threads" options={{ title: 'Threads' }} />
-      <Tabs.Screen name="basket" options={{ title: 'Basket' }} />
       <Tabs.Screen name="account" options={{ title: 'Account' }} />
+      <Tabs.Screen name="basket" options={{ title: 'Basket' }} />
+      <Tabs.Screen name="shop" options={{ title: 'Menu' }} />
+      <Tabs.Screen name="chat" options={{ title: 'Chat' }} />
+      {/* Threads stays a screen (Home chips, menu links), but not a tab: Cristian 1 Dec 2026 */}
+      <Tabs.Screen name="threads" options={{ title: 'Threads', href: null }} />
     </Tabs>
   );
 }

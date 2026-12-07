@@ -1,42 +1,6 @@
 {
- "note": "Snapshot of Shopify menu main-menu (luca-s.com) read 29 Nov 2026 via the hub. Used only until the live menu loads.",
+ "note": "Snapshot of Shopify menu main-menu (luca-s.com) read 29 Nov 2026 (Black Friday removed 2 Dec, as on the live menu) via the hub. Used only until the live menu loads.",
  "items": [
-  {
-   "title": "Black Friday",
-   "url": "/collections/black-friday",
-   "items": [
-    {
-     "title": "Black Friday Outlet",
-     "url": "/collections/outlet-1",
-     "items": [],
-     "id": "s0.0",
-     "type": "COLLECTION"
-    },
-    {
-     "title": "Black Friday 10% off",
-     "url": "/collections/black-friday-10",
-     "items": [],
-     "id": "s0.1",
-     "type": "COLLECTION"
-    },
-    {
-     "title": "Black Friday 15% off",
-     "url": "/collections/black-friday-15",
-     "items": [],
-     "id": "s0.2",
-     "type": "COLLECTION"
-    },
-    {
-     "title": "Black Friday 20% off",
-     "url": "/collections/black-friday-20",
-     "items": [],
-     "id": "s0.3",
-     "type": "COLLECTION"
-    }
-   ],
-   "id": "s0",
-   "type": "COLLECTION"
-  },
   {
    "title": "News",
    "url": "/collections/new-arrivals-1",
