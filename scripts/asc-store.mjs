@@ -229,6 +229,16 @@ await step('Review notes', async () => {
 
 // ---- submit
 if (cfg.submit) {
+  // Show where the version stands with Apple, to explain any refusal.
+  try {
+    const all = (await api('GET', `/v1/reviewSubmissions?filter[app]=${app.id}&limit=10&include=items`)).data;
+    for (const x of all) {
+      const items = (await api('GET', `/v1/reviewSubmissions/${x.id}/items`)).data;
+      console.log(`Submission ${x.id} ${x.attributes.state} items: ${items.map((i) => `${i.id} ${i.attributes.state}`).join(', ') || 'none'}`);
+    }
+    const b = (await api('GET', `/v1/appStoreVersions/${version.id}/build`)).data;
+    console.log(`Build on version: ${b ? `${b.attributes.version} ${b.attributes.processingState} expired=${b.attributes.expired} usesNonExemptEncryption=${b.attributes.usesNonExemptEncryption}` : 'none'}`);
+  } catch (e) { console.log('Status read failed: ' + e.message); }
   await step('Submit for review', async () => {
     // After a rejection the version stays in its old submission (UNRESOLVED_ISSUES): resubmit that one, so the reply thread stays with it.
     const unresolved = (await api('GET', `/v1/reviewSubmissions?filter[app]=${app.id}&filter[state]=UNRESOLVED_ISSUES&limit=5`)).data[0];
