@@ -243,6 +243,9 @@ if (cfg.submit) {
     // After a rejection the version stays in its old submission (UNRESOLVED_ISSUES): resubmit that one, so the reply thread stays with it.
     const unresolved = (await api('GET', `/v1/reviewSubmissions?filter[app]=${app.id}&filter[state]=UNRESOLVED_ISSUES&limit=5`)).data[0];
     if (unresolved) {
+      // A rejected item must be marked resolved before the submission can go back to Apple.
+      const items = (await api('GET', `/v1/reviewSubmissions/${unresolved.id}/items`)).data;
+      for (const it of items.filter((i) => i.attributes.state === 'REJECTED')) await api('PATCH', `/v1/reviewSubmissionItems/${it.id}`, { data: { type: 'reviewSubmissionItems', id: it.id, attributes: { resolved: true } } });
       await whenReady(() => api('PATCH', `/v1/reviewSubmissions/${unresolved.id}`, { data: { type: 'reviewSubmissions', id: unresolved.id, attributes: { submitted: true } } }));
       return 'resubmitted to Apple';
     }
