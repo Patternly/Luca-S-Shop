@@ -42,6 +42,13 @@ async function step(name, fn) {
   catch (e) { results.push(['FAIL', name, e.message]); console.log(`FAIL  ${name} - ${e.message}`); return false; }
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Apple answers "not ready to be submitted yet" while new uploads are processed: wait and try again (up to 15 min).
+async function whenReady(fn) {
+  for (let t = 0; ; t++) {
+    try { return await fn(); }
+    catch (e) { if (!/not ready|try again later/i.test(e.message) || t >= 30) throw e; console.log('Not ready yet, waiting 30s'); await sleep(30000); }
+  }
+}
 
 // ---- find the app and the editable version
 const app = (await api('GET', `/v1/apps?filter[bundleId]=${cfg.bundleId}`)).data[0];
@@ -190,6 +197,8 @@ for (const [kind, files] of Object.entries(cfg.screenshots)) {
     let set = sets.find((s) => s.attributes.screenshotDisplayType === kind);
     if (!set) set = (await api('POST', '/v1/appScreenshotSets', { data: { type: 'appScreenshotSets', attributes: { screenshotDisplayType: kind }, relationships: { appStoreVersionLocalization: { data: { type: 'appStoreVersionLocalizations', id: loc.id } } } } })).data;
     const old = (await api('GET', `/v1/appScreenshotSets/${set.id}/appScreenshots`)).data;
+    const want = files.map((f) => createHash('md5').update(readFileSync(path.join('store', 'screenshots', f))).digest('hex'));
+    if (old.length === want.length && old.every((o, i) => o.attributes.sourceFileChecksum === want[i])) return 'already the same, left as they are';
     for (const o of old) await api('DELETE', `/v1/appScreenshots/${o.id}`);
     for (const f of files) {
       const file = path.join('store', 'screenshots', f), bytes = readFileSync(file);
@@ -224,7 +233,7 @@ if (cfg.submit) {
     // After a rejection the version stays in its old submission (UNRESOLVED_ISSUES): resubmit that one, so the reply thread stays with it.
     const unresolved = (await api('GET', `/v1/reviewSubmissions?filter[app]=${app.id}&filter[state]=UNRESOLVED_ISSUES&limit=5`)).data[0];
     if (unresolved) {
-      await api('PATCH', `/v1/reviewSubmissions/${unresolved.id}`, { data: { type: 'reviewSubmissions', id: unresolved.id, attributes: { submitted: true } } });
+      await whenReady(() => api('PATCH', `/v1/reviewSubmissions/${unresolved.id}`, { data: { type: 'reviewSubmissions', id: unresolved.id, attributes: { submitted: true } } }));
       return 'resubmitted to Apple';
     }
     const open = (await api('GET', `/v1/reviewSubmissions?filter[app]=${app.id}&filter[state]=READY_FOR_REVIEW&limit=5`)).data;
@@ -239,7 +248,7 @@ if (cfg.submit) {
         await new Promise((r) => setTimeout(r, 30000));
       }
     }
-    await api('PATCH', `/v1/reviewSubmissions/${sub.id}`, { data: { type: 'reviewSubmissions', id: sub.id, attributes: { submitted: true } } });
+    await whenReady(() => api('PATCH', `/v1/reviewSubmissions/${sub.id}`, { data: { type: 'reviewSubmissions', id: sub.id, attributes: { submitted: true } } }));
     return 'sent to Apple';
   });
 }
